@@ -1,0 +1,21 @@
+name: delegated_work_supervision
+title: Supervise delegated work
+description: Supervise work handed to another agent or assistant, brief it to run to completion and accept only what you can count and see.
+category: Work and knowledge
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:1ebf6242-bc13-45d1-9323-cb0f592aa592
+  - message:assistant-msg-73ebcd41-4806-4a15-956b-dd26a4a35742
+  - scheduler_job:lixiang-l6-price-watch
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the 30 days after install, no sampled delegated-work run reports completion from a self-report alone or reports a quantity, existence or status claim without a second-path check, and at least one delegated acceptance occurs in the window to judge it.
+    window_days: 30
+  needs_review: false
+  rationale: 'The same acceptance failure recurred in the 2026-11-28 window. Task 002 was reported as 91 images while the folder held only 7 composites and 0 singles, and a first watcher trusted the summary and misreported completion. A later report said WorkBuddy skills fell from 65 to 59, but a recheck showed 5 SkillHub folders carry a __skillhub suffix and delivery_qc was a duplicate registration, so none were missing. Task 001 also wrote unconfirmed style, list and price as decided, and images first sent through an uploads path were invisible to the user until resent through a workspace attachment path. The user then set the rule recorded in message:1ebf6242-bc13-45d1-9323-cb0f592aa592 and answered in message:assistant-msg-73ebcd41-4806-4a15-956b-dd26a4a35742 that quantity, existence and status claims need a second-path recheck. No existing skill covers this: muse.skill_search for delegated-work verification, second-path checks and acceptance returned only unrelated skills such as task-management and documents. This one skill codifies the brief, count-and-view acceptance, and second-path reporting steps that would have caught each of those failures, and nothing else is proposed in this run so its effect can be attributed.'
+  review_after: 2026-12-29T02:36:59.488956+00:00
+  reviewed_at: 2026-11-29T02:36:59.488956+00:00
+  run_id: sirun_fc5222038ac044e1b746d7ab056fc921
