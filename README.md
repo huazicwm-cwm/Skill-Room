@@ -8,5 +8,7 @@
 - `qinmi-guanxi/` 亲密关系：基于罗兰·米勒《亲密关系》框架的聊天参谋。
 - `delegated_work_supervision/` 委派监督：监督交给其他智能体或助手的活，验收只认能数能看的结果。
 - `news_date_verification/` 资讯日期核查：资讯入选前逐条核对原始发布日期，过期不用。
+- `cn-content-matrix/` 中文内容矩阵：一稿多平台生成（小红书、微信公众号、抖音、B站），风格迁移加敏感词合规审查。2026-12-02 装入，来源 muse-skills-collection。
+- `baoyu-infographic/` 信息图生成：21 种版式 × 21 种风格，作者宝玉（JimLiu），版本 1.56.1。2026-12-02 装入，来源 muse-skills-collection。
 
 首次备份：2026 年 12 月 1 日。
