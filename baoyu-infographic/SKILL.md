@@ -13,6 +13,8 @@ metadata:
 
 # Infographic Generator
 
+> 给老大陈卫明的内容出图前，先读 references/chen-laochen-overrides.md，他的尺寸与配色规矩优先于本技能的默认做法。
+
 Adapted from [baoyu-infographic](https://github.com/JimLiu/baoyu-skills) for Hermes Agent's tool ecosystem.
 
 Two dimensions: **layout** (information structure) × **style** (visual aesthetics). Freely combine any layout with any style.
