@@ -10,6 +10,28 @@
 
 - Keep style, list and price as unconfirmed until the user confirms them, and write them in the brief as open questions rather than decisions.
 
+## Wake and track the work in flight
+
+- Wake the delegate at dispatch instead of waiting for a patrol or a scheduled pickup, and treat the patrol as a fallback only.
+
+- Register every dispatched task in the in flight ledger at dispatch time, with the sheet number, assignee, dispatch time and who the task is waiting on.
+
+- Clear a task from the ledger only when its acceptance is complete, and keep the ledger current so the user can see what is still out.
+
+- Check the ledger on a schedule, and when a task has had no reply for more than three hours report it to the user and chase the delegate without waiting to be asked.
+
+- Include the current in flight list in the daily task list so the user sees dispatched work that is still open.
+
+## Keep the brief precise
+
+- Write the goal, the steps, the caliber, the red lines and the acceptance marks into the brief before dispatch, and fix a vague brief before you send it.
+
+- Require the delegate to execute item by item, with no added or removed items and no change of caliber.
+
+- Require the delegate to stop and declare an item it cannot do, and never accept an approximate substitute for a required item.
+
+- Require any deviation from the brief to be declared separately in the receipt, and call it out on its own at acceptance.
+
 ## Accept only what you can count and see
 
 - Treat a delegate self report as a claim to check, never as proof of completion.

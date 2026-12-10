@@ -7,15 +7,20 @@ skill_improvement:
   managed: true
   status: active
   evidence_handles:
+  - message:49bf3198-0812-4de4-89a6-22e47fb85b5e
+  - message:3d9a505b-1d6c-4366-afda-0c63d8d9322f
+  - assistant-msg-01a25d98-0643-7e6d-a1ed-699683415c98
+  - assistant-msg-01a25d9a-64a4-7ae7-9f39-8f154f6e1966
+  - message:2bf6ad37-b36e-46fb-a4fa-1b2e1dff1ff5
+  - assistant-msg-01a25da2-9003-75a8-a1b1-a0c1dcb703ac
   - message:1ebf6242-bc13-45d1-9323-cb0f592aa592
   - message:assistant-msg-73ebcd41-4806-4a15-956b-dd26a4a35742
-  - scheduler_job:lixiang-l6-price-watch
   measurement:
     proxy_metric_id: objective_success_rate
-    success_criterion: In the 30 days after install, no sampled delegated-work run reports completion from a self-report alone or reports a quantity, existence or status claim without a second-path check, and at least one delegated acceptance occurs in the window to judge it.
+    success_criterion: In the 30 days after install, every sampled dispatched delegated task is woken at dispatch and registered in the in-flight ledger at dispatch, no dispatched task waits more than three hours without a proactive report and chase, briefs state goal steps caliber red lines and acceptance marks before dispatch, and acceptance checks items against physical evidence with deviations called out. At least one delegated dispatch and acceptance must occur in the window to judge it.
     window_days: 30
   needs_review: false
-  rationale: 'The same acceptance failure recurred in the 2026-11-28 window. Task 002 was reported as 91 images while the folder held only 7 composites and 0 singles, and a first watcher trusted the summary and misreported completion. A later report said WorkBuddy skills fell from 65 to 59, but a recheck showed 5 SkillHub folders carry a __skillhub suffix and delivery_qc was a duplicate registration, so none were missing. Task 001 also wrote unconfirmed style, list and price as decided, and images first sent through an uploads path were invisible to the user until resent through a workspace attachment path. The user then set the rule recorded in message:1ebf6242-bc13-45d1-9323-cb0f592aa592 and answered in message:assistant-msg-73ebcd41-4806-4a15-956b-dd26a4a35742 that quantity, existence and status claims need a second-path recheck. No existing skill covers this: muse.skill_search for delegated-work verification, second-path checks and acceptance returned only unrelated skills such as task-management and documents. This one skill codifies the brief, count-and-view acceptance, and second-path reporting steps that would have caught each of those failures, and nothing else is proposed in this run so its effect can be attributed.'
-  review_after: 2026-12-29T02:36:59.488956+00:00
-  reviewed_at: 2026-11-29T02:36:59.488956+00:00
-  run_id: sirun_fc5222038ac044e1b746d7ab056fc921
+  rationale: 'The managed delegated_work_supervision skill covers briefing, count-and-view acceptance and second-path reporting, but the 2026-12-10 evidence shows two missing mechanisms in the same supervision workflow. First, tasks relied on hourly patrol pickup and were forgotten when many were in flight: task 055 was dispatched the previous night and was already more than nine hours overdue when the user complained in message:3d9a505b-1d6c-4366-afda-0c63d8d9322f, and the user approved the replacement rule in message:49bf3198-0812-4de4-89a6-22e47fb85b5e to wake at dispatch, register every dispatched sheet in an in-flight ledger, clear it at acceptance, list it in the daily task list, and proactively report and chase any task with no reply for over three hours, implemented in assistant-msg-01a25d98-0643-7e6d-a1ed-699683415c98 and assistant-msg-01a25d9a-64a4-7ae7-9f39-8f154f6e1966. Second, the user required precision execution in message:2bf6ad37-b36e-46fb-a4fa-1b2e1dff1ff5, codified in assistant-msg-01a25da2-9003-75a8-a1b1-a0c1dcb703ac as precise briefing with goal steps caliber red lines and acceptance marks, item-by-item execution with no self-added or removed items or caliber changes, stop-and-declare instead of approximate substitution, and item-by-item acceptance against file counts read-back values and verbatim key lines with deviations separately declared. muse.skill_search for in-flight tracking and precision execution returned only this skill and unrelated skills, so no existing document covers these mechanisms. Amending this one managed skill merges the new rules into the document that already owns delegated-work supervision, preserves its existing brief, acceptance and second-path instructions, and avoids a second overlapping skill. The other audit surfaces were checked and not proposed: the ten failed seat-group-watch cron runs and the repeated cron-worker failures carry the same generic not-finished detail with no distinct skill mechanism, the deterministic handoff-suppression candidates are cadence policy with no managed document owning them, consolidation is not triggered with two managed learned skills, and news_date_verification remains inside its measurement window with no new date-verification failure in this window.'
+  review_after: 2027-01-09T02:14:39.890087+00:00
+  reviewed_at: 2026-12-10T02:14:39.890087+00:00
+  run_id: sirun_31c790f60c37444a98e15c6fc7f5b098
