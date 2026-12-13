@@ -44,6 +44,20 @@
 
 - If the count or the content does not match the report, say what is missing, ask for the missing items only, and do not report the work as complete.
 
+## Gate the report before the user sees it
+
+- Pin a fixed fill in the blank report template into the brief and into any recurring scheduled task that produces the report, instead of describing the format in prose the delegate can improvise around.
+
+- Require each report section on its own line under its own bold heading, with blank lines between sections, and reject a report that crams the sections into one block.
+
+- Require every intelligence or news item to carry its clickable original link, and treat an item with no link as not accepted until the delegate supplies the link or drops the item.
+
+- Require a delivered document to arrive as a real Markdown file the user can open, and treat a bare local path with no openable file as no delivery.
+
+- Check the delegate report against the template, the links and the openable file yourself before you relay any of it, and return a violating report for a re-report instead of forwarding it for the user to spot.
+
+- When a return would delay news the user is waiting on, say only that the report was sent back for rework and when the clean version will land, and do not paste the violating report as a placeholder.
+
 ## Report only what a second path confirms
 
 - Recheck a quantity, existence or status claim through a second independent path before you report it to the user.
