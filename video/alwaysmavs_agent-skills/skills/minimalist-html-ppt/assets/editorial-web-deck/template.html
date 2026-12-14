@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f3f0e9" />
+    <title>我把一套做 PPT 的方法，装进了一个 Skill</title>
+    <style>
+      :root {
+        --paper: #f3f0e9;
+        --paper-deep: #e9e4da;
+        --surface: #faf8f3;
+        --ink: #252622;
+        --muted: #6e706a;
+        --hairline: #d2cec4;
+        --accent: #a6533f;
+        --accent-soft: rgba(166, 83, 63, .10);
+        --serif: "Noto Serif SC", "Songti SC", STSong, serif;
+        --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+        --mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+      }
+
+      * { box-sizing: border-box; }
+      html { background: var(--paper); font-synthesis: none; }
+      body { margin: 0; overflow: hidden; background: var(--paper); color: var(--ink); font-family: var(--sans); }
+      button { font: inherit; }
+
+      .light-field, .static-field { position: fixed; z-index: 0; inset: 0; pointer-events: none; }
+      .light-field {
+        opacity: 0;
+        background:
+          radial-gradient(ellipse at 76% 34%, rgba(255,255,255,.80), transparent 28%),
+          linear-gradient(116deg, var(--paper-deep), var(--paper) 58%, #eee9df);
+        transition: opacity .6s ease;
+        animation: breathe 14s ease-in-out infinite alternate;
+      }
+      .static-field {
+        opacity: 0;
+        background: linear-gradient(116deg, var(--paper-deep), var(--paper) 58%, #eee9df);
+      }
+      .hero-active .light-field { opacity: 1; }
+      .static-mode .light-field, .reduce-motion .light-field { opacity: 0; }
+      .static-mode.hero-active .static-field, .reduce-motion.hero-active .static-field { opacity: 1; }
+      @keyframes breathe { from { filter: brightness(.985); } to { filter: brightness(1.018); } }
+
+      #deck { position: relative; z-index: 1; display: flex; height: 100vh; transition: transform .68s cubic-bezier(.76,0,.24,1); }
+      .slide { position: relative; width: 100vw; height: 100vh; min-width: 100vw; overflow: hidden; background: var(--paper); }
+      .slide::after { position: absolute; inset: 0; pointer-events: none; content: ""; opacity: .055; background-image: radial-gradient(rgba(37,38,34,.52) .38px, transparent .48px); background-size: 5px 5px; }
+      .slide--hero { background: transparent; }
+      .slide--pause { background: var(--ink); color: var(--paper); }
+      .slide--pause::after { opacity: .035; background-image: radial-gradient(rgba(243,240,233,.55) .38px, transparent .48px); }
+
+      .shell { position: relative; z-index: 1; display: grid; width: 100%; height: 100%; padding: 5.7vh 6.7vw 4.7vh; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto 1fr auto; column-gap: 1.45vw; }
+      .meta { display: flex; grid-column: 1 / -1; grid-row: 1; align-items: baseline; justify-content: space-between; font-family: var(--mono); font-size: clamp(10px,.74vw,14px); letter-spacing: .045em; line-height: 1.35; }
+      .meta__left { display: flex; align-items: baseline; gap: 1.6em; }
+      .meta__tag, .meta__right, .foot { color: var(--muted); }
+      .slide--pause .meta__tag, .slide--pause .meta__right, .slide--pause .foot { color: rgba(243,240,233,.52); }
+      .foot { display: flex; grid-column: 1 / -1; grid-row: 3; align-items: flex-end; justify-content: space-between; font-family: var(--mono); font-size: clamp(9px,.65vw,12px); letter-spacing: .035em; line-height: 1.4; }
+      h1, h2, h3, p, blockquote { margin-top: 0; }
+      .eyebrow { margin: 0 0 2.4vh; color: var(--accent); font-family: var(--mono); font-size: clamp(10px,.78vw,15px); letter-spacing: .09em; }
+
+      .hero-copy { grid-column: 1 / span 8; grid-row: 2; align-self: center; padding-bottom: 1vh; }
+      h1 { max-width: 9.4em; margin-bottom: 3.2vh; font-family: var(--serif); font-size: clamp(58px,6vw,116px); font-weight: 500; letter-spacing: -.06em; line-height: 1.08; }
+      .hero-copy > p:last-child { max-width: 32em; margin: 0; color: rgba(37,38,34,.70); font-size: clamp(16px,1.16vw,22px); line-height: 1.7; }
+      .opening-evidence { position: absolute; right: 10vw; bottom: 17vh; width: min(27vw,520px); padding: 2.3vh 1.7vw 2.6vh; border-top: 1px solid var(--hairline); color: var(--muted); }
+      .opening-evidence small { display: block; margin-bottom: 2vh; font-family: var(--mono); font-size: clamp(9px,.7vw,13px); letter-spacing: .06em; }
+      .opening-evidence p { margin: 0; font-family: var(--serif); font-size: clamp(20px,1.75vw,34px); line-height: 1.45; }
+      .opening-evidence i { position: absolute; top: -5px; left: 72%; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+
+      .moment { grid-column: 2 / span 10; grid-row: 2; align-self: center; display: grid; grid-template-columns: 5fr 4fr; gap: 8vw; align-items: center; }
+      .moment h2 { margin-bottom: 3vh; font-family: var(--serif); font-size: clamp(46px,4.2vw,82px); font-weight: 500; letter-spacing: -.055em; line-height: 1.15; }
+      .moment-copy > p:last-child { max-width: 28em; margin: 0; color: var(--muted); font-size: clamp(15px,1.12vw,21px); line-height: 1.68; }
+      .session { position: relative; padding: 4.2vh 2.4vw 3.6vh; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
+      .session time { display: block; margin-bottom: 6vh; font-family: var(--mono); font-size: clamp(11px,.9vw,17px); letter-spacing: .08em; }
+      .session blockquote { margin: 0 0 3vh; font-family: var(--serif); font-size: clamp(25px,2.25vw,43px); line-height: 1.42; }
+      .session cite { color: var(--muted); font-size: clamp(11px,.82vw,15px); font-style: normal; }
+
+      .detail { grid-column: 1 / -1; grid-row: 2; align-self: center; display: grid; grid-template-columns: 5fr 5fr; gap: 8vw; padding: 0 3vw 0 2vw; align-items: center; }
+      .detail h2 { max-width: 8.4em; margin-bottom: 3vh; font-family: var(--sans); font-size: clamp(42px,4vw,76px); font-weight: 500; letter-spacing: -.035em; line-height: 1.22; }
+      .detail-copy > p:last-child { max-width: 27em; margin: 0; color: var(--muted); font-size: clamp(15px,1.1vw,21px); line-height: 1.68; }
+      .workspace { position: relative; height: 43vh; border: 1px solid var(--hairline); background: rgba(250,248,243,.55); }
+      .workspace__bar { height: 9%; border-bottom: 1px solid var(--hairline); background: var(--paper-deep); }
+      .workspace__empty { position: absolute; top: 34%; left: 50%; width: 38%; height: 28%; border: 1px dashed var(--hairline); transform: translateX(-50%); }
+      .workspace__cursor { position: absolute; top: 46%; left: 62%; width: 0; height: 0; border-top: 20px solid var(--ink); border-right: 10px solid transparent; transform: rotate(-14deg); }
+      .workspace__trace { position: absolute; right: 6%; bottom: 8%; color: var(--accent); font-family: var(--mono); font-size: clamp(9px,.7vw,13px); letter-spacing: .06em; }
+
+      .template-demo { height: 47vh; background: rgba(250,248,243,.72); }
+      .template-demo__stage { position: absolute; inset: 15% 7% 17%; display: grid; grid-template-rows: repeat(3,1fr); gap: 1.2vh; }
+      .template-row { position: relative; display: grid; grid-template-columns: 1.05fr 1.45fr 1.45fr; gap: .7vw; align-items: stretch; padding: 1.15vh .9vw; border: 1px solid var(--hairline); background: rgba(243,240,233,.68); }
+      .template-row::before { position: absolute; top: 50%; left: -3.8%; width: 3.8%; border-top: 1px solid var(--hairline); content: ""; }
+      .template-row__task { align-self: center; color: var(--ink); font-family: var(--mono); font-size: clamp(8px,.59vw,11px); letter-spacing: .055em; line-height: 1.35; }
+      .template-row__cell { position: relative; border-left: 1px solid var(--hairline); }
+      .template-row__cell::before, .template-row__cell::after { position: absolute; left: 14%; height: 1px; background: rgba(37,38,34,.23); content: ""; }
+      .template-row__cell::before { top: 34%; width: 67%; }
+      .template-row__cell::after { top: 60%; width: 48%; }
+      .template-row__cell:last-child::after { width: 62%; }
+      .template-demo__rail { position: absolute; top: 19%; bottom: 22%; left: 4.1%; border-left: 1px solid var(--hairline); }
+      .template-demo__rail i { position: absolute; left: -4px; width: 7px; height: 7px; border: 1px solid var(--muted); border-radius: 50%; background: var(--paper); }
+      .template-demo__rail i:nth-child(1) { top: 8%; }
+      .template-demo__rail i:nth-child(2) { top: 48%; }
+      .template-demo__rail i:nth-child(3) { top: 88%; }
+      .template-demo__scan { position: absolute; z-index: 2; top: 66%; left: 80%; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px rgba(166,83,63,.10); }
+      .template-demo__path { position: absolute; z-index: 1; inset: 18% 10% 24% 25%; overflow: visible; }
+      .template-demo__path path { fill: none; stroke: var(--accent); stroke-width: 1.1; stroke-dasharray: 4 5; opacity: .46; }
+      .template-demo__diagnosis { position: absolute; right: 6%; bottom: 7%; display: flex; align-items: baseline; gap: 1em; font-family: var(--mono); font-size: clamp(8px,.62vw,12px); letter-spacing: .06em; }
+      .template-demo__diagnosis span:first-child { color: var(--muted); }
+      .template-demo__diagnosis strong { color: var(--accent); font-weight: 500; }
+
+      .reframe { grid-column: 2 / span 10; grid-row: 2; align-self: center; }
+      .reframe .eyebrow { color: #d78a73; }
+      .reframe h2 { max-width: 11.2em; margin: 0; font-family: var(--serif); font-size: clamp(52px,5.4vw,104px); font-weight: 500; letter-spacing: -.055em; line-height: 1.17; }
+      .reframe h2 span { display: inline-block; }
+      .reframe p:last-child { max-width: 30em; margin: 5vh 0 0 auto; color: rgba(243,240,233,.62); font-size: clamp(15px,1vw,19px); line-height: 1.7; }
+
+      .evidence { grid-column: 1 / -1; grid-row: 2; align-self: center; }
+      .evidence-head { display: grid; grid-template-columns: 7fr 4fr; gap: 7vw; align-items: end; margin-bottom: 6vh; }
+      .evidence h2 { max-width: 11em; margin: 0; font-size: clamp(38px,3.3vw,64px); font-weight: 500; letter-spacing: -.025em; line-height: 1.25; }
+      .evidence-head p { margin: 0; color: var(--muted); font-size: clamp(14px,1vw,19px); line-height: 1.7; }
+      .signals { display: grid; grid-template-columns: repeat(3,1fr); border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
+      .signal { min-height: 29vh; padding: 3.4vh 2.4vw 3vh; border-right: 1px solid var(--hairline); }
+      .signal:last-child { border-right: 0; }
+      .signal small { color: var(--muted); font-family: var(--mono); font-size: clamp(10px,.74vw,14px); letter-spacing: .06em; }
+      .signal strong { display: block; margin: 4vh 0 1.5vh; font-family: var(--sans); font-size: clamp(54px,4.2vw,80px); font-weight: 400; font-variant-numeric: tabular-nums lining-nums; letter-spacing: -.05em; }
+      .signal:first-child strong { color: var(--accent); }
+      .signal p { max-width: 16em; margin: 0; color: var(--muted); font-size: clamp(13px,.94vw,18px); line-height: 1.6; }
+
+      .proposal { grid-column: 1 / -1; grid-row: 2; align-self: center; display: grid; grid-template-columns: 5fr 6fr; gap: 7vw; align-items: center; }
+      .proposal h2 { max-width: 9em; margin-bottom: 3vh; font-size: clamp(40px,3.7vw,71px); font-weight: 500; letter-spacing: -.03em; line-height: 1.25; }
+      .proposal-copy > p:last-child { max-width: 27em; margin: 0; color: var(--muted); font-size: clamp(15px,1.08vw,20px); line-height: 1.7; }
+      .product-state { position: relative; height: 48vh; border: 1px solid var(--hairline); background: var(--surface); box-shadow: 18px 22px 42px rgba(37,38,34,.065); }
+      .product-state__bar { height: 9%; border-bottom: 1px solid var(--hairline); background: var(--paper-deep); }
+      .product-state__body { position: absolute; inset: 9% 0 0; display: grid; place-content: center; text-align: center; }
+      .product-state__body small { color: var(--muted); }
+      .product-state__body strong { display: block; margin: 1.6vh 0 1.4vh; font-size: clamp(24px,2.15vw,41px); font-weight: 500; }
+      .product-state__body p { margin: 0 0 2.4vh; color: var(--muted); font-size: clamp(12px,.88vw,17px); }
+      .product-state__body b { display: inline-block; justify-self: center; padding: .85em 1.8em; background: var(--ink); color: var(--paper); font-size: clamp(11px,.82vw,16px); font-weight: 500; }
+      .product-state__body span { margin-top: 1.6vh; color: var(--muted); font-size: clamp(10px,.78vw,15px); }
+      .annotation { position: absolute; color: var(--accent); font-family: var(--mono); font-size: clamp(9px,.7vw,13px); letter-spacing: .04em; }
+      .annotation::before { position: absolute; top: 50%; right: calc(100% + 12px); width: 56px; border-top: 1px solid var(--accent); content: ""; }
+      .annotation--one { top: 49%; right: 4%; }
+      .annotation--two { right: 4%; bottom: 14%; }
+
+      .choice { grid-column: 2 / span 10; grid-row: 2; align-self: center; }
+      .choice h2 { margin-bottom: 5vh; font-size: clamp(38px,3.15vw,60px); font-weight: 500; letter-spacing: -.025em; }
+      .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7vw; }
+      .choice article { min-height: 34vh; padding: 3vh 0 0; border-top: 1px solid var(--hairline); }
+      .choice article:last-child { border-top: 3px solid var(--accent); }
+      .choice small { color: var(--muted); font-family: var(--mono); font-size: clamp(10px,.76vw,14px); letter-spacing: .07em; }
+      .choice article:last-child small { color: var(--accent); }
+      .choice h3 { margin: 3.6vh 0 2.5vh; font-size: clamp(28px,2.1vw,40px); font-weight: 500; letter-spacing: -.03em; line-height: 1.35; word-break: keep-all; }
+      .choice p { max-width: 25em; margin: 0; color: var(--muted); font-size: clamp(14px,1vw,19px); line-height: 1.65; }
+      .decision-cost { margin: 4.2vh 0 0; color: var(--muted); font-size: clamp(13px,.92vw,17px); }
+      .decision-cost b { color: var(--ink); font-weight: 500; }
+
+      .file-tree { width: min(31vw,590px); margin: 0 auto; border: 1px solid var(--hairline); background: var(--surface); text-align: left; }
+      .file-tree__bar { display: flex; justify-content: space-between; padding: 1.3vh 1.2vw; border-bottom: 1px solid var(--hairline); color: var(--muted); font-family: var(--mono); font-size: clamp(9px,.7vw,13px); }
+      .file-tree pre { margin: 0; padding: 2.6vh 1.8vw 3vh; color: var(--ink); font-family: var(--mono); font-size: clamp(11px,.86vw,16px); line-height: 1.9; white-space: pre-wrap; }
+      .file-tree mark { background: none; color: var(--accent); }
+      .workflow { display: grid; grid-template-columns: repeat(5,1fr); border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
+      .workflow-step { position: relative; min-height: 31vh; padding: 3.2vh 1.7vw; border-right: 1px solid var(--hairline); }
+      .workflow-step:last-child { border-right: 0; }
+      .workflow-step small { color: var(--accent); font-family: var(--mono); font-size: clamp(9px,.7vw,13px); letter-spacing: .08em; }
+      .workflow-step strong { display: block; margin: 4.2vh 0 1.8vh; font-size: clamp(22px,1.8vw,35px); font-weight: 500; line-height: 1.3; }
+      .workflow-step p { margin: 0; color: var(--muted); font-size: clamp(12px,.86vw,16px); line-height: 1.6; }
+      .role-sample { display: grid; gap: 2.1vh; margin-top: 3.3vh; }
+      .role-sample div { display: grid; grid-template-columns: 1fr 3fr; align-items: baseline; padding-top: 1.4vh; border-top: 1px solid var(--hairline); }
+      .role-sample small { color: var(--accent); font-family: var(--mono); }
+      .role-sample span { color: var(--muted); font-size: clamp(13px,.94vw,18px); }
+      .motion-sequence { display: grid; gap: 2.1vh; margin-top: 4vh; }
+      .motion-sequence div { display: grid; grid-template-columns: 76px 1fr; align-items: center; gap: 1vw; }
+      .motion-sequence time { color: var(--accent); font-family: var(--mono); font-size: clamp(10px,.75vw,14px); }
+      .motion-sequence i { display: block; height: 1px; background: var(--hairline); transform-origin: left; }
+      .motion-sequence div:nth-child(2) i { background: var(--accent); }
+
+      .closing { grid-column: 2 / span 9; grid-row: 2; align-self: center; }
+      .closing h2 { max-width: 10em; margin-bottom: 3.3vh; font-family: var(--serif); font-size: clamp(50px,5vw,96px); font-weight: 500; letter-spacing: -.055em; line-height: 1.16; }
+      .closing > p:last-child { max-width: 30em; margin: 0; color: rgba(37,38,34,.68); font-size: clamp(15px,1.1vw,21px); line-height: 1.7; }
+      .closing-mark { position: absolute; right: 12vw; top: 45%; width: 14vw; border-top: 1px solid var(--hairline); }
+      .closing-mark::after { position: absolute; top: -5px; right: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); content: ""; }
+      .closing-mark span { display: block; margin-top: 2vh; color: var(--muted); font-family: var(--mono); font-size: clamp(9px,.7vw,13px); text-align: right; }
+
+      .controls { position: fixed; z-index: 5; right: 2.1vw; top: 50%; display: grid; gap: 9px; transform: translateY(-50%); }
+      .controls button { width: 8px; height: 8px; border: 1px solid rgba(37,38,34,.42); border-radius: 50%; padding: 0; background: transparent; cursor: pointer; }
+      .controls button[aria-current="true"] { border-color: var(--accent); background: var(--accent); transform: scale(1.35); }
+      .pause-active .controls button { border-color: rgba(243,240,233,.42); }
+      .pause-active .controls button[aria-current="true"] { border-color: #d78a73; background: #d78a73; }
+      .overview { position: fixed; z-index: 8; inset: 0; display: none; padding: 6vh 6.7vw; background: rgba(243,240,233,.97); color: var(--ink); }
+      .overview.is-open { display: block; }
+      .overview h2 { margin-bottom: 4vh; font-family: var(--serif); font-size: clamp(36px,4vw,76px); font-weight: 500; }
+      .overview__list { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: var(--hairline); }
+      .overview__list button { min-height: 19vh; border: 0; padding: 2vh 1.6vw; background: var(--paper); color: var(--ink); text-align: left; cursor: pointer; }
+      .overview__list small { display: block; margin-bottom: 2vh; color: var(--accent); font-family: var(--mono); }
+      .overview__list strong { display: block; font-family: var(--serif); font-size: clamp(18px,1.55vw,30px); font-weight: 500; line-height: 1.3; }
+      .overview [data-anim] { opacity: 1 !important; transform: none !important; }
+
+      /* Motion is progressive enhancement: content is visible until JS is ready. */
+      [data-anim] { opacity: 1; }
+      body.motion-ready [data-anim] { will-change: opacity, transform; }
+      body.static-mode [data-anim], body.reduce-motion [data-anim], body.capture-mode [data-anim] { opacity: 1 !important; transform: none !important; }
+
+      @media (max-width: 760px) {
+        .shell { padding: 5vh 7vw 4vh; }
+        .hero-copy, .moment, .detail, .evidence, .proposal, .choice, .closing, .reframe { grid-column: 1 / -1; }
+        .opening-evidence, .closing-mark { display: none; }
+        .moment, .detail, .proposal { grid-template-columns: 1fr 1fr; gap: 4vw; }
+        .evidence-head { grid-template-columns: 2fr 1fr; }
+        .controls { display: none; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #deck, .light-field { transition: none !important; animation: none !important; }
+      }
+      .static-mode .light-field, .reduce-motion .light-field, .capture-mode .light-field { animation: none !important; transition: none !important; }
+      .reduce-motion #deck, .capture-mode #deck { transition: none !important; }
+      @media print {
+        [data-anim] { opacity: 1 !important; transform: none !important; }
+        .light-field { animation: none !important; }
+      }
+    </style>
+  </head>
+  <body class="hero-active">
+    <div class="light-field" aria-hidden="true"></div>
+    <div class="static-field" aria-hidden="true"></div>
+    <main id="deck" aria-label="Minimalist HTML PPT Skill 产品介绍">
+      <section class="slide slide--hero" data-hero="true" data-animate="entry" data-sensory-task="用一句个人创作判断让观众理解这是一个可安装的 PPT 方法而非普通模板" data-motion-intent="让标题、解释与 ZIP 交付提示依次建立，表现一套方法被整理成可带走的工具" aria-label="第 1 页：封面钩子">
+        <div class="shell">
+          <header class="meta"><div class="meta__left"><span class="meta__tag">MY RED SKILL</span><span>01 / 12</span></div><span class="meta__right">MINIMALIST HTML PPT · 2026</span></header>
+          <div class="hero-copy"><p class="eyebrow" data-anim>FROM A METHOD TO A SKILL</p><h1 data-anim>我把一套<br>做 PPT 的方法，<br>装进了一个 Skill。</h1><p data-anim>它不替你把文字塞进模板；它先理解故事，再决定每一页应该让观众看见什么。</p></div>
+          <aside class="opening-evidence" data-anim="evidence"><i></i><small>AVAILABLE IN THIS NOTE</small><p>一个 ZIP，<br>交给 Agent 直接使用。</p></aside>
+          <footer class="foot"><span>← → / 滚轮 / 触摸切页 · ESC 索引 · B 静态内容</span><span>单文件 HTML · 直接打开</span></footer>
+        </div>
+      </section>
+
+      <section class="slide" data-animate="quote" data-sensory-task="呈现使用 AI 做 PPT 时仍需人工收拾页面这一创作者共同体验" aria-label="第 2 页：创作困境">
+        <div class="shell">
+          <header class="meta"><div class="meta__left"><span class="meta__tag">THE REAL MOMENT</span><span>02 / 12</span></div><span class="meta__right">AFTER THE FIRST DRAFT</span></header>
+          <div class="moment"><div class="moment-copy"><p class="eyebrow" data-anim>WHY I BUILT IT</p><h2 data-anim>我想让 Agent<br>替我做 PPT。</h2><p data-anim>结果经常是：内容看起来齐了，但故事没有重心、页面没有节奏，最后还是我替 AI 重新收拾一遍。</p></div><aside class="session"><time data-anim>01:13 · STILL EDITING</time><blockquote data-anim="line">“为什么每页都像同一个模板，只是换了一段字？”</blockquote><cite data-anim>一次又一次生成后的真实困惑</cite></aside></div>
+          <footer class="foot"><span>问题不是生成速度</span><span>而是缺少判断与编排</span></footer>
+        </div>
+      </section>
+
+      <section class="slide" data-animate="focus" data-sensory-task="把 AI PPT 的问题从不好看收束为每一页没有明确认知任务" aria-label="第 3 页：问题细节">
+        <div class="shell">
+          <header class="meta"><div class="meta__left"><span class="meta__tag">THE MISSED DETAIL</span><span>03 / 12</span></div><span class="meta__right">A DECK WITHOUT A READING PATH</span></header>
+          <div class="detail"><div class="detail-copy"><p class="eyebrow" data-anim>NOT A STYLE PROBLEM</p><h2 data-anim>真正缺的，<br>不是另一套模板。</h2><p data-anim>而是有人先决定：这一页建立情境、提出判断、给出证据，还是让团队做选择。</p></div><div class="workspace template-demo" data-anim="frame" aria-label="三种不同内容被放进相同版式，导致阅读路径不明确的示意"><div class="workspace__bar"></div><div class="template-demo__rail" data-anim="rail"><i></i><i></i><i></i></div><div class="template-demo__stage"><div class="template-row" data-anim="template"><span class="template-row__task">PRODUCT<br>UPDATE</span><i class="template-row__cell"></i><i class="template-row__cell"></i></div><div class="template-row" data-anim="template"><span class="template-row__task">USER<br>RESEARCH</span><i class="template-row__cell"></i><i class="template-row__cell"></i></div><div class="template-row" data-anim="template"><span class="template-row__task">DESIGN<br>REVIEW</span><i class="template-row__cell"></i><i class="template-row__cell"></i></div></div><svg class="template-demo__path" data-anim="path" viewBox="0 0 420 190" aria-hidden="true"><path pathLength="1" d="M34 18 C148 6 264 42 204 82 S72 104 148 136 S314 154 366 113" /></svg><i class="template-demo__scan" data-anim="scan"></i><div class="template-demo__diagnosis" data-anim="diagnosis"><span>SAME LAYOUT × 3 TASKS</span><strong>NO READING PATH</strong></div></div></div>
+          <footer class="foot"><span>普通对象：一张空白幻灯片</span><span>被忽略的细节：阅读顺序</span></footer>
+        </div>
+      </section>
+
+      <section class="slide slide--pause" data-animate="reframe" data-sensory-task="重新定义好 PPT 为一组认知任务而不是装饰过的页面集合" aria-label="第 4 页：核心重构">
+        <div class="shell">
+          <header class="meta"><div class="meta__left"><span class="meta__tag">REFRAME</span><span>04 / 12</span></div><span class="meta__right">FROM TEMPLATE TO EXPERIENCE</span></header>
+          <div class="reframe"><p class="eyebrow" data-anim>THE DESIGN PRINCIPLE</p><h2><span data-anim="line">好的 PPT，不是装饰页面。</span><br><span data-anim="line">是安排理解发生的顺序。</span></h2><p data-anim>先决定观众如何进入、观察、重新理解、相信证据并做出判断，再选择版式、字体和动效。</p></div>
+          <footer class="foot"><span>方法先于样式</span><span>内容 → 感知 → 页面</span></footer>
+        </div>
+      </section>
+
+      <section class="slide" data-animate="product" data-sensory-task="清楚定义 Skill 的交付物与可安装结构" aria-label="第 5 页：产品是什么">
+        <div class="shell">
+          <header class="meta"><div class="meta__left"><span class="meta__tag">WHAT IT IS</span><span>05 / 12</span></div><span class="meta__right">A DIRECT-OPEN AGENT SKILL</span></header>
+          <div class="proposal"><div class="proposal-copy"><p class="eyebrow" data-anim>MINIMALIST HTML PPT</p><h2 data-anim>一套给 Agent 使用的浏览器原生 PPT 工作流。</h2><p data-anim>从故事、页面任务、视觉系统到语义动效和检查脚本，都放在一个可以审阅、安装和继续修改的 Skill 目录里。</p></div><div class="file-tree" data-anim="product" aria-label="Skill 文件结构"><div class="file-tree__bar"><span>minimalist-html-ppt/</span><span>ZIP</span></div><pre><mark>SKILL.md</mark>&#10;README.md&#10;assets/&#10;  editorial-web-deck/&#10;    template.html&#10;references/&#10;  hara-method.md&#10;  presentation-patterns.md&#10;  runtime.md&#10;scripts/&#10;  check-editorial-deck.js</pre></div></div>
+          <footer class="foot"><span>不是黑盒服务，也不是图片模板</span><span>规则、模板与检查全部可见</span></footer>
+        </div>
+      </section>
+
+      <section class="slide" data-animate="evidence" data-sensory-task="用三个组成部分解释 Skill 如何同时处理故事视觉与运行可靠性" aria-label="第 6 页：三个能力层">
+        <div class="shell">
+          <header class="meta"><div class="meta__left"><span class="meta__tag">THREE LAYERS</span><span>06 / 12</span></div><span class="meta__right">METHOD · VISUAL · RUNTIME</span></header>
+          <div class="evidence"><div class="evidence-head"><h2 data-anim>它不是只会排版，<br>而是同时处理三层问题。</h2><p data-anim>三层彼此独立：故事方法不等于视觉皮肤，视觉系统也不应该破坏浏览器运行与离线交付。</p></div><div class="signals"><article class="signal" data-anim="signal"><small>01 · METHOD</small><strong>故事</strong><p>从日常观察出发，写出 reframe、证据与观众最终应该带走的判断。</p></article><article class="signal" data-anim="signal"><small>02 · VISUAL</small><strong>视觉</strong><p>用纸色、网格、字体角色和克制的强调色建立统一阅读气质。</p></article><article class="signal" data-anim="signal"><small>03 · RUNTIME</small><strong>交付</strong><p>单 HTML、横向切页、语义动效、索引、静态模式和失败降级。</p></article></div></div>
+          <footer class="foot"><span>方法决定讲什么</span><span>视觉与运行时决定如何被理解</span></footer>
+        </div>
+      </section>
+
+      <section class="slide" data-animate="evidence" data-sensory-task="展示从输入材料到验证交付的完整生成流程" aria-label="第 7 页：工作流程">
+        <div class="shell">
+          <header class="meta"><div class="meta__left"><span class="meta__tag">WORKFLOW</span><span>07 / 12</span></div><span class="meta__right">FIVE DECISIONS BEFORE DELIVERY</span></header>
+          <div class="evidence"><div class="evidence-head"><h2 data-anim>Agent 不是直接写页面，<br>而是连续做五次判断。</h2><p data-anim>每一步都有明确输出，避免在视觉完成后才发现故事顺序错了。</p></div><div class="workflow"><article class="workflow-step" data-anim="signal"><small>01</small><strong>理解材料</strong><p>观众是谁，分享后希望发生什么。</p></article><article class="workflow-step" data-anim="signal"><small>02</small><strong>写感知简报</strong><p>观察、感受、重构与余味。</p></article><article class="workflow-step" data-anim="signal"><small>03</small><strong>安排故事</strong><p>进入、细节、证据、方案与决定。</p></article><article class="workflow-step" data-anim="signal"><small>04</small><strong>选择页面</strong><p>每页只承担一个认知任务。</p></article><article class="workflow-step" data-anim="signal"><small>05</small><strong>渲染检查</strong><p>切页、动效、字体、截断和降级。</p></article></div></div>
+          <footer class="foot"><span>先建立故事，再生成视觉</span><span>最后检查真实渲染结果</span></footer>
+        </div>
+      </section>
+
+      <section class="slide" data-animate="decision" data-sensory-task="解释字体颜色与留白不是随机装饰而是承担不同叙事角色" aria-label="第 8 页：视觉系统">
+        <div class="shell">
+          <header class="meta"><div class="meta__left"><span class="meta__tag">VISUAL SYSTEM</span><span>08 / 12</span></div><span class="meta__right">ONE PAPER · ONE ACCENT · THREE ROLES</span></header>
+          <div class="choice"><h2 data-anim>风格不是“米白＋宋体”，而是每个视觉选择都有职责。</h2><div class="choice-grid"><article data-anim="left"><small>TYPE ROLES</small><h3>衬线负责观察，黑体负责工作。</h3><div class="role-sample"><div><small>SERIF</small><span>进入、用户原话、reframe、余味</span></div><div><small>SANS</small><span>分析、证据、产品、决策</span></div><div><small>MONO</small><span>时间、页码、样本与方法标签</span></div></div></article><article data-anim="right"><small>COLOR ROLES</small><h3>一种纸色，一个强调语义。</h3><p>白不是空背景，而是纸、光和接受信息的空间；红褐只标记被发现的痕迹、选择或最终落点。</p></article></div><p class="decision-cost" data-anim><b>约束：</b>不为了“高级感”增加第四套字体、多种亮色或无意义装饰。</p></div>
+          <footer class="foot"><span>视觉角色来自内容角色</span><span>克制不是减少，而是让关系更清楚</span></footer>
+        </div>
+      </section>
+
+      <section class="slide" data-animate="focus" data-sensory-task="解释语义动效如何与横向切页共同安排阅读顺序" aria-label="第 9 页：语义动效">
+        <div class="shell"><header class="meta"><div class="meta__left"><span class="meta__tag">SEMANTIC MOTION</span><span>09 / 12</span></div><span class="meta__right">MOTION FOLLOWS READING</span></header><div class="detail"><div class="detail-copy"><p class="eyebrow" data-anim>NOT A GENERIC FADE-UP</p><h2 data-anim>动效不是让页面更炫，<br>而是决定先看什么。</h2><p data-anim>切页负责空间移动；标题、证据、界面和注释按页面任务依次成立。回到旧页会重播，快速翻页会取消旧动画。</p></div><div class="workspace" data-anim="frame" aria-label="动效时间序列"><div class="workspace__bar"></div><div class="motion-sequence"><div data-anim="target"><time>000ms</time><i></i></div><div data-anim="cursor"><time>300ms</time><i></i></div><div data-anim="trace"><time>680ms</time><i></i></div></div><span class="workspace__trace">PAGE → TITLE → EVIDENCE</span></div></div><footer class="foot"><span>原生 Web Animations API</span><span>B 保留切页，只关闭内容动效</span></footer></div>
+      </section>
+
+      <section class="slide" data-animate="evidence" data-sensory-task="列出单文件交付导航与降级三项可验证结果" aria-label="第 10 页：交付可靠性">
+        <div class="shell"><header class="meta"><div class="meta__left"><span class="meta__tag">DELIVERY</span><span>10 / 12</span></div><span class="meta__right">DIRECT OPEN · OFFLINE · TESTABLE</span></header><div class="evidence"><div class="evidence-head"><h2 data-anim>最终交付的，不是截图。<br>而是一份真正能播放的 HTML。</h2><p data-anim>没有构建步骤，也不依赖在线服务。模板和检查脚本一起交付，让 Agent 不只负责生成，也负责验证。</p></div><div class="signals"><article class="signal" data-anim="signal"><small>PLAY</small><strong>1 HTML</strong><p>方向键、滚轮、触摸、URL hash 与 ESC 页面索引。</p></article><article class="signal" data-anim="signal"><small>MOTION</small><strong>8 recipes</strong><p>封面、引语、聚焦、重构、证据、产品、决策和余味。</p></article><article class="signal" data-anim="signal"><small>FALLBACK</small><strong>4 states</strong><p>静态内容、减少动态、截图模式与打印最终态。</p></article></div></div><footer class="foot"><span>内容在动画失败时仍然可读</span><span>检查脚本阻止关键运行错误</span></footer></div>
+      </section>
+
+      <section class="slide" data-animate="decision" data-sensory-task="帮助观众判断这个 Skill 是否适合自己的工作场景" aria-label="第 11 页：适用边界">
+        <div class="shell"><header class="meta"><div class="meta__left"><span class="meta__tag">FIT</span><span>11 / 12</span></div><span class="meta__right">KNOW THE BOUNDARY</span></header><div class="choice"><h2 data-anim>它适合有观点的产品故事，不适合把所有信息塞进一页。</h2><div class="choice-grid"><article data-anim="left"><small>GOOD FIT</small><h3>设计评审、产品发布、策略叙事与创意提案</h3><p>适合产品经理、设计师、独立开发者和需要有表达气质的团队汇报。</p></article><article data-anim="right"><small>NOT THE BEST FIT</small><h3>密集培训、财务表格与多人实时编辑</h3><p>如果必须交付可编辑 PPTX、塞入大量表格或多人同时改稿，应选择其他工具。</p></article></div><p class="decision-cost" data-anim><b>它的选择：</b>用更少页面对象，换取更清楚的观点、节奏和阅读顺序。</p></div><footer class="foot"><span>明确不适合什么，才能知道它真正擅长什么</span><span>产品边界也是设计的一部分</span></footer></div>
+      </section>
+
+      <section class="slide slide--hero" data-hero="true" data-animate="aftertaste" data-sensory-task="邀请观众下载 ZIP 关注创作者并把自己的产品故事交给 Skill" data-motion-intent="让下载提示与最终落点最后出现，把看完演示转化为关注和实际安装" aria-label="第 12 页：下载与关注">
+        <div class="shell"><header class="meta"><div class="meta__left"><span class="meta__tag">TRY THE SKILL</span><span>12 / 12</span></div><span class="meta__right">ZIP ATTACHED TO THIS NOTE</span></header><div class="closing"><p class="eyebrow" data-anim>TAKE THE METHOD WITH YOU</p><h2 data-anim>把你的产品故事，<br>交给它试一次。</h2><p data-anim>ZIP 会随这篇笔记一起分享。安装后，把产品材料、目标观众和希望发生的行动告诉 Agent；如果你想继续看到这类原创 Skill，欢迎关注我。</p></div><div class="closing-mark" data-anim="destination"><span>DOWNLOAD ZIP<br>FOLLOW FOR MORE</span></div><footer class="foot"><span>收藏 · 下载 · 安装 · 讲一个更完整的故事</span><span>12 / 12</span></footer></div>
+      </section>
+    </main>
+    <nav class="controls" aria-label="页码导航"></nav>
+    <aside class="overview" aria-label="页面索引"><h2>索引</h2><div class="overview__list"></div></aside>
+    <script>
+      const slides = [...document.querySelectorAll('.slide')];
+      const deck = document.querySelector('#deck');
+      const dots = document.querySelector('.controls');
+      const overview = document.querySelector('.overview');
+      const overviewList = document.querySelector('.overview__list');
+      let current = 0, wheelLock = false, touchStart = 0, playTimer = 0;
+      let staticMode = false;
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      const captureMode = new URLSearchParams(location.search).has('capture');
+      const activeAnimations = new Set();
+      const MOTION = {
+        enter: 620, hero: 820, reframe: 760,
+        tight: 70, normal: 100, loose: 150,
+        offsetX: 12, offsetY: 10,
+        playDelay: 300,
+        ease: 'cubic-bezier(.22,1,.36,1)'
+      };
+      const labels = ['封面钩子', '创作困境', '问题细节', '核心重构', '产品是什么', '三个能力层', '工作流程', '视觉系统', '语义动效', '交付可靠性', '适用边界', '下载与关注'];
+      deck.style.width = `${slides.length * 100}vw`;
+      const total = String(slides.length).padStart(2, '0');
+      slides.forEach((slide, index) => {
+        const dot = document.createElement('button');
+        dot.type = 'button'; dot.ariaLabel = `跳到第 ${index + 1} 页`; dot.addEventListener('click', () => show(index)); dots.append(dot);
+        const item = document.createElement('button');
+        item.type = 'button'; item.innerHTML = `<small>${String(index + 1).padStart(2, '0')} / ${total}</small><strong>${labels[index]}</strong>`;
+        item.addEventListener('click', () => { overview.classList.remove('is-open'); show(index); }); overviewList.append(item);
+      });
+      function motionDisabled() { return staticMode || reducedMotion.matches || captureMode || !Element.prototype.animate; }
+      function cancelMotion() {
+        clearTimeout(playTimer);
+        activeAnimations.forEach(animation => animation.cancel());
+        activeAnimations.clear();
+      }
+      function finalState(slide) {
+        slide.querySelectorAll('[data-anim]').forEach(element => {
+          element.style.opacity = '1';
+          element.style.transform = 'none';
+        });
+      }
+      function prepareSlide(slide) {
+        if (motionDisabled()) { finalState(slide); return; }
+        slide.querySelectorAll('[data-anim]').forEach(element => {
+          element.style.opacity = '0';
+          element.style.transform = 'none';
+        });
+      }
+      function animateElement(element, keyframes, options = {}) {
+        const animation = element.animate(keyframes, {
+          duration: options.duration ?? MOTION.enter,
+          delay: options.delay ?? 0,
+          easing: options.easing ?? MOTION.ease,
+          fill: 'both'
+        });
+        activeAnimations.add(animation);
+        animation.finished.then(() => {
+          activeAnimations.delete(animation);
+          element.style.opacity = '1';
+          element.style.transform = 'none';
+          animation.cancel();
+        }).catch(() => activeAnimations.delete(animation));
+        return animation;
+      }
+      function fadeUp(element, delay = 0, options = {}) {
+        return animateElement(element, [
+          { opacity: 0, transform: `translateY(${options.y ?? MOTION.offsetY}px)` },
+          { opacity: 1, transform: 'translateY(0)' }
+        ], { delay, duration: options.duration });
+      }
+      function fadeSide(element, from, delay = 0, options = {}) {
+        return animateElement(element, [
+          { opacity: 0, transform: `translateX(${from}px)` },
+          { opacity: 1, transform: 'translateX(0)' }
+        ], { delay, duration: options.duration });
+      }
+      function playSlide(index) {
+        const slide = slides[index];
+        if (!slide) return;
+        if (motionDisabled()) { finalState(slide); return; }
+        const recipe = slide.dataset.animate || 'cascade';
+        const all = [...slide.querySelectorAll('[data-anim]')];
+        if (!all.length) return;
+
+        if (recipe === 'entry') {
+          const copy = all.filter(el => !['evidence'].includes(el.dataset.anim));
+          copy.forEach((el, i) => fadeUp(el, 40 + i * MOTION.loose, { duration: MOTION.hero }));
+          const evidence = all.find(el => el.dataset.anim === 'evidence');
+          if (evidence) fadeSide(evidence, 14, 560, { duration: 720 });
+          return;
+        }
+        if (recipe === 'quote') {
+          const line = all.find(el => el.dataset.anim === 'line');
+          all.filter(el => el !== line).forEach((el, i) => fadeUp(el, i * MOTION.normal));
+          if (line) fadeUp(line, 430, { y: 6, duration: 760 });
+          return;
+        }
+        if (recipe === 'focus') {
+          const copy = all.filter(el => !el.dataset.anim);
+          copy.forEach((el, i) => fadeUp(el, i * MOTION.normal));
+          const frame = all.find(el => el.dataset.anim === 'frame');
+          const templateDemo = slide.querySelector('.template-demo');
+          if (templateDemo) {
+            const templates = all.filter(el => el.dataset.anim === 'template');
+            const rail = all.find(el => el.dataset.anim === 'rail');
+            const path = all.find(el => el.dataset.anim === 'path');
+            const scan = all.find(el => el.dataset.anim === 'scan');
+            const diagnosis = all.find(el => el.dataset.anim === 'diagnosis');
+            if (frame) animateElement(frame, [{opacity:0,transform:'scale(.985)'},{opacity:1,transform:'scale(1)'}], {delay:220,duration:620});
+            if (rail) animateElement(rail, [{opacity:0,transform:'scaleY(.2)'},{opacity:1,transform:'scaleY(1)'}], {delay:420,duration:620});
+            templates.forEach((el, i) => animateElement(el, [{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}], {delay:500+i*210,duration:600}));
+            if (path) animateElement(path, [{opacity:0},{opacity:1}], {delay:1120,duration:520});
+            const pathLine = path?.querySelector('path');
+            if (pathLine) animateElement(pathLine, [{strokeDashoffset:1},{strokeDashoffset:0}], {delay:1120,duration:1100,easing:'cubic-bezier(.45,0,.2,1)'});
+            if (scan) animateElement(scan, [
+              {opacity:0,transform:'translate(-250px,-145px)'},
+              {opacity:1,transform:'translate(-250px,-145px)',offset:.10},
+              {opacity:1,transform:'translate(-95px,-122px)',offset:.38},
+              {opacity:1,transform:'translate(-190px,-60px)',offset:.62},
+              {opacity:1,transform:'translate(-58px,-16px)',offset:.82},
+              {opacity:1,transform:'translate(0,0)'}
+            ], {delay:1120,duration:1200,easing:'cubic-bezier(.45,0,.2,1)'});
+            if (diagnosis) fadeUp(diagnosis, 2060, {y:5,duration:560});
+            return;
+          }
+          const target = all.find(el => el.dataset.anim === 'target');
+          const cursor = all.find(el => el.dataset.anim === 'cursor');
+          const trace = all.find(el => el.dataset.anim === 'trace');
+          if (frame) animateElement(frame, [{opacity:0},{opacity:1}], {delay:260,duration:560});
+          if (target) animateElement(target, [{opacity:0},{opacity:1}], {delay:520,duration:520});
+          if (cursor) animateElement(cursor, [{opacity:0,transform:'translate(7px,9px) rotate(-14deg)'},{opacity:1,transform:'translate(0,0) rotate(-14deg)'}], {delay:700,duration:680});
+          if (trace) fadeUp(trace, 980, {y:5,duration:520});
+          return;
+        }
+        if (recipe === 'reframe') {
+          const lines = all.filter(el => el.dataset.anim === 'line');
+          const others = all.filter(el => el.dataset.anim !== 'line');
+          others.forEach((el, i) => fadeUp(el, i === 0 ? 0 : 620, {y:6,duration:MOTION.reframe}));
+          lines.forEach((el, i) => fadeUp(el, 170 + i * 210, {y:7,duration:MOTION.reframe}));
+          return;
+        }
+        if (recipe === 'evidence') {
+          const head = all.filter(el => el.dataset.anim !== 'signal');
+          const signals = all.filter(el => el.dataset.anim === 'signal');
+          head.forEach((el, i) => fadeUp(el, i * 120));
+          signals.forEach((el, i) => {
+            animateElement(el, [{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}], {delay:320+i*130,duration:620});
+            const number = el.querySelector('strong');
+            if (number) animateElement(number, [{opacity:0,transform:'scale(.94)'},{opacity:1,transform:'scale(1)'}], {delay:440+i*130,duration:620});
+          });
+          return;
+        }
+        if (recipe === 'product') {
+          const copy = all.filter(el => !el.dataset.anim);
+          copy.forEach((el, i) => fadeUp(el, i * MOTION.normal));
+          const product = all.find(el => el.dataset.anim === 'product');
+          if (product) animateElement(product, [{opacity:0,transform:'scale(.985)'},{opacity:1,transform:'scale(1)'}], {delay:300,duration:720});
+          all.filter(el => el.dataset.anim === 'annotation').forEach((el, i) => fadeSide(el, -18, 700+i*180, {duration:580}));
+          return;
+        }
+        if (recipe === 'decision') {
+          const title = all.find(el => !el.dataset.anim);
+          const left = all.find(el => el.dataset.anim === 'left');
+          const right = all.find(el => el.dataset.anim === 'right');
+          const cost = all.filter(el => !el.dataset.anim)[1];
+          if (title) fadeUp(title, 0);
+          if (left) fadeSide(left, -MOTION.offsetX, 250, {duration:680});
+          if (right) fadeSide(right, MOTION.offsetX, 470, {duration:680});
+          if (cost) fadeUp(cost, 820, {y:6,duration:560});
+          return;
+        }
+        if (recipe === 'aftertaste') {
+          const destination = all.find(el => el.dataset.anim === 'destination');
+          all.filter(el => el !== destination).forEach((el, i) => fadeUp(el, 80+i*MOTION.loose, {y:7,duration:MOTION.hero}));
+          if (destination) fadeSide(destination, -18, 640, {duration:900});
+          return;
+        }
+        all.forEach((el, i) => fadeUp(el, i * MOTION.normal));
+      }
+      function updateMotionMode() {
+        document.body.classList.toggle('static-mode', staticMode);
+        document.body.classList.toggle('reduce-motion', reducedMotion.matches);
+        document.body.classList.toggle('capture-mode', captureMode);
+        if (motionDisabled()) { cancelMotion(); finalState(slides[current]); }
+        else { prepareSlide(slides[current]); playSlide(current); }
+      }
+      function show(index, initial = false) {
+        const next = Math.max(0, Math.min(index, slides.length - 1));
+        cancelMotion();
+        finalState(slides[current]);
+        prepareSlide(slides[next]);
+        current = next;
+        deck.style.transform = `translateX(${-current * 100}vw)`;
+        slides.forEach((slide, i) => slide.setAttribute('aria-current', i === current ? 'page' : 'false'));
+        [...dots.children].forEach((dot, i) => dot.setAttribute('aria-current', String(i === current)));
+        document.body.classList.toggle('hero-active', slides[current].dataset.hero === 'true');
+        document.body.classList.toggle('pause-active', slides[current].classList.contains('slide--pause'));
+        history.replaceState(null, '', `#${current + 1}`);
+        playTimer = setTimeout(() => playSlide(current), initial ? 40 : MOTION.playDelay);
+      }
+      function move(delta) { show(current + delta); }
+      addEventListener('keydown', event => {
+        if (event.key === 'ArrowRight' || event.key === ' ') move(1);
+        if (event.key === 'ArrowLeft') move(-1);
+        if (event.key === 'Escape') overview.classList.toggle('is-open');
+        if (event.key.toLowerCase() === 'b') { staticMode = !staticMode; updateMotionMode(); }
+      });
+      addEventListener('wheel', event => {
+        if (wheelLock || Math.abs(event.deltaY) < 24) return;
+        wheelLock = true; move(event.deltaY > 0 ? 1 : -1); setTimeout(() => wheelLock = false, 760);
+      }, { passive: true });
+      addEventListener('touchstart', event => touchStart = event.changedTouches[0].screenX, { passive: true });
+      addEventListener('touchend', event => { const delta = event.changedTouches[0].screenX - touchStart; if (Math.abs(delta) > 48) move(delta < 0 ? 1 : -1); }, { passive: true });
+      reducedMotion.addEventListener?.('change', updateMotionMode);
+      const initial = Number(location.hash.slice(1)) - 1;
+      document.body.classList.add('motion-ready');
+      updateMotionMode();
+      show(Number.isInteger(initial) ? initial : 0, true);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>agent-caption — captions for any video, in any language, 100% local</title>
+  <meta name="description" content="Free, open-source captioning that any AI agent can run. Add accurate, perfectly-timed captions/subtitles to any video or song in 99 languages (Hinglish-first), for speech and music. 100% local — nothing uploaded." />
+  <meta property="og:title" content="agent-caption" />
+  <meta property="og:description" content="Add captions to any video, in any language — 100% local. Hinglish-first, speech + music, forced-alignment timing. Free, MIT, for any AI agent." />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      --bg:#0c0c10; --surface:#15151c; --text:#ececed; --muted:#9a9aa6;
+      --accent:#ff6b4a; --accent2:#ffd0a8; --border:rgba(255,255,255,.09);
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      background:var(--bg); color:var(--text);
+      font-family:"Space Grotesk",system-ui,sans-serif;
+      line-height:1.6; -webkit-font-smoothing:antialiased;
+      background-image:radial-gradient(60% 50% at 50% -5%, rgba(255,107,74,.14), transparent 70%);
+    }
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:880px;margin:0 auto;padding:0 24px}
+    code,.mono{font-family:"JetBrains Mono",monospace}
+
+    nav{display:flex;align-items:center;justify-content:space-between;padding:26px 0}
+    .brand{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:18px;letter-spacing:-.01em}
+    .brand .logo{display:block;filter:drop-shadow(0 4px 12px rgba(255,107,74,.35))}
+    .brand b{color:var(--accent)}
+    .nav-link{color:var(--muted);font-size:15px;border:1px solid var(--border);padding:8px 16px;border-radius:999px;transition:.2s}
+    .nav-link:hover{color:var(--text);border-color:rgba(255,255,255,.25)}
+
+    .hero{padding:66px 0 40px;text-align:center}
+    .pill{display:inline-block;font-size:13px;color:var(--accent2);background:rgba(255,107,74,.1);border:1px solid rgba(255,107,74,.25);padding:6px 14px;border-radius:999px;margin-bottom:26px;letter-spacing:.02em}
+    h1{font-size:clamp(34px,6vw,58px);line-height:1.05;font-weight:700;letter-spacing:-.03em}
+    h1 .g{background:linear-gradient(100deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .sub{color:var(--muted);font-size:clamp(16px,2.2vw,20px);max-width:620px;margin:22px auto 0}
+
+    .dot{width:11px;height:11px;border-radius:50%}
+    .lead{color:var(--muted);font-size:15px;max-width:580px;margin:32px auto 14px}
+    .lead b{color:var(--text);font-weight:600}
+    .hero-prompt{max-width:760px;margin:0 auto;text-align:left}
+
+    .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+    .btn{padding:13px 26px;border-radius:11px;font-weight:600;font-size:16px;transition:.2s}
+    .btn.primary{background:var(--accent);color:#1a0a05}
+    .btn.primary:hover{filter:brightness(1.08)}
+    .btn.ghost{border:1px solid var(--border);color:var(--text)}
+    .btn.ghost:hover{border-color:rgba(255,255,255,.3)}
+
+    /* copy-paste prompt box */
+    .prompt{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 30px 70px -40px rgba(255,107,74,.4)}
+    .prompt-bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--border)}
+    .prompt-bar .tag{margin-left:6px;font-family:"JetBrains Mono";font-size:12px;color:var(--muted)}
+    .prompt pre{margin:0;padding:22px 24px;font-family:"JetBrains Mono",monospace;font-size:13.5px;line-height:1.75;color:#d4d4dc;white-space:pre-wrap;word-break:break-word;max-height:none}
+    .prompt pre .c{color:var(--muted)}
+    .prompt pre .p{color:var(--accent)}
+    .copy2{margin-left:auto;font-family:"JetBrains Mono";font-size:12.5px;color:#1a0a05;background:var(--accent);border:none;border-radius:8px;padding:6px 14px;cursor:pointer;font-weight:600;transition:.2s}
+    .copy2:hover{filter:brightness(1.08)}
+
+    .stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:46px 0 8px;color:var(--muted);font-size:14px}
+    .stats span{border:1px solid var(--border);border-radius:999px;padding:6px 14px}
+    .stats b{color:var(--text);font-weight:600}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:50px 0}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px}
+    .card h3{font-size:17px;font-weight:600;margin-bottom:7px}
+    .card h3 i{color:var(--accent);font-style:normal;margin-right:8px}
+    .card p{color:var(--muted);font-size:14.5px}
+
+    .agents{text-align:center;margin:14px 0 44px;color:var(--muted);font-size:15px}
+    .agents b{color:var(--text);font-weight:600}
+
+    footer{border-top:1px solid var(--border);padding:28px 0 50px;text-align:center;color:var(--muted);font-size:14px}
+    footer a{color:var(--accent2)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="./" aria-label="agent-caption home">
+        <svg class="logo" width="30" height="30" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs><linearGradient id="lc" x1="6" y1="6" x2="42" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#ff6b4a"/><stop offset="1" stop-color="#ffd0a8"/></linearGradient></defs>
+          <path d="M11 6h26a7 7 0 0 1 7 7v15a7 7 0 0 1-7 7H22l-8 7v-7h-3a7 7 0 0 1-7-7V13a7 7 0 0 1 7-7z" fill="url(#lc)"/>
+          <path d="M24 10.5 25.7 15.3 30.5 17 25.7 18.7 24 23.5 22.3 18.7 17.5 17 22.3 15.3Z" fill="#0c0c10"/>
+          <rect x="14" y="26.4" width="20" height="3.1" rx="1.55" fill="#0c0c10"/>
+          <rect x="14" y="31" width="12" height="3.1" rx="1.55" fill="#0c0c10"/>
+        </svg>
+        <span>agent<b>-</b>caption</span>
+      </a>
+      <a class="nav-link" href="https://github.com/ahkamboh/agent-caption">GitHub ↗</a>
+    </nav>
+
+    <header class="hero">
+      <span class="pill">free · open-source · MIT · 100% local</span>
+      <h1>Add captions to any video.<br/><span class="g">Any language. Locally.</span></h1>
+      <p class="sub">Accurate, perfectly-timed captions &amp; subtitles for any video or song — Hinglish-first, speech <em>and</em> music. Words from speech recognition, timing from forced alignment on the waveform. Nothing uploaded.</p>
+
+      <p class="lead">Paste this into <b>Claude Code · Cursor · Codex · ChatGPT</b> — or any AI agent. It clones, sets up, and captions your file. 100% on your machine.</p>
+
+      <div class="prompt hero-prompt">
+        <div class="prompt-bar">
+          <span class="dot" style="background:#ff5f57"></span>
+          <span class="dot" style="background:#febc2e"></span>
+          <span class="dot" style="background:#28c840"></span>
+          <span class="tag">setup prompt — paste &amp; go</span>
+          <button class="copy2" id="copyPrompt" type="button">copy prompt</button>
+        </div>
+<pre id="promptText"><span class="c"># paste me into your AI agent ↓</span>
+You are a captioning agent for the open-source repo github.com/ahkamboh/agent-caption.
+It adds accurate, perfectly-timed captions to any video or song, in any language —
+100% on my machine, nothing uploaded.
+
+1. clone + set up (one time):
+   <span class="p">git clone https://github.com/ahkamboh/agent-caption</span>
+   <span class="p">cd agent-caption &amp;&amp; python setup.py</span>
+2. read ./SKILL.md and follow it exactly.
+3. ask me for the file path (and the language if it isn't English).
+4. caption it:
+   <span class="p">python caption.py "&lt;my file&gt;" --lang en</span>
+   (song? add --content music · Hinglish? add --hinglish ·
+    want a look? --style hormozi|tiktok|beast|neon|gradient|clean)
+5. show me the output path:  &lt;my file&gt;.captioned.mp4
+
+If anything needs my input (file path, language, style), ask me first.</pre>
+      </div>
+
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/ahkamboh/agent-caption">View on GitHub</a>
+        <a class="btn ghost" href="https://github.com/ahkamboh/agent-caption/blob/master/SKILL.md">Read the docs</a>
+      </div>
+
+      <div class="stats">
+        <span><b>1100+</b> languages</span>
+        <span><b>100%</b> local</span>
+        <span><b>speech</b> + music</span>
+        <span><b>MIT</b> licensed</span>
+      </div>
+    </header>
+
+    <section style="margin:6px 0 0">
+      <div class="wrap" style="max-width:780px">
+        <video src="assets/demo.mp4" poster="assets/demo-poster.png" controls playsinline preload="metadata"
+          style="width:100%;border-radius:16px;border:1px solid var(--border);box-shadow:0 30px 70px -40px rgba(255,107,74,.45);display:block;background:#000"></video>
+        <p style="text-align:center;color:var(--muted);font-size:14.5px;margin-top:14px">
+          One video, captioned in <b style="color:var(--text)">11 languages</b> — <b style="color:var(--accent)">1100+ supported</b>, speech &amp; songs, 100% on your device.
+        </p>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card"><h3><i>◐</i>Any language + Hinglish</h3><p>English by default, first-class Hinglish / code-switch, and 1100+ languages aligned via MMS.</p></div>
+      <div class="card"><h3><i>♪</i>Speech &amp; music</h3><p>Podcasts, interviews, talking-head — and songs, with Demucs vocal isolation for clean lyrics.</p></div>
+      <div class="card"><h3><i>⏱</i>Never drifts</h3><p>Forced alignment pins every word to the waveform, so captions are never early or late.</p></div>
+      <div class="card"><h3><i>✦</i>15 famous styles</h3><p>Hormozi, TikTok, beast, neon, gradient… with bundled fonts. Or describe your own look.</p></div>
+      <div class="card"><h3><i>⌘</i>Runs on your machine</h3><p>Windows · macOS · Linux. The model downloads once, then it works fully offline.</p></div>
+      <div class="card"><h3><i>↯</i>For any AI agent</h3><p>Claude Code, Cursor, Codex, ChatGPT, Gemini, Grok — point it at the repo and say “caption this”.</p></div>
+    </section>
+
+    <footer>
+      MIT · built by <a href="https://alihamzakamboh.com">Ali Hamza Kamboh</a> · <a href="https://github.com/ahkamboh/agent-caption">github.com/ahkamboh/agent-caption</a>
+    </footer>
+  </div>
+
+  <script>
+    // Canonical prompt text — what actually gets copied (kept in sync with the <pre> above).
+    const PROMPT = [
+      'You are a captioning agent for the open-source repo github.com/ahkamboh/agent-caption.',
+      'It adds accurate, perfectly-timed captions to any video or song, in any language —',
+      '100% on my machine, nothing uploaded.',
+      '',
+      '1. clone + set up (one time):',
+      '   git clone https://github.com/ahkamboh/agent-caption',
+      '   cd agent-caption && python setup.py',
+      '2. read ./SKILL.md and follow it exactly.',
+      "3. ask me for the file path (and the language if it isn't English).",
+      '4. caption it:',
+      '   python caption.py "<my file>" --lang en',
+      '   (song? add --content music · Hinglish? add --hinglish ·',
+      '    want a look? --style hormozi|tiktok|beast|neon|gradient|clean)',
+      '5. show me the output path:  <my file>.captioned.mp4',
+      '',
+      'If anything needs my input (file path, language, style), ask me first.'
+    ].join('\n');
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text);
+      }
+      // Fallback for non-secure contexts / older browsers.
+      return new Promise((resolve, reject) => {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-1000px';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          ok ? resolve() : reject(new Error('execCommand failed'));
+        } catch (e) { reject(e); }
+      });
+    }
+
+    const pbtn = document.getElementById('copyPrompt');
+    pbtn.addEventListener('click', () => {
+      copyText(PROMPT).then(() => {
+        pbtn.textContent = 'copied ✓';
+        setTimeout(() => (pbtn.textContent = 'copy prompt'), 1700);
+      }).catch(() => {
+        pbtn.textContent = 'press ⌘/Ctrl+C';
+        setTimeout(() => (pbtn.textContent = 'copy prompt'), 2000);
+      });
+    });
+  </script>
+</body>
+</html>

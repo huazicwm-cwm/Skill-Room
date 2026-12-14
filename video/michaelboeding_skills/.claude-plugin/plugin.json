@@ -1,0 +1,11 @@
+{
+  "name": "skills",
+  "version": "5.30.0",
+  "description": "Personal collection of agent skills using the open SKILL.md standard",
+  "author": {
+    "name": "Michael Boeding",
+    "url": "https://github.com/michaelboeding"
+  },
+  "homepage": "https://github.com/michaelboeding/skills",
+  "license": "MIT"
+}
