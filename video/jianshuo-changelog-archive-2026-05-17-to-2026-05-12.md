@@ -1,0 +1,94 @@
+# jianshuo claude-skills changelog archive — 2026-05-17 to 2026-05-12
+
+Verbatim dated entries (6 dates, newest first) from the archive indexed by
+`jianshuo_claude-skills-changelog-archive.md`.
+Converting-text-to-video, wangjianshuo-perspective and its expression constraints, eating-and-growing step changes, marketplace plugin and MIT licence, promoting-skills rename, and the 2026-05-12 gerund renames with all 13 old-to-new mappings.
+Entries record the state on their date; superseded designs stand as history.
+For current final form read `jianshuo_claude-skills/CHANGELOG.md`.
+
+---
+
+## [2026-05-17]
+
+### Changed
+
+- **`wjs-publishing-wechat`** — Scripts reorganized into a `scripts/` subdirectory (gen-cover-ai.sh, gen-illustration.sh, publish.sh, upload-draft.sh moved); two new comment-fetching scripts added: `fetch-comments.sh` (API-based) and `fetch-comments-by-cookie.sh` (browser-cookie auth, no API key needed); `mass-send.sh` added for batch messaging; `upload-draft.sh` substantially expanded. Installation instructions in skill-promo articles simplified: replaced the per-platform `cp -r` command table with a single "tell your AI agent to install the SKILL.md URL" instruction (agent installs it natively; Hermes gets its own one-liner). `## 后注` is no longer a default article section — it's opt-in only for genuine footnotes. Illustration placement logic updated to match.
+- **`wjs-eating-and-growing`** — Skill description made fully user-agnostic ("帮用户" not "帮王建硕"). Step 3 renamed from "旧权重" to "旧参数" throughout — a terminology clarification that makes the distinction from Step 4's "新参数" cleaner. Removed attribution to Mars 任鑫 from the framework table. Refined example prompts in Steps 1 and 2.
+- **`wangjianshuo-perspective`** — Minor style refinement in the out-of-scope handling note: removed the illustrative "correct me if I am wrong" phrase (the broader guidance still instructs Claude to handle uncertainty with humility).
+
+## [2026-05-16]
+
+### Changed
+
+- **`wangjianshuo-perspective`** — added three new expression constraints to the bilingual style guide: (1) **惜字如金** (brevity): short is always the default — if removing a sentence loses nothing, cut it; (2) **平** (plainness): explicit small-word examples, e.g. prefer "用" over "使用", "想" over "思考"; (3) **不用反问句** (no rhetorical questions): say "this is wrong" directly rather than "isn't this wrong?" — genuine open questions are fine, rhetorical装腔 ones are not. The "绝不做的" (never-do) list updated to include all three constraints.
+- **`wjs-eating-and-growing`** — added a full worked example (朋友群约吃饭 scenario) showing what a complete 5-line output looks like in practice, plus a 4-step "why" ladder so both users and Claude can verify that each row genuinely answers the row above it.
+- **`wjs-publishing-wechat`** — multiple iterative content updates.
+- **`.claude` settings** — disabled background worktree isolation for this repo.
+
+## [2026-05-15]
+
+### Changed
+
+- **`wjs-eating-and-growing`** — expanded from 4 steps to 5. The new fifth step separates "旧权重 (old pattern)" from "新参数 (new parameter)": users now explicitly name the entrenched interpretation pattern they're overwriting (Step 3) before defining the replacement response mode (Step 4), making the L3-weight update more precise. Final output block is now 5 lines: 堑 / 自动输出 / 旧权重 / 新参数 / 下次的那一秒.
+- **`wjs-publishing-wechat`** — multiple iterative content updates (exact scope tracked in skill directory).
+- **README** — updated `wjs-eating-and-growing` entry from 4-step to 5-step description throughout skills table and dedicated section.
+
+## [2026-05-14]
+
+### Added
+
+- **`wangjianshuo-perspective`** — new skill: distilled thinking OS for Wang Jianshuo (王建硕). Synthesised from ~1M-word English blog + ~1.09M-word Chinese blog (2002–2022). Activates on triggers like "用王建硕的视角" / "Jian Shuo Wang perspective" / "切换到王建硕"; Claude then speaks directly as Wang Jianshuo until the user says "退出". Includes 7 core mental models, 10 decision heuristics, and bilingual voice guidelines.
+- **`wangjianshuo-perspective/yuanqi-prompt.md`** — condensed (~4000-char) version of the persona prompt for the 元器 (Yuanqi) platform, with example title-generation outputs and intellectual-lineage context.
+
+### Changed
+
+- **`wjs-eating-and-growing`** — simplified from 6 steps to 4: the framework now runs ① capture the hot moment → ② root cause → ③ one-line insight → ④ minimum next action. Dropped the layer-diagnosis and fire-test as separate steps; the L1/L2/L3 model is still the conceptual backbone but no longer a user-facing prompt step.
+- **`wjs-publishing-wechat`** — iterative content update (exact changes tracked in skill directory).
+- **README** — added Claude Code install instructions (npm / npx / native-installer paths); added `wangjianshuo-perspective` to skills table and dedicated section.
+
+## [2026-05-13]
+
+### Added
+
+- **`wjs-eating-and-growing`** — new skill: 6-step interactive reflection framework ("吃一舍长一智"). Diagnoses which of three layers (L1 knowledge gap / L2 in-the-moment retrieval / L3 default reaction) caused a setback, then prescribes the right training modality for that layer. Replaces the earlier `eat-grow` skill.
+- **`.claude-plugin/marketplace.json`** — the repo is now installable as a Claude Code marketplace plugin (`claude plugin marketplace add jianshuo/claude-skills`).
+- **`LICENSE`** — MIT licence added.
+
+### Changed
+
+- **`wjs-prompting-skills` renamed to `wjs-promoting-skills`** — the skill is about *marketing / promoting* skills externally (X posts, community drafts), not about prompting. Name corrected to remove ambiguity.
+- **`wjs-promoting-skills`** — multiple iterative improvements to the daily automation flow, rotation rules, X post format constraints, and community-draft templates.
+- **README** — documented three install paths (ClawHub / marketplace / git clone) and added a compatibility section listing Claude Code, OpenAI Codex CLI, Cursor, Gemini CLI, and Goose.
+
+## [2026-05-12]
+
+### Changed
+
+- **Renamed all skills to V-ing (gerund) convention** — skill directories now describe *what action is happening*, which aligns with Claude Code's auto-loading trigger logic. Mapping:
+  - `wjs-burn-subs` → `wjs-burning-subtitles`
+  - `wjs-transcribe` → `wjs-transcribing-audio`
+  - `wjs-translate-srt` → `wjs-translating-subtitles`
+  - `wjs-dub` → `wjs-dubbing-video`
+  - `wjs-video-overlay` → `wjs-overlaying-video`
+  - `wjs-video-segmentation` → `wjs-segmenting-video`
+  - `wjs-translate-video` → `wjs-localizing-video`
+  - `wjs-wechat-publish` → `wjs-publishing-wechat`
+  - `wjs-video-upload` → `wjs-uploading-video`
+  - `wjs-make-it-right` → `wjs-auditing-project`
+  - `wjs-multicam-edit` → `wjs-editing-multicam`
+  - `wjs-multicam-sync` → `wjs-syncing-multicam`
+  - `wjs-video-crop` → `wjs-reframing-video`
+- **README rewritten** with updated skill names, improved catalog table, grouped workflow sections, and end-to-end pipeline diagrams.
+- **`wjs-publishing-wechat`**: Cover image (题图) is now always AI-generated. Removed the interactive prompt that asked the user to choose a cover option.
+
+### Updated (skill content)
+
+- `wjs-publishing-wechat` — multiple iterative improvements throughout the day.
+- `wjs-overlaying-video` — content updates.
+- `wjs-segmenting-video` — content updates.
+- `wjs-localizing-video` — content updates.
+- `wjs-burning-subtitles` — content updates.
+- `wjs-dubbing-video` — content updates.
+- `wjs-translating-subtitles` — content updates.
+- `wjs-transcribing-audio` — content updates.
+- `wjs-uploading-video` — content updates.
