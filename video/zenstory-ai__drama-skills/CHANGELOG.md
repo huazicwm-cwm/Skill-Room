@@ -12,9 +12,9 @@
 `Deprecated` / `Removed` / `Fixed` / `Security`），正文仍为中文；`v0.6.1` 及更早的小节
 保持原样。
 
-2026-12-16 整理：各版完整明细（Added / Changed / Deprecated / Removed / Fixed 全文、
-升级说明与已知缺口）移入文末 Detail Files 的存档文件，原文未改写；本文件保留每版要点
-与仍影响既有项目的迁移事项。待发布改动仍写进下面的 `## [Unreleased]`。
+本文件保留每版要点与仍影响既有项目的迁移事项；各版完整明细（Added / Changed /
+Deprecated / Removed / Fixed 全文、升级说明与已知缺口）在文末 Detail Files 的存档
+文件里。待发布改动写进下面的 `## [Unreleased]`。
 
 ## [Unreleased]
 
@@ -141,8 +141,9 @@ CI 加固真实媒体、Windows、Remotion TypeScript 与严格静态类型检�
 新增 `short-drama-edit` 与第六份创作文档《剪辑单.md》（`check` / `render` / `verify`）。
 中断的视频任务可取回不必再付一次钱：`audit` 报 `orphaned_provider_job` 时用
 `collect` 取回，不要直接重投。Seedance 2.5 条目写 `- 任务类型：reference | edit | extend`。
-分镜「来源」引文是认领（`SHT-26`），承受者也要有一镜（`SHT-27`），视频提示词时长
-须与分镜一致（`VID-01` 收紧），既有文档不一致会在核对阶段报错。
+分镜「来源」引文是认领（`SHT-26`），视频提示词时长须与分镜一致（`VID-01` 收紧），
+既有文档不一致会在核对阶段报错。本版新增的承受者镜头规则 `SHT-27` 已于 0.12.0
+随规则清理移除。
 
 ### [0.6.6] - 2026-09-08
 
@@ -162,8 +163,9 @@ CI 加固真实媒体、Windows、Remotion TypeScript 与严格静态类型检�
 ### [0.6.4] - 2026-09-02
 
 MiniMax H3 多图参考编号与模式选择写明；分镜首帧提示词可直接投产成图片；会话里
-点名的目标模型须落进项目档案。关键帧点名的人物、地点、道具须在该镜依据字段里
-对得上；真实参考图 `REF-...` 须声明 `用途`；未手工指定参考图不再自动降级为
+点名的目标模型须落进项目档案。关键帧点名的人物、地点、道具须在该镜「出场设定」
+（本版名为「视觉依据」，0.12.0 改名）里对得上；真实参考图 `REF-...` 须声明 `用途`；
+未手工指定参考图不再自动降级为
 文生视频。修 MiniMax 轮询路径与本地参考图 data URI 投递。
 
 ### [0.6.3] - 2026-09-01
@@ -259,17 +261,6 @@ opt-in，不声明的项目行为不变。
    重新确认五份文档，不把旧 JSON/JSONL 自动转换后直接视为已确认；旧结构化产物
    只读保留，回滚回原 v0.5 项目根目录。
 
-## Detail Files
-
-各版完整明细存档在仓库同级的 `~/workspace/custom-skills/video/` 下。查某版的全部
-条目、升级原文或已知缺口时，用 `muse.read` 打开对应文件：
-
-- `../zenstory-drama-skills-changelog-0-14-1-to-0-12-0.md`：0.14.1 至 0.12.0 原文小节。
-- `../zenstory-drama-skills-changelog-0-11-2-to-0-7-1.md`：0.11.2 至 0.7.1 原文小节。
-- `../zenstory-drama-skills-changelog-0-7-0-to-0-6-0.md`：0.7.0 至 0.6.0 原文小节。
-- `../zenstory-drama-skills-changelog-0-5-0-to-0-4-0.md`：0.5.0 至 0.4.0 原文小节。
-- `../zenstory-drama-skills-changelog-0-3-0-to-0-1-0.md`：0.3.0（含 rc.1）至 0.1.0 原文小节。
-
 [Unreleased]: https://github.com/zenstory-ai/drama-skills/compare/v0.14.1...HEAD
 [0.14.1]: https://github.com/zenstory-ai/drama-skills/compare/v0.14.0...v0.14.1
 [0.14.0]: https://github.com/zenstory-ai/drama-skills/compare/v0.13.0...v0.14.0
@@ -304,3 +295,14 @@ opt-in，不声明的项目行为不变。
 [0.3.0-rc.1]: https://github.com/zenstory-ai/drama-skills/compare/v0.2.0...v0.3.0-rc.1
 [0.2.0]: https://github.com/zenstory-ai/drama-skills/releases/tag/v0.2.0
 [0.1.0]: https://github.com/zenstory-ai/drama-skills/releases/tag/v0.1.0
+
+## Detail Files
+
+各版完整明细存档在仓库同级的 `~/workspace/custom-skills/video/` 下。查某版的全部
+条目、升级原文或已知缺口时，用 `muse.read` 打开对应文件：
+
+- `../zenstory-drama-skills-changelog-0-14-1-to-0-12-0.md`：0.14.1 至 0.12.0 原文小节。
+- `../zenstory-drama-skills-changelog-0-11-2-to-0-7-1.md`：0.11.2 至 0.7.1 原文小节。
+- `../zenstory-drama-skills-changelog-0-7-0-to-0-6-0.md`：0.7.0 至 0.6.0 原文小节。
+- `../zenstory-drama-skills-changelog-0-5-0-to-0-4-0.md`：0.5.0 至 0.4.0 原文小节。
+- `../zenstory-drama-skills-changelog-0-3-0-to-0-1-0.md`：0.3.0（含 rc.1）至 0.1.0 原文小节。

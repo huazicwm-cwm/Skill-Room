@@ -1,6 +1,6 @@
 # zenstory-ai/drama-skills 更新日志存档（0.3.0 至 0.1.0）
 
-本文件是 `zenstory-ai__drama-skills/CHANGELOG.md` 对应版本小节的原文存档，2026-12-16 整理时从主文件移出，内容未改写。查某版的完整 Added / Changed / Deprecated / Removed / Fixed 明细、升级说明与已知缺口时读本文件；当前版本与迁移要点看主文件。
+本文件存 `zenstory-ai__drama-skills/CHANGELOG.md` 对应版本小节的原文。查某版的完整 Added / Changed / Deprecated / Removed / Fixed 明细、升级说明与已知缺口时读本文件；当前版本与迁移要点看主文件。文内相对链接以仓库根目录 `zenstory-ai__drama-skills/` 为基准。
 
 ## [0.3.0] - 2026-08-13
 

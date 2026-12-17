@@ -1,6 +1,6 @@
 name: delegated_work_supervision
 title: Supervise delegated work
-description: Supervise work handed to another agent or assistant, brief it to run to completion and accept only what you can count and see.
+description: Supervise work handed to another agent or assistant, pass the dispatch gate, brief it with context and accept only what you can count and see.
 category: Work and knowledge
 include_in_prompt: true
 skill_improvement:
@@ -13,12 +13,22 @@ skill_improvement:
   - assistant-msg-01a26d05-4ac7-7a58-8c83-f874944a95e0
   - message:c6c2961f-ee08-429c-9151-6f83a2ca73cc
   - assistant-msg-01a26d07-f8ac-7a38-a441-306cf9da34f1
+  - message:96a415a6-931d-45ff-ac28-56a92b34d6c4
+  - message:c239eda3-db94-4f2d-a01c-9db9db9eb641
+  - message:5ad7d1ad-f365-4fa7-a7c5-03aa78364e5a
+  - message:0bd798d4-ff15-4827-ac63-25ecfbb3c687
+  - message:50c6abd3-99e5-4706-ad82-9ce22d1d1c7d
+  - message:2c3626da-3727-49d0-badc-687ace845e08
+  - message:01a27051-cc4f-758d-9f58-608d1e2968b2
+  - message:2af39f78-8961-4e3d-884a-7e3e78048fd2
+  - message:18f70d2f-b84e-4fbd-88bb-f230cf423f59
+  - message:a8fe6e61-e088-478c-8aa4-6f62a8c7f84b
   measurement:
     proxy_metric_id: objective_success_rate
-    success_criterion: In the 30 days after install, no sampled delegated report reaches the user with sections crammed into one block without their own bold headings and line breaks, no sampled intelligence or news item reaches the user without a clickable original link, and no sampled deliverable reaches the user as a bare local path without an openable Markdown file. Violations are caught at the pre-relay gate and returned for a re-report or held with a rework notice. At least three delegated reports must occur in the window to judge it.
+    success_criterion: In the 30 days after the 2026-12-16 update, no sampled dispatch goes out before the user agrees the assignee and scope in discussion, no sampled proposal names a delegate in a token or credit reset window without an urgent user approved exception, no sampled retrieval only delegate is given large analysis or deconstruction, no sampled brief omits background, purpose, prior decisions and what to bring back, no sampled report claims started or closed without receipt or readback evidence, no sampled delegated report reaches the user with sections crammed into one block without their own bold headings and line breaks, no sampled intelligence or news item reaches the user without a clickable original link, and no sampled deliverable reaches the user as a bare local path without an openable Markdown file. At least three delegated reports must occur in the window to judge it.
     window_days: 30
   needs_review: false
-  rationale: 'The delegated report format failure recurred on 2026-12-13 after the format rule already existed. The user sent a screenshot asking the assistant to spot the problem in message:59fbac39-cf1f-42f7-83bb-540bc21d1bca, and the assistant admitted in assistant-msg-01a26d04-c0a7-71e2-bf31-d86c6aff6819 that the five sections were crammed together with no line breaks or bold headings and only a local path instead of an openable Markdown file. The user said circling on these problems is exhausting in message:0149bced-c4da-4e38-a4bf-b9d9786d15ea. The assistant named the mechanism in assistant-msg-01a26d05-4ac7-7a58-8c83-f874944a95e0: the delegate improvises the format each time because there is no fixed template, so the cure is a pinned fill in the blank template. The same report also carried zero links, against the user rule in message:c6c2961f-ee08-429c-9151-6f83a2ca73cc that all intelligence must be traceable with clickable links, which the assistant acknowledged in assistant-msg-01a26d07-f8ac-7a38-a441-306cf9da34f1. Reading the current delegated_work_supervision SKILL.md shows acceptance covers counting files and viewing deliverables but has no report template, no link per item rule, and no pre-relay gate, so a violating raw report can still reach the user. muse.skill_search for delegated report template and acceptance links returned only this skill plus unrelated skills, so updating the managed skill that already owns delegated supervision is the right home and avoids a second overlapping skill. Other surfaces were checked and not proposed: the chunk 3 subagent and tool failures are generic exec, device.invoke and cron_worker not-finished detail with no distinct skill mechanism, the news date skill is visibly working with stale items excluded by verified date, the lesson screening drift was already gated inside the lesson cron prompts, the bridge context gaps were fixed in bridge code, and consolidation is not triggered with two managed learned skills.'
-  review_after: 2027-01-12T02:07:45.599111+00:00
-  reviewed_at: 2026-12-13T02:07:45.599111+00:00
+  rationale: Delegated work failed at three gates. Reports reached the user crammed into one block, without clickable original links and as bare local paths, so the skill pins a fill in the blank template and a pre-relay gate. Dispatch went ahead without the discussion, quota, reset window and role scope checks the user required on 2026-12-14, and a brief on 2026-12-16 omitted context, purpose and the expected return while the prompting idea got no feedback, so the skill now gates dispatch and briefing. Status was reported without real execution evidence across 2026-12-13 to 2026-12-15, so started and closed now require receipt and readback evidence. muse.skill_search returns this managed skill as the only fit for delegated dispatch, briefing and acceptance, so the fixes live here rather than in a second overlapping skill.
+  review_after: '2027-01-15T15:50:00.000000+00:00'
+  reviewed_at: '2026-12-16T15:50:00.000000+00:00'
   run_id: sirun_39a0b1cb056d4403a7f3d02f86180279

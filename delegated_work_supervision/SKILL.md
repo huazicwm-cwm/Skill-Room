@@ -1,5 +1,19 @@
 # Supervise delegated work
 
+## Pass the dispatch gate before you dispatch
+
+- Propose the assignee, why that assignee fits, the scope and what will come back, and dispatch only after the user agrees in discussion.
+
+- Do not dispatch first and report after, and do not treat a general instruction to keep work moving as approval for a specific dispatch the user has not discussed.
+
+- Do not ask again when the user has already instructed or approved that exact dispatch in the current discussion.
+
+- Check the proposed delegate quota, token or credit state and any reset window before you propose it, and leave a delegate in a reset window or short on quota out of the proposal unless the user approves an urgent exception.
+
+- Match the task type to the delegate role and credit budget the user set, and give a retrieval only delegate search, links and verified data only, with no large analysis or deconstruction and with the budget cap written into the brief.
+
+- Route analysis, synthesis and deconstruction to a delegate whose role and budget allow it, or do that part yourself.
+
 ## Brief it to run to completion
 
 - Write the task brief before you hand work over, with the exact output, the folder for it, the count or list expected, and the quality bar for acceptance.
@@ -10,27 +24,35 @@
 
 - Keep style, list and price as unconfirmed until the user confirms them, and write them in the brief as open questions rather than decisions.
 
-## Wake and track the work in flight
-
-- Wake the delegate at dispatch instead of waiting for a patrol or a scheduled pickup, and treat the patrol as a fallback only.
-
-- Register every dispatched task in the in flight ledger at dispatch time, with the sheet number, assignee, dispatch time and who the task is waiting on.
-
-- Clear a task from the ledger only when its acceptance is complete, and keep the ledger current so the user can see what is still out.
-
-- Check the ledger on a schedule, and when a task has had no reply for more than three hours report it to the user and chase the delegate without waiting to be asked.
-
-- Include the current in flight list in the daily task list so the user sees dispatched work that is still open.
-
-## Keep the brief precise
-
 - Write the goal, the steps, the caliber, the red lines and the acceptance marks into the brief before dispatch, and fix a vague brief before you send it.
+
+- Give the delegate the background, the purpose, the relevant prior discussion and decisions, what information to bring back and how that return will be used, and never hand over bare material with no context.
+
+- Close the loop with the user on the idea or question that prompted the dispatch, and report what was done with it instead of leaving it without feedback.
 
 - Require the delegate to execute item by item, with no added or removed items and no change of caliber.
 
 - Require the delegate to stop and declare an item it cannot do, and never accept an approximate substitute for a required item.
 
 - Require any deviation from the brief to be declared separately in the receipt, and call it out on its own at acceptance.
+
+## Wake and track the work in flight
+
+- Wake the delegate at dispatch instead of waiting for a patrol or a scheduled pickup, and treat the patrol as a fallback only.
+
+- Register every dispatched task in the in flight ledger at dispatch time, with the sheet number, assignee, dispatch time and who the task is waiting on.
+
+- Treat dispatched as sent, not started, and require a receipt such as an acknowledgement, a queue entry, a board card or real execution evidence before you report the work as started.
+
+- When no receipt arrives promptly, check the delivery channel and whether the task was silently dropped or duplicated before you resend, and report the missing receipt instead of assuming the delegate is working.
+
+- Report started, blocked and done only from real execution evidence, and never let an animation, a placeholder or a dispatched notice stand in for work actually happening.
+
+- After acceptance is complete, read back the board or ledger, clear the task only when the readback shows it cleared, keep the ledger current, and report any card or entry that remains instead of calling the task closed.
+
+- Check the ledger on a schedule, and when a task has had no reply for more than three hours report it to the user and chase the delegate without waiting to be asked.
+
+- Include the current in flight list in the daily task list so the user sees dispatched work that is still open.
 
 ## Accept only what you can count and see
 
@@ -76,6 +98,6 @@
 
 ## Alternatives for better results
 
-- Ask the user for the missing decision before you brief a delegate, when the brief cannot be written without it.
+- Split the work when one delegate can retrieve the evidence and another can analyse it within budget.
 
 - Keep one current version of a brief or output file, and move a superseded version to the Trash after the new version is saved.
