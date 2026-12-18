@@ -2,29 +2,39 @@
 
 ## Pass the dispatch gate before you dispatch
 
-- Propose the assignee, why that assignee fits, the scope and what will come back, and dispatch only after the user agrees in discussion.
+- Run the gate before you name any assignee in a proposal or a dispatch, and write the result down where the user can see it. Cover role fit for this task type, the quota pool this task would actually draw on and its reset date, the delegate's current in flight count against the cap the user set, and the approval basis for this dispatch.
 
-- Do not dispatch first and report after, and do not treat a general instruction to keep work moving as approval for a specific dispatch the user has not discussed.
+- Propose the assignee who passes the gate, why that assignee fits, the scope and what will come back, and dispatch only after the user agrees in discussion, unless the approval basis below covers dispatching first.
 
-- Do not ask again when the user has already instructed or approved that exact dispatch in the current discussion.
+- Do not treat a general instruction to keep work moving as approval for a specific dispatch the user has not discussed, and do not ask again when the user has already instructed or approved that exact dispatch in the current discussion.
 
-- Check the proposed delegate quota, token or credit state and any reset window before you propose it, and leave a delegate in a reset window or short on quota out of the proposal unless the user approves an urgent exception.
+- Treat a failed or unknown gate item as a stop, not a detail to note in the brief. Do not name a delegate who is in a reset window, short on the pool this task draws on, over the in flight cap or outside the role the user set, unless the user approves an urgent exception first.
+
+- Check which pool the work draws on when a delegate has more than one, and whether that pool is shared with another delegate. A full separate pool does not clear work that would run on an exhausted shared pool, and a switch to another pool counts only after it is verified working.
+
+- Let role habit never substitute for the gate. That a delegate usually owns this kind of work, or handled a similar task before, does not clear quota, cap or approval.
+
+- Use only the approval basis that actually applies. A routine task the user put on a dispatch first whitelist may go first and be reported after with a record. Other work waits for the user agreement in discussion or the approval window the user set, with urgent work raised at once.
 
 - Match the task type to the delegate role and credit budget the user set, and give a retrieval only delegate search, links and verified data only, with no large analysis or deconstruction and with the budget cap written into the brief.
 
 - Route analysis, synthesis and deconstruction to a delegate whose role and budget allow it, or do that part yourself.
 
+- Keep the executor you name to the user identical to the executor you actually dispatch to, and recheck the gate at the moment of sending, not only when you proposed it. If the executor changes, say so before dispatch and get agreement again unless a whitelist basis covers it.
+
+- Step in yourself at once when a delegate cannot do the work, is blocked by quota or login, or fails, if you can do it yourself. Do not push the work to another delegate by habit or hand the problem back to the user, and freeze new dispatches while you are covering if the user set that rule.
+
+- Compare the tool and installation routes before you propose one for a delegate, covering the native skill, MCP, command line and package routes that exist, and present the routes with their fit for that delegate so the user chooses. Do not recommend a single route before checking whether a route built for that delegate exists.
+
 ## Brief it to run to completion
 
-- Write the task brief before you hand work over, with the exact output, the folder for it, the count or list expected, and the quality bar for acceptance.
+- Write the task brief before you hand work over, with the goal, the steps, the caliber, the mandatory rules, the exact output, the folder for it, the count or list expected and the acceptance marks, and fix a vague brief before you send it.
 
 - Tell the delegate to run to completion and report once at the end, and to stop only for payment, ordering, publishing or recharging.
 
 - Split a large image or file batch into a small trial first, confirm the trial by counting and viewing it, and only then scale up.
 
 - Keep style, list and price as unconfirmed until the user confirms them, and write them in the brief as open questions rather than decisions.
-
-- Write the goal, the steps, the caliber, the red lines and the acceptance marks into the brief before dispatch, and fix a vague brief before you send it.
 
 - Give the delegate the background, the purpose, the relevant prior discussion and decisions, what information to bring back and how that return will be used, and never hand over bare material with no context.
 
@@ -56,6 +66,14 @@
 
 ## Accept only what you can count and see
 
+- Assign quality checking to someone who did not execute the task, rotating the duty rather than fixing it to one delegate. The executor never checks their own work.
+
+- Have the checker check only and never edit the product. The checker returns pass, rework or escalate against the acceptance marks in the brief, lists each defect for the executor to fix, and rechecks after the fix.
+
+- Do not press the checker to pass work for speed or override a checker conclusion silently. Overturning a conclusion needs a stated reason on the record.
+
+- Check the checker's work yourself for completeness against every acceptance mark, evidence behind each conclusion and missed or false defects, without redoing the whole check. Send an incomplete check back and treat repeated misses as a briefing or checklist fault to fix.
+
 - Treat a delegate self report as a claim to check, never as proof of completion.
 
 - List the output folder with `muse.read`, count the actual files, and compare the count and the file names with the number the delegate reported.
@@ -65,6 +83,10 @@
 - Send images to the user through a workspace attachment path that the user can open, not through an uploads path, and confirm they are visible before you move on.
 
 - If the count or the content does not match the report, say what is missing, ask for the missing items only, and do not report the work as complete.
+
+- Back up code and data and verify the backup is usable before anyone changes a live system, board or service the user relies on. No verified backup means no start.
+
+- Test a live change away from the live surface where possible, keep a ready rollback to the verified backup, and deploy only after the independent check passes. Report implemented or done only after the deployed surface itself is read back working, never on a local test or a checker still running.
 
 ## Gate the report before the user sees it
 

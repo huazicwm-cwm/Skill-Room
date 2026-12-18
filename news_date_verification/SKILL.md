@@ -1,4 +1,4 @@
-# Verify news dates before you publish
+# Verify news dates and changing rules before you publish
 
 ## Verify the original date before you include an item
 
@@ -11,6 +11,18 @@
 - Leave an item out when you cannot find its original date, and say plainly that you could not verify it.
 
 - Keep the briefing to the count the user set for that briefing, and stop when you reach it instead of filling the list with older items.
+
+## Verify changing rules and rates at answer time
+
+- Treat platform monetization terms, payout rules, eligibility thresholds and per unit rates as changing facts. Verify the current version in the official source when you answer, and never reuse a summary or mechanism note from an earlier day as if it were still current.
+
+- State the period every rule and figure belongs to beside the figure itself, with its effective or publication date and a clickable original link. A figure with no period does not go to the user.
+
+- Name a superseded rule or rate as retired when you mention it, and never present an old fixed multiplier, threshold or per unit price as the current term.
+
+- Mark an unofficial estimate, such as a creator circle per thousand views price with no official source, as unverified, and do not base a track, pricing or go or no go recommendation on it.
+
+- Say plainly which parts you verified in the official current text and which parts remain unverified, instead of blending both into one confident mechanism.
 
 ## Treat summaries as leads, not proof
 

@@ -1,6 +1,6 @@
 name: news_date_verification
-title: Verify news dates before you publish
-description: Verify each news item against its original publication date before you include it, and leave out or label anything stale.
+title: Verify news dates and changing rules before you publish
+description: Verify each news item against its original publication date and each changing platform rule or rate against its current official version and period, and leave out or label anything stale.
 category: Work and knowledge
 include_in_prompt: true
 skill_improvement:
@@ -11,12 +11,16 @@ skill_improvement:
   - message:assistant-msg-6e6b8940-86bd-4d9a-8836-b6b393d9df8d
   - message:17ac37cd-94dc-498d-bc27-c41706055404
   - message:9fb66194-ddfe-40e7-b57a-39f506f146ce
+  - message:5019692f-5ed4-4b12-9099-7fa10f54dcec
+  - message:f3620415-31f4-4322-97f9-90c270cf06ed
+  - message:944c325b-eb60-4466-8fd4-992800af0e7a
+  - message:67ae7e72-7d2d-4535-88a1-eb3cc56ec685
   measurement:
     proxy_metric_id: objective_success_rate
-    success_criterion: In the 30 days after install, no sampled daily news issue includes an item whose stated date differs from its original publication date, and at least one daily news issue occurs in the window to judge it.
+    success_criterion: In the 30 days after the 2026-12-18 update, no sampled daily news issue includes an item whose stated date differs from its original publication date, no sampled platform rule, threshold or rate reaches the user without its period, effective or publication date and original link, no superseded rule or unofficial per unit estimate is presented as current or used as the basis for a recommendation, and at least one daily news issue or platform rules answer occurs in the window to judge it.
     window_days: 30
   needs_review: false
-  rationale: 'The 2026-11-29 international AI news issue claimed DeepSeek V4 and Kimi K2.6 were published on 2026-11-27, but the original 36氪 article was dated 2026-04-25, about seven months old. The user caught it in message:052b3059-cd31-4bfa-9b5d-145807c15936, the assistant admitted both items were wrong in assistant-msg-6e6b8940-86bd-4d9a-8836-b6b393d9df8d, and the user then chose a daily slim briefing with the original date verified before inclusion in message:17ac37cd-94dc-498d-bc27-c41706055404. A timeliness rule already existed in MEMORY.md from 2026-11-28, yet the failure still happened, so the rule needs a loadable managed skill rather than memory or a job-file patch alone. muse.skill_search for news date and timeliness verification returned only unrelated skills, and the managed delegated_work_supervision skill covers second-path quantity and existence checks but not original-date verification. Other findings were checked and not proposed: the many device.invoke failures in chunk 3 were Mac offline or unreachable-device failures with no skill mechanism, the six deterministic handoff-suppression candidates are trigger cadence policy with no managed document owning them, and consolidation is not triggered with only one managed learned skill in the inventory.'
-  review_after: 2026-12-30T02:06:23.976194+00:00
-  reviewed_at: 2026-11-30T02:06:23.976194+00:00
+  rationale: 'Stale material presented as current is the failure this skill prevents, in news items and in changing platform rules and rates alike. Search snippets, aggregations and earlier summaries carry dates and terms that no longer hold, so each item is verified against its original publication date and each rule or rate against its current official version and period before it reaches the user. muse.skill_search for platform monetization rules and rates returns this managed skill as the only fit, so no second overlapping skill was created.'
+  review_after: '2027-01-17T09:41:00.000000+00:00'
+  reviewed_at: '2026-12-18T09:41:00.000000+00:00'
   run_id: sirun_d9b0860803ea47d393d4c6e266b01dc5

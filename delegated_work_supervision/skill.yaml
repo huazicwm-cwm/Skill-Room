@@ -23,12 +23,21 @@ skill_improvement:
   - message:2af39f78-8961-4e3d-884a-7e3e78048fd2
   - message:18f70d2f-b84e-4fbd-88bb-f230cf423f59
   - message:a8fe6e61-e088-478c-8aa4-6f62a8c7f84b
+  - message:fa563926-022c-4210-8cf2-01c3aff82e9e
+  - message:9ececb9e-dc30-4df1-a9ad-f55302d79554
+  - message:c2ac5a02-b57a-4671-bb86-ecb91d0b25b9
+  - message:b3cd853e-2483-4e52-afae-4deb6e9b394d
+  - message:aeabf759-aac3-43bb-bc76-a79ae03183b1
+  - message:59d2f381-4bc3-4239-bda6-7426e807315e
+  - message:a248df4d-9b78-4329-b099-427dc47ba26d
+  - message:91f16fbb-42d1-46bf-b658-4a46f61001a7
+  - message:6117a9cc-f458-44ac-b53f-5c24c315468a
   measurement:
     proxy_metric_id: objective_success_rate
-    success_criterion: In the 30 days after the 2026-12-16 update, no sampled dispatch goes out before the user agrees the assignee and scope in discussion, no sampled proposal names a delegate in a token or credit reset window without an urgent user approved exception, no sampled retrieval only delegate is given large analysis or deconstruction, no sampled brief omits background, purpose, prior decisions and what to bring back, no sampled report claims started or closed without receipt or readback evidence, no sampled delegated report reaches the user with sections crammed into one block without their own bold headings and line breaks, no sampled intelligence or news item reaches the user without a clickable original link, and no sampled deliverable reaches the user as a bare local path without an openable Markdown file. At least three delegated reports must occur in the window to judge it.
+    success_criterion: In the 30 days after the 2026-12-18 update, no sampled proposal or dispatch names a delegate who fails or has an unknown role, quota pool, reset window or in flight cap check without an urgent user approved exception, no sampled dispatch goes out before the user agrees the assignee and scope unless a user whitelist basis covers it, the executor named to the user always matches the actual dispatch recipient, no sampled retrieval only delegate is given large analysis or deconstruction, no sampled brief omits background, purpose, prior decisions and what to bring back, no sampled report claims started or closed without receipt or readback evidence, quality checking is never done by the executor and never edits the product, no sampled live system change starts without a verified backup or is reported done before independent check passes and the deployed surface is read back working, no sampled delegated report reaches the user with sections crammed into one block without their own bold headings and line breaks, no sampled intelligence or news item reaches the user without a clickable original link, no sampled deliverable reaches the user as a bare local path without an openable Markdown file, and no sampled tool or installation recommendation presents a single route before the routes built for that delegate were compared. At least three delegated reports must occur in the window to judge it.
     window_days: 30
   needs_review: false
-  rationale: Delegated work failed at three gates. Reports reached the user crammed into one block, without clickable original links and as bare local paths, so the skill pins a fill in the blank template and a pre-relay gate. Dispatch went ahead without the discussion, quota, reset window and role scope checks the user required on 2026-12-14, and a brief on 2026-12-16 omitted context, purpose and the expected return while the prompting idea got no feedback, so the skill now gates dispatch and briefing. Status was reported without real execution evidence across 2026-12-13 to 2026-12-15, so started and closed now require receipt and readback evidence. muse.skill_search returns this managed skill as the only fit for delegated dispatch, briefing and acceptance, so the fixes live here rather than in a second overlapping skill.
-  review_after: '2027-01-15T15:50:00.000000+00:00'
-  reviewed_at: '2026-12-16T15:50:00.000000+00:00'
+  rationale: Delegated work needs one gate that holds at proposal, dispatch, acceptance and reporting. Assignee choice must clear role, quota pool, reset window, in flight cap and approval basis before anyone is named, because habit and prior similar work repeatedly overrode those checks. Acceptance needs an independent checker who only checks, a verified backup before live changes and deployed readback before done is reported, because self reports and unfinished checks let broken work reach the user. Reports need a pinned template, clickable original links and an openable file. muse.skill_search returns this managed skill as the only fit for delegated dispatch, briefing and acceptance, so these fixes live here rather than in a second overlapping skill.
+  review_after: '2027-01-17T09:41:00.000000+00:00'
+  reviewed_at: '2026-12-18T09:41:00.000000+00:00'
   run_id: sirun_39a0b1cb056d4403a7f3d02f86180279
