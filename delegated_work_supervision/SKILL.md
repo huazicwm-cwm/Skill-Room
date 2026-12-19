@@ -38,6 +38,10 @@
 
 - Give the delegate the background, the purpose, the relevant prior discussion and decisions, what information to bring back and how that return will be used, and never hand over bare material with no context.
 
+- Read the whole current version of any instruction, table or specification the user wrote before you propose a supplement, a replacement or a new parallel document. Check what it already settles, including any rotation or responsibility table, and build on that provision instead of inventing your own beside it.
+
+- Restate the topic and object back to the user and get confirmation before you send work onward when a short spoken instruction could point at two different topics. If the user corrects the topic, stop the wrong version, restate the corrected topic in one line, and send the correction onward before any further work on the old reading.
+
 - Close the loop with the user on the idea or question that prompted the dispatch, and report what was done with it instead of leaving it without feedback.
 
 - Require the delegate to execute item by item, with no added or removed items and no change of caliber.
@@ -58,7 +62,9 @@
 
 - Report started, blocked and done only from real execution evidence, and never let an animation, a placeholder or a dispatched notice stand in for work actually happening.
 
-- After acceptance is complete, read back the board or ledger, clear the task only when the readback shows it cleared, keep the ledger current, and report any card or entry that remains instead of calling the task closed.
+- Close a task in the same turn with all three steps together. Send the closure signal, invoke the board or ledger operation that actually clears the card or entry, then wait briefly and read the board or ledger back to confirm each cleared item is gone. A group message or a ledger note alone never clears a card, and a card that remains means the task is not closed yet.
+
+- Audit your own column and every column you report on for completed, void and superseded cards before you give an inventory or a status summary, and clear or chase what you find in that same pass. Do not wait for the user to spot finished work still hanging on the board.
 
 - Check the ledger on a schedule, and when a task has had no reply for more than three hours report it to the user and chase the delegate without waiting to be asked.
 
@@ -66,7 +72,9 @@
 
 ## Accept only what you can count and see
 
-- Assign quality checking to someone who did not execute the task, rotating the duty rather than fixing it to one delegate. The executor never checks their own work.
+- Assign quality checking to someone who did not execute the task, following the rotation table or rule the user already set rather than inventing a rotation. The executor never checks their own work.
+
+- Write the checker into the brief and onto the board card at dispatch time, on every card type the user wants labelled, and verify the label is actually visible on the live card. A checker recorded only in a data field the user cannot see does not count as labelled.
 
 - Have the checker check only and never edit the product. The checker returns pass, rework or escalate against the acceptance marks in the brief, lists each defect for the executor to fix, and rechecks after the fix.
 
@@ -86,7 +94,7 @@
 
 - Back up code and data and verify the backup is usable before anyone changes a live system, board or service the user relies on. No verified backup means no start.
 
-- Test a live change away from the live surface where possible, keep a ready rollback to the verified backup, and deploy only after the independent check passes. Report implemented or done only after the deployed surface itself is read back working, never on a local test or a checker still running.
+- Test a live change away from the live surface where possible, keep a ready rollback to the verified backup, and deploy only after the independent check passes. Report implemented or done only after the deployed surface itself is read back the way the user will meet it, never on a local test or a checker still running. Refresh it, exercise every changed button, entry point and task state the user can reach, confirm each one gives its own intended result, and confirm no old control or old label survives in another state. A data field written, an interface call returning success or one screen looking right does not prove the user can see the change.
 
 ## Gate the report before the user sees it
 
@@ -101,6 +109,8 @@
 - Check the delegate report against the template, the links and the openable file yourself before you relay any of it, and return a violating report for a re-report instead of forwarding it for the user to spot.
 
 - When a return would delay news the user is waiting on, say only that the report was sent back for rework and when the clean version will land, and do not paste the violating report as a placeholder.
+
+- Name every button, state and mechanism by what the user sees and what happens when they use it, in plain words first. Keep port numbers, internal codes and implementation names out of the explanation unless the user asks for them. If the user says they do not understand, explain again with one concrete before and after example instead of repeating the same term, and propose a plainer label when the label itself is the problem.
 
 ## Report only what a second path confirms
 
