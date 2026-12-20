@@ -1,0 +1,36 @@
+name: reference_locked_visual_edit
+title: Reference locked visual edit
+description: Edit or generate images and multi view design sheets that must match a reference original or model in pose, colour, face and material, self checked side by side before delivery.
+category: Creation
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:1d0a6913-1657-4dc4-8a3e-3e4ced6bcbd5
+  - message:129a199c-d665-48b7-ad35-4693fb68da88
+  - message:4f9e0945-2e1e-4927-8d76-fca18016c060
+  - message:5bbbbf97-62c9-464d-ab7e-a4c4fece4550
+  - message:ab94cab6-b3ec-4a14-b4cc-556f1f4033f7
+  - message:8ab77f5d-0984-48ba-80c6-02aab654ec5e
+  - message:39e8a288-66e5-4d56-860a-19968588d5ef
+  - message:2068fcb7-6a79-4ef0-b311-29a8591bfd1f
+  - message:fee28639-4c68-400d-b733-071814eb3bf1
+  - message:8df9e8b5-843c-4a2a-8075-1411d4a65f89
+  - message:69e53871-e5e0-476a-bbb6-84d5f86da89b
+  - message:0034c81a-d5a0-405a-9aec-00fcc6ca130d
+  - message:1dfe5de5-447c-45ca-93cd-0033df8af5ad
+  - message:3a9f4bf1-8f81-45b8-bcb0-30e2d38bd1e9
+  - message:e8611926-35ac-4a74-85f9-e6d6110d4439
+  - message:df062334-bc73-46c1-a5a0-9d8a8f9eb54f
+  - message:dba34968-9bde-4e25-9a41-80d2fa6d662f
+  - message:2a6a6040-0c59-4a5e-82c4-650d1976d466
+  - message:36dd2656-bd40-49f8-84e7-40a5d49ed2ac
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the 30 days after 2026-12-20, no sampled reference locked image or multi view sheet reaches the user with a pose, colour partition, face, eye or material mismatch against its governing reference that a side by side check would have caught, no sampled delivery asks the user to judge correctness instead of presenting a self checked result for final approval, no sampled single panel or region edit changes an untouched panel size, proportion or content, no sampled spatial edit with ambiguous direction starts before the reading is restated and confirmed, and at least two reference locked visual deliveries occur in the window to judge it.
+    window_days: 30
+  needs_review: false
+  rationale: On 2026-12-19 a multi view character sheet failed for hours on colour partition, pose height, tail and feet, face and eye construction and material, while the user repeatedly had to spot defects and state that quality checking against the model and original is the agent job and final approval is theirs. Single panel edits also changed the wrong panel and resized a correct one until the reading was restated in words and confirmed. muse.skill_search for reference matched image editing and visual self checking returned only product photo polish and image search, so a distinct reference locked method was written instead of stretching those skills.
+  review_after: '2027-01-19T01:29:00.000000+00:00'
+  reviewed_at: '2026-12-19T17:29:00.000000+00:00'

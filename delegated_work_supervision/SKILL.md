@@ -26,6 +26,8 @@
 
 - Compare the tool and installation routes before you propose one for a delegate, covering the native skill, MCP, command line and package routes that exist, and present the routes with their fit for that delegate so the user chooses. Do not recommend a single route before checking whether a route built for that delegate exists.
 
+- Gate every proposal for a new tool, method or rollout on three parts together. Give the first hand source with a clickable link, state the limits and what is not yet verified, and run a small pilot with a stated success mark before any wider rollout. Enter each promise you make in the ledger with its due time, and name it yourself when it goes overdue.
+
 ## Brief it to run to completion
 
 - Write the task brief before you hand work over, with the goal, the steps, the caliber, the mandatory rules, the exact output, the folder for it, the count or list expected and the acceptance marks, and fix a vague brief before you send it.
@@ -69,6 +71,18 @@
 - Check the ledger on a schedule, and when a task has had no reply for more than three hours report it to the user and chase the delegate without waiting to be asked.
 
 - Include the current in flight list in the daily task list so the user sees dispatched work that is still open.
+
+## Publish to the team and route by topic
+
+- Mention each member individually by name when you publish a rule, instruction or version they must receive and follow. A broadcast mention, a group post with no individual mention, or a silent notification channel does not count as delivery to anyone.
+
+- Collect a receipt from every member that restates the version received and what changes for that member, and chase each missing receipt. Report the publication as incomplete with the names still missing, and never report it synced or in force for the team until every receipt is in.
+
+- Audit earlier publications file by file and member by member when a missed delivery surfaces, checking who actually received and can read back the current version of each file. Resending only the latest file does not close a gap that may run through earlier versions.
+
+- Batch non urgent rule releases on the cadence the user set, registering each pending change meanwhile, and release at once only for the urgent cases the user defined. One batched release, one sync and one round of receipts beats daily version churn nobody can verify.
+
+- Send each process update to the chat dedicated to that topic, and keep other chats free of it. When the user raises another topic in a side chat, say so in one line, point to the right chat and continue there instead of answering the process in the wrong place.
 
 ## Accept only what you can count and see
 
