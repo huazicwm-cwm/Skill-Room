@@ -1,0 +1,23 @@
+name: social_post_display_check
+title: Social post display check
+description: Check that a social post keeps its paragraph layout through platform entry and published display, formatted for its actual readers.
+category: Business
+include_in_prompt: true
+amends:
+  skill: social_publishing
+  reviewed_revision: 402987ca7d0be1b2dda784307ed8840883236c6039ed1eef283fa2cb9b404cb7
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:151faf25-b034-4a8b-9171-11dd497c8ebc
+  - message:1a4ed6ff-d7c7-4d95-ac4b-5bf6f6ceeab3
+  - message:d7875041-1b25-4d6b-a0ae-23cb11378bd0
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the 30 days after 2026-12-21, no sampled published post reaches readers with paragraph breaks swallowed into a wall of text that an editor preview or published readback would have caught, every sampled post approval shows the final plain text layout, and at least three posts are published in the window to judge it.
+    window_days: 30
+  needs_review: false
+  rationale: A published short post lost every paragraph break during desktop entry and reached readers as one wall of text, and the user then flagged older readers reading habits. The shipped social publishing skill verifies that a post went out but does not check that its rendered layout survived entry, so this amendment adds preview, entry method and published display checks.
+  review_after: '2027-01-19T17:46:00.000000+00:00'
+  reviewed_at: '2026-12-20T17:46:00.000000+00:00'

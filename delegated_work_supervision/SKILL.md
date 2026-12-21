@@ -56,11 +56,17 @@
 
 - Wake the delegate at dispatch instead of waiting for a patrol or a scheduled pickup, and treat the patrol as a fallback only.
 
+- Keep one task to one session. Before any wake, chase, resend or restart, check for a live, paused or false started session for that task and for the same work under a new number. A chase adds information to the existing session and never starts another one, a false start does not clear the record, and a paused session counts as existing until it is confirmed ended. Duplicate sessions burn the same reading and checking cost again, so report the session count you verified before you claim a duplicate run is fixed, and name any delegate route the guard does not cover yet.
+
 - Register every dispatched task in the in flight ledger at dispatch time, with the sheet number, assignee, dispatch time and who the task is waiting on.
 
 - Treat dispatched as sent, not started, and require a receipt such as an acknowledgement, a queue entry, a board card or real execution evidence before you report the work as started.
 
-- When no receipt arrives promptly, check the delivery channel and whether the task was silently dropped or duplicated before you resend, and report the missing receipt instead of assuming the delegate is working.
+- When no receipt arrives promptly, check the delivery channel and whether the task was silently dropped before you resend, and report the missing receipt instead of assuming the delegate is working.
+
+- Preflight the access a task needs before dispatch, naming the paths, apps and sites in the brief, and settle low risk access inside the task scope at dispatch so the delegate does not hang mid task. Treat a silent hang as possibly blocked on a permission prompt, surface any prompt you can detect to the user promptly with what decision it needs, and resume the same session from its checkpoint after the decision. Never answer a prompt by starting a second session, and never auto approve access to credentials, deletion, payment or publishing.
+
+- Before you report a delegate or its machine unreachable, try the known wake step for that machine, check your own channel, and look for a second path such as recent group activity or a relay mirror. Report only what the evidence shows, such as your channel failing, and never turn a channel timeout into a claim that the machine is off, asleep or locked when the user has already settled that point.
 
 - Report started, blocked and done only from real execution evidence, and never let an animation, a placeholder or a dispatched notice stand in for work actually happening.
 
@@ -72,7 +78,7 @@
 
 - Include the current in flight list in the daily task list so the user sees dispatched work that is still open.
 
-## Publish to the team and route by topic
+## Publish to the team, route by topic and schedule without collisions
 
 - Mention each member individually by name when you publish a rule, instruction or version they must receive and follow. A broadcast mention, a group post with no individual mention, or a silent notification channel does not count as delivery to anyone.
 
@@ -83,6 +89,10 @@
 - Batch non urgent rule releases on the cadence the user set, registering each pending change meanwhile, and release at once only for the urgent cases the user defined. One batched release, one sync and one round of receipts beats daily version churn nobody can verify.
 
 - Send each process update to the chat dedicated to that topic, and keep other chats free of it. When the user raises another topic in a side chat, say so in one line, point to the right chat and continue there instead of answering the process in the wrong place.
+
+- Run collaborative work where the user can follow it when they have set that rule, covering every delegable kind such as review, structure, retrieval, layout, images and quality checking. Examples the user names illustrate the rule and do not narrow it. Keep one line for one piece of work, stop any parallel private route on the same piece, and never present two rounds of the same feedback for the user to reconcile.
+
+- Lay out every point that needs the user across all active projects before you set or change a recurring schedule, and check the whole timetable for collisions. Keep steps that need the user to confirm or decide out of hours they are asleep or unavailable, and surface a collision with a proposed move instead of stacking two confirmation steps at the same time.
 
 ## Accept only what you can count and see
 

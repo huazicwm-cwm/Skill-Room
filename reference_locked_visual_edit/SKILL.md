@@ -6,11 +6,15 @@
 
 - List the invariants and the forbidden changes from those references before the first generation, covering pose and head direction, limb and tail placement, which regions are which colour, face and eyes, material and surface texture, and which parts must be present or absent in each view.
 
+- Measure the invariants in pixels before you generate and write the numbers on an invariant sheet you check against. Record subject bounding box, head to body width and height ratios, part length and width ratios, framing margins and camera distance, and the background colour and light direction of the approved main image. A proportion judged by eye is not measured, and imagining a shape the model does not show is a failed check.
+
 - Ask the user only when two references genuinely conflict on the same point, and name the conflict. Resolve everything the files already settle yourself, because the user gives final approval and does not do your quality checking.
 
 - Render views directly from a supplied 3D model file when one exists, and use those renders to lock each view. Do not infer a multi view pose from one photo or from a generated image when the model itself can be turned and measured.
 
 - Separate the components the user wants judged apart, such as body, accessory, clothing and the combined piece, and give each its own views. Keep a removed component fully out of the views that exclude it, with no part of it bleeding back in.
+
+- Zoom into overlapping parts of the reference and name which pixels belong to body, accessory and clothing before you remove or keep any of them. Trace the clean body silhouette from the geometry model, including joints and seams, so removing a prop does not remove the hand under it and a clothing mark is not rebuilt as a body colour region.
 
 - Get one hero view right and approved by the user as the baseline before you produce the remaining views, then derive each remaining view from that baseline and the model. Do not generate a full set in parallel from a baseline that has not passed.
 
@@ -18,13 +22,13 @@
 
 - Restate a spatial edit in words before you touch the image when direction could be read two ways. Name the panel by its position in the sheet, the part, the direction from the viewer's side and from the subject's side, the panel it should resemble, any scale factor, and everything that stays untouched. Wait for the user to confirm that reading when they asked for the restatement or when left and right are ambiguous.
 
-- Change only the panel, view or region the user named, and composite the edited region back into the original canvas. Verify the untouched panels keep their original size, proportion and pixels, and never regenerate a whole sheet to fix one part of it.
+- Change only the panel, view or region the user named, and composite the edited region back into the original canvas. Verify the untouched panels keep their original size, proportion and pixels, and never regenerate a whole sheet to fix one part of it. Treat a zoomed crop the user sends as a pointer to the defect, and make the edit on the full image.
+
+- Verify every point of a confirmed restatement on the finished candidate with the invariant sheet before you deliver it. A correct reading of the instruction is not a correct image, and a point you cannot show measured or visibly matched stays open.
 
 - Mirror an approved counterpart for a symmetric part instead of regenerating both sides, then apply the exact scale the user states, such as 0.95 of the counterpart. Measure the result against the counterpart rather than judging the size by eye.
 
-- Switch method when generation keeps drifting on an invariant. Render the geometry, crop or mirror an approved region, recolour masked regions, or composite from the original, instead of repeating the same prompt and hoping the face, colour or pose lands this time.
-
-- State plainly which invariant the current tool cannot hold after repeated attempts, and what method you will use instead. Do not deliver a known mismatch as if it passed, and do not keep the user watching the same failure repeat.
+- Switch method when generation keeps drifting on an invariant. Render the geometry, crop or mirror an approved region, recolour masked regions, or composite from the original, instead of repeating the same prompt and hoping the face, colour or pose lands this time. When the same measured defect survives two candidates, stop regenerating that view, say plainly which invariant the tool cannot hold, and bring the alternative method or the honest limit to the user. Do not deliver a known mismatch as if it passed.
 
 ## Self check side by side before delivery
 
@@ -38,11 +42,11 @@
 
 - Fix every defect your own check finds before the user sees the image. Asking the user whether it looks right is not a check, and a defect the user has to point out means the check did not happen.
 
-- Keep cross view identity consistent. The same character, colour partition, face and material must read across front, side, back, top and bottom views, with only the viewpoint changing.
+- Check the set as a set before you present it. The same character, colour partition and face read across front, side, back, top and bottom views with only the viewpoint changing, and subject apparent size, framing margin and camera distance, background colour, light direction and strength, and material rendering match across views unless the user asked for one view larger. Move the other views to the approved main image, and never change the approved main image to match the others.
 
 ## Present for final approval
 
-- Deliver each view labelled by viewpoint and component, through a workspace attachment path the user can open, and confirm the images are visible.
+- Deliver each view labelled by viewpoint and component in the language the user chose, through a workspace attachment path the user can open, and confirm the images are visible. When the user is approving a set view by view, send one single view at a time and wait for that approval. Assemble a collage or sheet only after every view in it is approved, or when the user asks for the sheet itself.
 
 - Say which reference governed the result and which invariants you verified, in a few plain lines. Name any remaining uncertainty honestly instead of claiming a match you did not verify.
 
@@ -56,6 +60,6 @@
 
 ## Alternatives for better results
 
-- Build a one page invariant sheet from the references, with cropped details of face, hands, feet and colour regions, and check every candidate against that sheet.
+- Add cropped details of face, hands, feet and colour regions to the invariant sheet when a part keeps drifting, so the zoomed reference and its measured ratios sit beside the candidate.
 
 - Keep the approved baseline and each approved panel as locked files, and derive later views and sizes from those files rather than regenerating them.
