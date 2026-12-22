@@ -30,6 +30,18 @@
 
 - Switch method when generation keeps drifting on an invariant. Render the geometry, crop or mirror an approved region, recolour masked regions, or composite from the original, instead of repeating the same prompt and hoping the face, colour or pose lands this time. When the same measured defect survives two candidates, stop regenerating that view, say plainly which invariant the tool cannot hold, and bring the alternative method or the honest limit to the user. Do not deliver a known mismatch as if it passed.
 
+## Lock the product in its scene for video
+
+- Apply the same reference lock to a product shown in use, in a still or a video. The product shape, proportions, colour, markings and openings match the reference with no deformation or distortion, and any detail that cannot be shown faithfully is omitted rather than invented.
+
+- Write the scene relationship on the invariant sheet beside the product invariants. Name where the product sits, what it inserts into, rests on or is held by, how much of it stays visible and how much the scene occludes, and which way hands and other parts move around it. A faithful product in the wrong relationship to its scene is still a failed result.
+
+- Agree the storyboard with the user before generating when they ask to discuss first, with each shot naming the product state and scene relationship it must hold, and generate only the shots agreed.
+
+- Check extracted frames from the start, middle, end and every contact moment against the reference and the storyboard side by side before delivery. Watch for the product warping, changing size, losing or gaining parts, or drifting out of its seated position between frames, and fix or regenerate a shot that breaks an invariant instead of delivering it for the user to spot.
+
+- Deliver video through a route the user can actually play. Confirm the attachment plays, or provide a download link or a copy in the place the user asked for, and say where it is. A file the user cannot open has not been delivered.
+
 ## Self check side by side before delivery
 
 - Place the candidate beside its governing reference at the same scale and orientation and compare them directly, region by region. Never check a candidate from memory of the reference, and never report it self checked from a glance at the candidate alone.

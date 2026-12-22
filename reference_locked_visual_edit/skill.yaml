@@ -1,6 +1,6 @@
 name: reference_locked_visual_edit
 title: Reference locked visual edit
-description: Edit or generate images and multi view design sheets that must match a reference original or model in pose, colour, face and material, measured in pixels and self checked side by side before delivery.
+description: Edit or generate images, multi view design sheets and product in scene video that must match a reference in pose, colour, face, material and scene relationship, measured and self checked side by side before delivery.
 category: Creation
 include_in_prompt: true
 skill_improvement:
@@ -23,6 +23,11 @@ skill_improvement:
   - message:3a9f4bf1-8f81-45b8-bcb0-30e2d38bd1e9
   - message:e8611926-35ac-4a74-85f9-e6d6110d4439
   - message:df062334-bc73-46c1-a5a0-9d8a8f9eb54f
+  - message:7e4fab70-7f6f-4c36-80a5-3c051e043eb2
+  - message:dd07bb83-963f-4717-8055-4262755f8e33
+  - message:f0ab2f17-36bf-4a65-8391-a25abd57f4d3
+  - message:df2bbb2c-ef24-4af5-a533-cda286e3ad72
+  - message:35405ce2-6863-4ddb-b074-2c654a2c139a
   - message:dba34968-9bde-4e25-9a41-80d2fa6d662f
   - message:2a6a6040-0c59-4a5e-82c4-650d1976d466
   - message:36dd2656-bd40-49f8-84e7-40a5d49ed2ac
@@ -37,9 +42,9 @@ skill_improvement:
   - message:ff8bc258-3ec3-4d1b-92c6-69e2a61352b6
   measurement:
     proxy_metric_id: objective_success_rate
-    success_criterion: In the 30 days after 2026-12-21, no sampled reference locked image or multi view sheet reaches the user with a pose, colour partition, face, eye or material mismatch against its governing reference that a side by side check would have caught, no sampled delivery asks the user to judge correctness instead of presenting a self checked result for final approval, no sampled single panel or region edit changes an untouched panel size, proportion or content, no sampled spatial edit with ambiguous direction starts before the reading is restated and confirmed, no sampled set reaches the user with unequal subject size, framing, background, light direction or material across views, no sampled collage is presented for approval before its views are approved one by one, no sampled defect repeats through more than two regenerated candidates without a method switch or stated limit, and at least two reference locked visual deliveries occur in the window to judge it.
+    success_criterion: In the 30 days after 2026-12-22, no sampled reference locked image or multi view sheet reaches the user with a pose, colour partition, face, eye or material mismatch against its governing reference that a side by side check would have caught, no sampled delivery asks the user to judge correctness instead of presenting a self checked result for final approval, no sampled single panel or region edit changes an untouched panel size, proportion or content, no sampled spatial edit with ambiguous direction starts before the reading is restated and confirmed, no sampled set reaches the user with unequal subject size, framing, background, light direction or material across views, no sampled collage is presented for approval before its views are approved one by one, no sampled defect repeats through more than two regenerated candidates without a method switch or stated limit, no sampled product video reaches the user with the product deformed or in the wrong relationship to its scene that a frame check would have caught, no sampled video is delivered through a route the user cannot play, and at least two reference locked visual deliveries occur in the window to judge it.
     window_days: 30
   needs_review: false
-  rationale: On 2026-12-19 a multi view character sheet failed for hours on colour partition, pose height, tail and feet, face and eye construction and material, while the user repeatedly had to spot defects and state that quality checking against the model and original is the agent job and final approval is theirs. Single panel edits also changed the wrong panel and resized a correct one until the reading was restated in words and confirmed. muse.skill_search for reference matched image editing and visual self checking returned only product photo polish and image search, so a distinct reference locked method was written instead of stretching those skills. The next day the same work still failed on unmeasured proportions, camera distance, unequal subject size, background and light across views, prop and hand segmentation, and collages sent before single views were approved, with the user directing pixel measurement and stopping a repeated regeneration loop, so the check is now a measured invariant sheet with a two candidate stop and one by one approval.
-  review_after: '2027-01-19T17:46:00.000000+00:00'
-  reviewed_at: '2026-12-20T17:46:00.000000+00:00'
+  rationale: On 2026-12-19 a multi view character sheet failed for hours on colour partition, pose height, tail and feet, face and eye construction and material, while the user repeatedly had to spot defects and state that quality checking against the model and original is the agent job and final approval is theirs. Single panel edits also changed the wrong panel and resized a correct one until the reading was restated in words and confirmed. muse.skill_search for reference matched image editing and visual self checking returned only product photo polish and image search, so a distinct reference locked method was written instead of stretching those skills. The next day the same work still failed on unmeasured proportions, camera distance, unequal subject size, background and light across views, prop and hand segmentation, and collages sent before single views were approved, with the user directing pixel measurement and stopping a repeated regeneration loop, so the check is now a measured invariant sheet with a two candidate stop and one by one approval. On 2026-12-21 a product video was briefed as identical to the reference with no deformation, discussed as a storyboard first, then could not be played from the attachment and had to be placed where the user asked, and the first version missed how the product sits in its scene, so scene relationship invariants, frame checks and playable delivery were added.
+  review_after: '2027-01-21T01:40:00.000000+00:00'
+  reviewed_at: '2026-12-22T01:40:00.000000+00:00'

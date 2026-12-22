@@ -1,8 +1,46 @@
-# Social post display check
+# Social post hotspot, structure and display check
+
+## Gate the hotspot before you draft
+
+- Apply this correction alongside Social Publishing whenever a post is meant to ride a current hotspot, a trending topic or a benchmark account, as well as for the layout checks below.
+
+- Verify the event date and time on the original source and check that the topic is still hot now, on the day and at the hour you draft. A candidate saved in an earlier pool has expired as a hotspot until a fresh check proves current heat, and an expired candidate never fills a scheduled slot just because the slot exists.
+
+- Drop an expired hotspot or rewrite it openly as commentary on an older event. Commentary argues a view about what the event means and does not narrate the event as if it just happened, and the draft you show the user says which of the two it is.
+
+- Check track fit before drafting. State in one line how the topic serves the account's main track the user set, such as the money or business account behind the story, and drop or demote a topic whose link to that track is only a passing mention.
+
+- Verify what a benchmark account actually publishes before you borrow from it. Borrow topics only from a benchmark in the same track, borrow structure alone from one in a different track, and name which you are borrowing when you propose the post.
+
+- Report plainly that no qualifying hotspot passed the gate when none did, with the freshest candidates and their dates, instead of padding the round with stale or off track items.
+
+## Write inside the proven structure
+
+- Keep the post structure the user has already validated and put the new material inside it. Improving depth never means replacing a structure that carries the account, and a structural change is proposed with evidence and decided before it is used.
+
+- Lead with a mainstream view a reader can repeat, then work the account through in the body, such as where the money comes from, where it goes and who carries the loss. A retelling of the news plus a closing sigh is surface writing and does not go to the user.
+
+- Read the highly liked comments on the hotspot before you write and use the strongest reader tension as the hook and the closing question. Comments show where readers already stand, and ignoring them wastes the clearest signal of what will draw replies.
+
+- Close with a choice about the reader's own situation, close enough that answering costs nothing, and have the author's first comment written before publishing so it lands with the post rather than after the discussion has cooled.
+
+- Treat an invented illustrative person as writing, never as evidence. Use one only where the user allows it and it stays reasonable and proportionate, and never cite it as a source, a statistic or a real case behind the view.
+
+- Make the image pass an appetite test for the actual readers, like a dish photo on a menu that makes a passer by want to tap. Prefer a real scene the audience recognises, put key numbers on native carriers in the scene such as a ledger, a calculator or a bill, and check the published crop keeps the key number visible.
+
+- Settle image size and crop from evidence, not by decree. Retrieve material the user already sent on the platform first, check the platform display the user showed you, discuss the options with that evidence, and only then fix a size. Never announce a self chosen size as settled, and never ask the user to pick a technical parameter they have no basis to judge.
+
+## Verify first, then bring the user a decision
+
+- Do the verification work before you ask the user whether something works. Search the evidence, retrieve what the user already gave you, and discuss article and creative choices with the collaborator the user named, giving that collaborator the requirements and the outcome goal, such as a post that earns real data rather than one that merely goes out.
+
+- Bring the user the conclusion, the evidence behind it and the one decision that is theirs. Asking the user to judge feasibility, or to choose between unverified options, hands your job to the person who should only decide.
+
+- When a draft element such as the opening line keeps missing after repeated tries, take it to the named collaborator with the goal and constraints instead of sending the user another unaided attempt.
 
 ## Check the rendered layout, not only the draft
 
-- Apply this correction alongside Social Publishing whenever a post is entered into a platform editor, by hand, by paste or by a delegate, and whenever the audience reads in a large text mode or skews older.
+- Apply these layout checks whenever a post is entered into a platform editor, by hand, by paste or by a delegate, and whenever the audience reads in a large text mode or skews older.
 
 - Show the user the exact final layout as plain text with its paragraph breaks, line breaks, question and hashtags in place, together with the copy approval. A draft that reads well as a document can still publish as one wall of text.
 

@@ -1,6 +1,6 @@
 name: social_post_display_check
-title: Social post display check
-description: Check that a social post keeps its paragraph layout through platform entry and published display, formatted for its actual readers.
+title: Social post hotspot, structure and display check
+description: Gate a hotspot post on current heat, track fit, proven structure and reader comments, then check that its paragraph layout survives platform entry and published display for its actual readers.
 category: Business
 include_in_prompt: true
 amends:
@@ -13,11 +13,26 @@ skill_improvement:
   - message:151faf25-b034-4a8b-9171-11dd497c8ebc
   - message:1a4ed6ff-d7c7-4d95-ac4b-5bf6f6ceeab3
   - message:d7875041-1b25-4d6b-a0ae-23cb11378bd0
+  - message:9ada21e7-cca9-481d-8f75-28492e8fbe1d
+  - message:5decfcf7-2622-4db5-9f68-d24d9db3706b
+  - message:ffaf4370-acae-48f4-96d2-3ebfae554514
+  - message:8a5bc811-80f6-4d34-bef5-b46f21d36957
+  - message:f731c843-6823-4ae6-a511-79f39dd5d533
+  - message:a388ee55-71de-4109-9a43-b1707696c128
+  - message:2ea81a30-31b2-4b4e-90aa-f12f63157297
+  - message:0443c42e-bef0-4f02-ac69-eb5b8428863f
+  - message:bcee9034-3b46-4407-89eb-c873625ed333
+  - message:e21a7aaa-7b0d-455f-ba29-767cb196b92c
+  - message:e4205c52-8bd1-44f0-b347-58a63fe9e524
+  - message:2c70766b-e6c0-4fc0-bba4-a8ba23cc7879
+  - message:30a7a90e-52df-4c70-92c7-b1703da4e3b1
+  - message:a4554756-dfe9-4f2c-99c2-41fc27e7f418
+  - message:eec20867-6aa8-4cb5-ad86-d6aa537d3b7a
   measurement:
     proxy_metric_id: objective_success_rate
-    success_criterion: In the 30 days after 2026-12-21, no sampled published post reaches readers with paragraph breaks swallowed into a wall of text that an editor preview or published readback would have caught, every sampled post approval shows the final plain text layout, and at least three posts are published in the window to judge it.
+    success_criterion: In the 30 days after 2026-12-22, no sampled hotspot draft reaches the user built on an expired candidate presented as a current hotspot or on a topic with no stated link to the account main track, every sampled expired topic is dropped or openly rewritten as commentary, no sampled draft replaces the validated structure or ignores the highly liked comments on its hotspot, no sampled image size or creative parameter is announced as settled without retrieved user material or platform evidence and discussion, no sampled feasibility question reaches the user before evidence or collaborator verification, no sampled published post reaches readers with paragraph breaks swallowed into a wall of text that an editor preview or published readback would have caught, and at least three posts are published in the window to judge it.
     window_days: 30
   needs_review: false
-  rationale: A published short post lost every paragraph break during desktop entry and reached readers as one wall of text, and the user then flagged older readers reading habits. The shipped social publishing skill verifies that a post went out but does not check that its rendered layout survived entry, so this amendment adds preview, entry method and published display checks.
-  review_after: '2027-01-19T17:46:00.000000+00:00'
-  reviewed_at: '2026-12-20T17:46:00.000000+00:00'
+  rationale: A published short post lost every paragraph break during desktop entry and reached readers as one wall of text, and the user then flagged older readers reading habits. The shipped social publishing skill verifies that a post went out but does not check that its rendered layout survived entry, so this amendment adds preview, entry method and published display checks. On 2026-12-21 an evening round was drafted from candidates one to eleven days old presented as hotspots, weakly linked to the account finance track, surface level with no mainstream view and no use of highly liked comments, and the user corrected each point, then corrected a self chosen image size announced without retrieving material already sent and a feasibility question asked before verification. The amendment was widened rather than adding a second overlapping social amendment, since muse.skill_search returns social_publishing with this amendment as the fit for hotspot post writing.
+  review_after: '2027-01-21T01:40:00.000000+00:00'
+  reviewed_at: '2026-12-22T01:40:00.000000+00:00'
