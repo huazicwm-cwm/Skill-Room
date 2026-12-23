@@ -12,6 +12,14 @@
 
 - Verify what a benchmark account actually publishes before you borrow from it. Borrow topics only from a benchmark in the same track, borrow structure alone from one in a different track, and name which you are borrowing when you propose the post.
 
+- Gate on reader life as well as track fit. State how the topic touches the reader's own life or wallet and what precondition could make it spread. A topic readers can only watch with anger or curiosity, with no stake of their own, reads as gossip and is dropped or demoted even when it is hot.
+
+- Name the explosive point before drafting a big name or high heat topic, and discuss it with the collaborators the user named when they ask for that discussion. The point is the moment readers react to, such as a recognised name attached to a surprising turn, and the draft is built around that moment rather than around a summary of the news. A name recognition hook stays truthful when the full name lands, and never attributes an event to the wrong person.
+
+- Trace the background chain when a current incident grows out of an earlier turning point. Research from that origin through the chain to today, and let the title and opening link the recognised person or origin to the current issue instead of naming only the company or event of the day.
+
+- Verify a heard claim before treating it as today's news. Check the original source and date, look at outside evaluation where the user asks for it, and label an old rumour or recycled claim as old. A claim with no credible current source does not become a hotspot because it would be explosive if true.
+
 - Report plainly that no qualifying hotspot passed the gate when none did, with the freshest candidates and their dates, instead of padding the round with stale or off track items.
 
 ## Write inside the proven structure
@@ -25,6 +33,8 @@
 - Close with a choice about the reader's own situation, close enough that answering costs nothing, and have the author's first comment written before publishing so it lands with the post rather than after the discussion has cooled.
 
 - Treat an invented illustrative person as writing, never as evidence. Use one only where the user allows it and it stays reasonable and proportionate, and never cite it as a source, a statistic or a real case behind the view.
+
+- Put the recognised person in the image when that person is the hook, using a real photo of them where the user directs it and the source allows it. Verify the photo really shows that person before publishing, because a wrong face destroys the hook and the trust behind it.
 
 - Make the image pass an appetite test for the actual readers, like a dish photo on a menu that makes a passer by want to tap. Prefer a real scene the audience recognises, put key numbers on native carriers in the scene such as a ledger, a calculator or a bill, and check the published crop keeps the key number visible.
 
@@ -49,6 +59,10 @@
 - Format for the actual readers. Keep one idea to a short paragraph, prefer short sentences, leave generous blank lines, write numbers with their units, put the conclusion early, and avoid abbreviations and slang the audience may not share when the user has flagged older readers.
 
 - Read the published post back as a reader sees it and compare its rendered paragraphs, question, hashtags and image crop with the approved layout. Report the post as correctly published only when the display matches, and name any swallowed break or crop defect with the fix you will use on the next post.
+
+- Report post performance in comparable increments, such as change in impressions and reads, earnings per thousand reads and follower change. A running total with no benchmark value is left out when the user has said it teaches nothing.
+
+- Track the publishing process itself when the user asks to track it, recording start and finish, each step that slowed entry, and the published display result, so the next post reuses the fastest route that kept the layout.
 
 ## Available connectors
 

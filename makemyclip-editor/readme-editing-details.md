@@ -1,6 +1,6 @@
 # MakeMyClip Editor — editing details (upstream Q&A)
 
-Moved out of the package README during curation (2026-12-22). Answers describe v0.7.1 (December 2026); installed package is 0.7.7. Open for exact caption styles/fonts and limits, preset/recipe/hook/name-tag/end-card rules, platform-target values and warnings, J/L-cut and blurred-fill rules, short layouts, pro-editor export refusals, and the 0.7.1 export-quality change. Day-to-day commands also live in `references/` (timeline, captions, presets, delivery, effects, file-edits).
+Answers describe v0.7.1 (December 2026); installed package is 0.7.7. Upstream `npx` install/run routes mentioned below are superseded on this machine by the local rule in `SKILL.md` (direct `node …/dist/cli.js`, no `npx -y`, system FFmpeg, copied素材, whisper not installed). Open for exact caption styles/fonts and limits, preset/recipe/hook/name-tag/end-card rules, platform-target values and warnings, J/L-cut and blurred-fill rules, short layouts, pro-editor export refusals, and the 0.7.1 export-quality change. Day-to-day commands also live in `references/` (timeline, captions, presets, delivery, effects, file-edits).
 
 Choose a layout when you make the short. The default is **Crop**.
 
@@ -94,7 +94,7 @@ Use blurred fill. MakeMyClip Editor's `clip timeline reframe 16:9 --fit blur` (o
 
 ### Can I finish an AI edit in DaVinci Resolve, Premiere Pro or Final Cut Pro?
 
-Yes. MakeMyClip Editor's `clip timeline export cut.fcpxml` writes FCPXML 1.10 for Final Cut Pro, and `clip timeline export cut.xml` writes Final Cut Pro 7 XML for Premiere Pro and DaVinci Resolve. Both keep the cuts, gaps, fades, volume, and cross dissolves, and point at your original files by path. Anything the format can't hold (speed, color adjustments, chroma key, a reframe's fill, zoom or position) is refused with the fix to make. For Resolve, the [DaVinci Resolve guide](docs/integrations/davinci-resolve.md) shows how to import it.
+Yes. MakeMyClip Editor's `clip timeline export cut.fcpxml` writes FCPXML 1.10 for Final Cut Pro, and `clip timeline export cut.xml` writes Final Cut Pro 7 XML for Premiere Pro and DaVinci Resolve. Both keep the cuts, gaps, fades, volume, and cross dissolves, and point at your original files by path. Anything the format can't hold (speed, color adjustments, chroma key, a reframe's fill, zoom or position) is refused with the fix to make. For Resolve, the [DaVinci Resolve guide](https://github.com/MakeMyClip/editor/blob/main/docs/integrations/davinci-resolve.md) shows how to import it.
 
 ### Does cutting a video into many clips lower its quality?
 

@@ -42,6 +42,12 @@
 
 - Deliver video through a route the user can actually play. Confirm the attachment plays, or provide a download link or a copy in the place the user asked for, and say where it is. A file the user cannot open has not been delivered.
 
+## Capture a real screenshot, never recreate one
+
+- Capture the real page or conversation when the user asks for a screenshot of it, showing the actual participants and moment they named, such as several people speaking at once. A typeset recreation of the same words is not a screenshot and never stands in for one.
+
+- Say plainly when the real page cannot be captured yet and what would unblock it, such as bringing the window to the current desktop. Label any recreation as a recreation, keep it unused until the user approves that substitute, and check the capture for private details to redact before it goes into a post or document.
+
 ## Self check side by side before delivery
 
 - Place the candidate beside its governing reference at the same scale and orientation and compare them directly, region by region. Never check a candidate from memory of the reference, and never report it self checked from a glance at the candidate alone.

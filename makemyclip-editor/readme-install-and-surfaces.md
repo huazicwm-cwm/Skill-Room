@@ -1,6 +1,6 @@
 # MakeMyClip Editor — install and surfaces (upstream detail)
 
-Moved out of the package README during curation (2026-12-22). This is upstream install text for v0.7.x; on this machine it is superseded by the local isolation rules in `SKILL.md` and `来源说明.md`: locked 0.7.7 in `app/`, run `node …/dist/cli.js` directly, no `npx -y`, `MAKEMYCLIP_FFMPEG_PATH=/usr/bin/ffmpeg`, copy素材副本, dedicated workspace, whisper.cpp not installed. Open this file only for other install routes (plugins, MCP config, Desktop extension, Antigravity, ChatGPT/Codex), whisper setup, or `doctor` details.
+Upstream install text for v0.7.x (as of 2026-12-22); on this machine it is superseded by the local isolation rules in `SKILL.md` and `来源说明.md`: locked 0.7.7 in `app/`, run `node …/dist/cli.js` directly, no `npx -y`, `MAKEMYCLIP_FFMPEG_PATH=/usr/bin/ffmpeg`, copy素材副本, dedicated workspace, whisper.cpp not installed. Open this file only for other install routes (plugins, MCP config, Desktop extension, Antigravity, ChatGPT/Codex), whisper setup, or `doctor` details.
 
 Example gallery: https://github.com/MakeMyClip/editor/blob/main/docs/gallery.md — example scripts: https://github.com/MakeMyClip/editor/tree/main/docs/examples
 
@@ -53,7 +53,7 @@ clip ui   # opens http://127.0.0.1:5573
 1. Install FFmpeg: `brew install ffmpeg` on macOS, `winget install Gyan.FFmpeg` on Windows.
 2. Download [`makemyclip-editor.mcpb`](https://github.com/MakeMyClip/editor/releases/latest/download/makemyclip-editor.mcpb) and double-click it, or drag it into Claude Desktop.
 
-Put your videos in the extension's **Media folder** (by default `Documents/MakeMyClip`); the editor reads and writes only there. The extension doesn't include FFmpeg (see [License](#license)): it finds the one Homebrew, MacPorts, winget, Scoop or Chocolatey installed, or you pick it in the extension's settings, along with the optional whisper model.
+Put your videos in the extension's **Media folder** (by default `Documents/MakeMyClip`); the editor reads and writes only there. The extension doesn't include FFmpeg: it finds the one Homebrew, MacPorts, winget, Scoop or Chocolatey installed, or you pick it in the extension's settings, along with the optional whisper model.
 
 **As an MCP server** (drive it from Claude Desktop / Cursor / Codex / any MCP client — no API key, on the plan you already have):
 
@@ -124,5 +124,3 @@ clip render concat-output.mp4 mp4 23 fast 1920
 ```
 
 Same registry, same session log, same output.
-
----

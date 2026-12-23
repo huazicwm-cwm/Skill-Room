@@ -1,6 +1,6 @@
 # MakeMyClip Editor — comparisons, architecture, FAQ, roadmap
 
-Moved out of the package README during curation (2026-12-22). Open for the full comparison matrices vs iMovie/CapCut/Descript/Runway/raw FFmpeg, the architecture diagram and stack, FAQ (FFmpeg licensing, limits, privacy, adding a tool), roadmap and acknowledgments. Installed package is 0.7.7; upstream text below still frames some of this as v0.7.0.
+Open for the full comparison matrices vs iMovie/CapCut/Descript/Runway/raw FFmpeg, the architecture diagram and stack, FAQ (FFmpeg licensing, limits, privacy, adding a tool), roadmap and acknowledgments. Installed package is 0.7.7; upstream text below still frames some of this as v0.7.0.
 
 ## Why it exists
 
@@ -159,7 +159,7 @@ Every edit appends to `session.json` and produces a new output file in the works
 Yes — MIT-licensed, free forever for local editing. No paid tier, no signup, no upsell in the editor.
 
 **What's the license situation with FFmpeg?**
-The MakeMyClip Editor source code is [MIT](./LICENSE). FFmpeg is a separate program the editor runs as a subprocess, so its license covers the binary, not your application code. The build `ffmpeg-static` downloads is GPLv3 on Intel Macs, Windows and Linux. On Apple Silicon it is a build with nonfree parts that FFmpeg marks as not redistributable, so the Claude Desktop extension ships no FFmpeg at all. For LGPL-only or custom-build requirements (e.g. iOS App Store), set `MAKEMYCLIP_FFMPEG_PATH` to your own binary.
+The MakeMyClip Editor source code is [MIT](https://github.com/MakeMyClip/editor/blob/main/LICENSE). FFmpeg is a separate program the editor runs as a subprocess, so its license covers the binary, not your application code. The build `ffmpeg-static` downloads is GPLv3 on Intel Macs, Windows and Linux. On Apple Silicon it is a build with nonfree parts that FFmpeg marks as not redistributable, so the Claude Desktop extension ships no FFmpeg at all. For LGPL-only or custom-build requirements (e.g. iOS App Store), set `MAKEMYCLIP_FFMPEG_PATH` to your own binary.
 
 **How is this different from running FFmpeg directly?**
 FFmpeg is one binary with a complex CLI; MakeMyClip Editor is 19 named tools with typed inputs, a session log, snapshot/undo, a browser UI, and an agent-callable API. You're still running FFmpeg under the hood — but with a catalog any LLM can call, input validation that prevents bad commands, and a log you can inspect or version-control.
@@ -168,7 +168,7 @@ FFmpeg is one binary with a complex CLI; MakeMyClip Editor is 19 named tools wit
 [MakeMyClip.com](https://makemyclip.com) is the project's website. The editor is this repo: MIT-licensed, free, local, and limited to deterministic FFmpeg operations.
 
 **How do I add my own editing tool?**
-Add a file in `src/tools/<name>.ts` exporting a Zod input schema and a handler, register it in [`src/ui/tool-registry.ts`](src/ui/tool-registry.ts), and the tool becomes available in the CLI and the browser UI's tool picker. See [AGENTS.md](./AGENTS.md) for conventions.
+Add a file in `src/tools/<name>.ts` exporting a Zod input schema and a handler, register it in [`src/ui/tool-registry.ts`](https://github.com/MakeMyClip/editor/blob/main/src/ui/tool-registry.ts), and the tool becomes available in the CLI and the browser UI's tool picker. See [AGENTS.md](https://github.com/MakeMyClip/editor/blob/main/AGENTS.md) for conventions.
 
 </details>
 
@@ -176,7 +176,6 @@ Add a file in `src/tools/<name>.ts` exporting a Zod input schema and a handler, 
 
 ## Roadmap
 
-- **Now (v0.7.0)** — caption styles (word highlight, one-word pop-in, outlined, boxed) in any installed font, zoom presets (punch-in, push-in, pull-back), name tags, hook titles and end cards, J- and L-cuts, word and retake cuts at the pauses the audio shows, cuts that stay in sync over long edits, vertical shorts from a long recording, silence removal, local transcription, edit by transcript, retake removal, captions, 9:16 / 1:1 / 4:5 reframing, blurred fill instead of bars, loudness normalization, click-free cuts, export to Final Cut Pro / DaVinci Resolve / Premiere Pro, on top of the dark timeline editor (view / edit / preview / export), 19 tools, MCP server, and snapshot/undo
 - **Next** — keeping the speaker in frame on a vertical short ([#98](https://github.com/MakeMyClip/editor/issues/98))
 - **1.0** — frozen tool schemas, published Anthropic skill, docs site
 
@@ -186,22 +185,3 @@ The full milestone log lives in PR descriptions on [GitHub](https://github.com/M
 
 Built on the work of [FFmpeg](https://ffmpeg.org/), [whisper.cpp](https://github.com/ggml-org/whisper.cpp), the [Model Context Protocol](https://modelcontextprotocol.io/), [Anthropic Claude](https://www.anthropic.com/), [Zod](https://zod.dev/), [Hono](https://hono.dev/), [Vite](https://vite.dev/), and [React](https://react.dev/).
 
-## Links
-
-| | |
-|---|---|
-| **npm** | [`@makemyclip/editor`](https://www.npmjs.com/package/@makemyclip/editor) |
-| **Skill page** | [skills.sh/makemyclip/editor/editor](https://skills.sh/makemyclip/editor/editor) |
-| **GitHub** | [MakeMyClip/editor](https://github.com/MakeMyClip/editor) |
-| **Website** | [makemyclip.com](https://makemyclip.com) |
-| **For AI agents** | [llms.txt](./llms.txt) |
-| **Issues** | [GitHub Issues](https://github.com/MakeMyClip/editor/issues) |
-
-## License
-
-[MIT](./LICENSE) for the editor source. FFmpeg is a separate program, run as a subprocess under its own license:
-
-- **npm package, CLI, Claude Code skill:** `ffmpeg-static` downloads an FFmpeg build from its GitHub releases when the package installs. The Intel macOS, Windows and Linux builds are GPLv3. The Apple Silicon build includes nonfree parts and isn't redistributable.
-- **Claude Desktop extension (`.mcpb`):** includes no FFmpeg. It runs the one you install.
-
-Set `MAKEMYCLIP_FFMPEG_PATH` to use an FFmpeg of your choice. Use it, fork it, ship it.

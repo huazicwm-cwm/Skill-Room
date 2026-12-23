@@ -10,7 +10,9 @@
 
 - Treat a failed or unknown gate item as a stop, not a detail to note in the brief. Do not name a delegate who is in a reset window, short on the pool this task draws on, over the in flight cap or outside the role the user set, unless the user approves an urgent exception first.
 
-- Check which pool the work draws on when a delegate has more than one, and whether that pool is shared with another delegate. A full separate pool does not clear work that would run on an exhausted shared pool, and a switch to another pool counts only after it is verified working.
+- Map quota by product, pool and exact model name before explaining or dispatching. One account can hold separate pools in different products while models that look separate share one pool, and different reset times prove separation. A full separate pool does not clear work on an exhausted shared pool, a bridge passing the wrong model name can draw on the exhausted one, and a pool switch counts only after a small real task verifies it. Explain the map plainly.
+
+- Direction approval is not plan approval. Before dispatching a board, layout or system change, present who will do it, what moves or changes, where it sits and what stays untouched, and wait for plan approval. Moving an area, filter or control without discussion is a plan change, not a detail.
 
 - Let role habit never substitute for the gate. That a delegate usually owns this kind of work, or handled a similar task before, does not clear quota, cap or approval.
 
@@ -23,6 +25,10 @@
 - Keep the executor you name to the user identical to the executor you actually dispatch to, and recheck the gate at the moment of sending, not only when you proposed it. If the executor changes, say so before dispatch and get agreement again unless a whitelist basis covers it.
 
 - Step in yourself at once when a delegate cannot do the work, is blocked by quota or login, or fails, if you can do it yourself. Do not push the work to another delegate by habit or hand the problem back to the user, and freeze new dispatches while you are covering if the user set that rule.
+
+- For capability parity, screen without an arbitrary count cap and risk check each candidate before installing, naming paid exits, credential or network access, permissions and whether the free part works alone. Install in isolation where approved, keep paid exits off until cost approval, test with a real task, register in the capability matrix and notify the team, respecting exceptions such as retrieval only or no install channel.
+
+- Report the cost and value of a paid capability and let the user decide. Never drop or hide a capability on an assumption that the user cannot pay, and never enable a paid exit before approval.
 
 - Compare the tool and installation routes before you propose one for a delegate, covering the native skill, MCP, command line and package routes that exist, and present the routes with their fit for that delegate so the user chooses. Do not recommend a single route before checking whether a route built for that delegate exists.
 
@@ -58,6 +64,8 @@
 
 - Keep one task to one session. Before any wake, chase, resend or restart, check for a live, paused or false started session for that task and for the same work under a new number. A chase adds information to the existing session and never starts another one, a false start does not clear the record, and a paused session counts as existing until it is confirmed ended. Duplicate sessions burn the same reading and checking cost again, so report the session count you verified before you claim a duplicate run is fixed, and name any delegate route the guard does not cover yet.
 
+- Verify the dispatch itself in the channel record before you report it dispatched, with the task number, recipient and time visible there. An intended send, a drafted brief or a ledger entry is not a dispatch, and a missing channel record means it did not go out.
+
 - Register every dispatched task in the in flight ledger at dispatch time, with the sheet number, assignee, dispatch time and who the task is waiting on.
 
 - Treat dispatched as sent, not started, and require a receipt such as an acknowledgement, a queue entry, a board card or real execution evidence before you report the work as started.
@@ -70,9 +78,15 @@
 
 - Report started, blocked and done only from real execution evidence, and never let an animation, a placeholder or a dispatched notice stand in for work actually happening.
 
+- Identify what the board reads, such as a folder, ledger or interface, and change that source record at closure. A group signal does not clear a card whose source file still sits in progress, and one task on two cards is a duplicate to clear.
+
+- Sweep waiting acceptance before reporting status and on the set reminder cadence, escalating aged items. Member returns are yours to accept or send back, your own work waiting on the user is labelled so, and no item is left for the user to discover. A reminder is a prompt to act, not acceptance.
+
 - Close a task in the same turn with all three steps together. Send the closure signal, invoke the board or ledger operation that actually clears the card or entry, then wait briefly and read the board or ledger back to confirm each cleared item is gone. A group message or a ledger note alone never clears a card, and a card that remains means the task is not closed yet.
 
-- Audit your own column and every column you report on for completed, void and superseded cards before you give an inventory or a status summary, and clear or chase what you find in that same pass. Do not wait for the user to spot finished work still hanging on the board.
+- Sync every visible surface when the user gives a new date, status or fact. Update memory, board, reminders and task lists from one source of truth, recompute next dates from the actual event, and read each surface back before reporting it updated. Parallel lists that can disagree become views reading the single source.
+
+- Audit every column, the ledger, group record, schedules and repair queue before an inventory or any claim that nothing is left, clearing completed, void and superseded cards in that pass and naming what remains with its owner. A second asking means the first audit missed a class. Work an approved repair queue one item at a time, accepting each before the next.
 
 - Check the ledger on a schedule, and when a task has had no reply for more than three hours report it to the user and chase the delegate without waiting to be asked.
 
@@ -98,7 +112,7 @@
 
 - Assign quality checking to someone who did not execute the task, following the rotation table or rule the user already set rather than inventing a rotation. The executor never checks their own work.
 
-- Write the checker into the brief and onto the board card at dispatch time, on every card type the user wants labelled, and verify the label is actually visible on the live card. A checker recorded only in a data field the user cannot see does not count as labelled.
+- Write the planned checker into the brief at dispatch, but show a checked label on the card only after the check was really dispatched and feedback is visible in the traceable channel for that task number. A rotation table never proves a check happened, a checker hidden in a data field does not count as labelled, and feedback matched to the wrong task number can hang a rework verdict on the wrong card.
 
 - Have the checker check only and never edit the product. The checker returns pass, rework or escalate against the acceptance marks in the brief, lists each defect for the executor to fix, and rechecks after the fix.
 
@@ -119,6 +133,8 @@
 - Back up code and data and verify the backup is usable before anyone changes a live system, board or service the user relies on. No verified backup means no start.
 
 - Test a live change away from the live surface where possible, keep a ready rollback to the verified backup, and deploy only after the independent check passes. Report implemented or done only after the deployed surface itself is read back the way the user will meet it, never on a local test or a checker still running. Refresh it, exercise every changed button, entry point and task state the user can reach, confirm each one gives its own intended result, and confirm no old control or old label survives in another state. A data field written, an interface call returning success or one screen looking right does not prove the user can see the change.
+
+- Exercise board changes as the user meets them. Click each person or filter and confirm only that scope shows, check long titles stay in frame, and confirm quota and balance displays show a real number with reset or period, not a bare unit or empty bar. An unread value is labelled unread with last check time, never zero or blank.
 
 ## Gate the report before the user sees it
 
