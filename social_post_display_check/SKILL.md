@@ -10,7 +10,9 @@
 
 - Check track fit before drafting. State in one line how the topic serves the account's main track the user set, such as the money or business account behind the story, and drop or demote a topic whose link to that track is only a passing mention.
 
-- Verify what a benchmark account actually publishes before you borrow from it. Borrow topics only from a benchmark in the same track, borrow structure alone from one in a different track, and name which you are borrowing when you propose the post.
+- Verify what a benchmark account actually publishes before you borrow from it. Borrow topics only from a benchmark in the same track, borrow structure alone from one in a different track, and name which you are borrowing when you propose the post. Record structure, highly liked comments and image type from posts actually read, never from account names alone.
+
+- Count a benchmark sweep against its agreed sample size, label a partial sweep partial with its blocker, and do not settle the playbook from it until the sample is complete or the user decides on the partial evidence.
 
 - Gate on reader life as well as track fit. State how the topic touches the reader's own life or wallet and what precondition could make it spread. A topic readers can only watch with anger or curiosity, with no stake of their own, reads as gossip and is dropped or demoted even when it is hot.
 
@@ -28,6 +30,10 @@
 
 - Lead with a mainstream view a reader can repeat, then work the account through in the body, such as where the money comes from, where it goes and who carries the loss. A retelling of the news plus a closing sigh is surface writing and does not go to the user.
 
+- Hook each draft to one framework from the domain library the user has distilled when they ask for that hook, and state the mapping in your proposal to the user. The hotspot is the door, the domain framework is the bone and plain reader language is the skin, and book or skill names stay out of the post itself unless the user wants them named.
+
+- Write for a human feel a reader can sense inside the proven structure, borrowing the plain phrasing and lived detail of benchmark posts rather than tidy symmetrical phrasing. When the user asks to raise that standard, run a blind pilot on one post with two versions and let the user pick without knowing which route wrote which, then keep the winning traits as the new bar.
+
 - Read the highly liked comments on the hotspot before you write and use the strongest reader tension as the hook and the closing question. Comments show where readers already stand, and ignoring them wastes the clearest signal of what will draw replies.
 
 - Close with a choice about the reader's own situation, close enough that answering costs nothing, and have the author's first comment written before publishing so it lands with the post rather than after the discussion has cooled.
@@ -44,11 +50,11 @@
 
 - Do the verification work before you ask the user whether something works. Search the evidence, retrieve what the user already gave you, and discuss article and creative choices with the collaborator the user named, giving that collaborator the requirements and the outcome goal, such as a post that earns real data rather than one that merely goes out.
 
-- Bring the user the conclusion, the evidence behind it and the one decision that is theirs. Asking the user to judge feasibility, or to choose between unverified options, hands your job to the person who should only decide.
+- Bring the user the conclusion, the evidence behind it and the one decision that is theirs. Asking the user to judge feasibility, or to choose between unverified options, hands your job to the person who should only decide. Weigh collaborator advice yourself and give a clear verdict on whether it is useful and why, instead of relaying it raw for the user to judge.
 
 - When a draft element such as the opening line keeps missing after repeated tries, take it to the named collaborator with the goal and constraints instead of sending the user another unaided attempt.
 
-## Check the rendered layout, not only the draft
+## Check the rendered layout and what publishing taught
 
 - Apply these layout checks whenever a post is entered into a platform editor, by hand, by paste or by a delegate, and whenever the audience reads in a large text mode or skews older.
 
@@ -62,7 +68,7 @@
 
 - Report post performance in comparable increments, such as change in impressions and reads, earnings per thousand reads and follower change. A running total with no benchmark value is left out when the user has said it teaches nothing.
 
-- Track the publishing process itself when the user asks to track it, recording start and finish, each step that slowed entry, and the published display result, so the next post reuses the fastest route that kept the layout.
+- Track the publishing process itself when the user asks to track it, recording start and finish, each step that slowed entry, and the published display result, so the next post reuses the fastest route that kept the layout. Agree the takeover point before a delegate publishes, so a slow entry is taken over at that mark with a duplicate check first, and the speed test yields a route decision rather than a late or doubled post.
 
 ## Available connectors
 

@@ -1,30 +1,16 @@
-# TrendRadar README (English) — detail
+# TrendRadar README (English) — configuration detail
 
-Full configuration guide: platforms, keyword syntax, push modes, weights, message format, Docker, display regions, scheduling, cron, multi-account push, storage, AI analysis/translation, and scheduled web search.
+Full configuration reference: platforms, keyword syntax, push modes, weights, message format, Docker, display regions, scheduling, cron, multi-account push, storage, AI analysis/translation, and scheduled web search. Curated companion to `README-EN.md` in this directory; open that first for current defaults and breaking changes, and complete its [Quick Start](README-EN-detail-features-deployment-channels.md#-quick-start) before tuning here. Worked examples live in the detail files listed at the end.
 
-Curated companion to `README-EN.md` in this directory; open the main file first for current defaults and breaking changes.
+**Secrets rule, applies everywhere below:** never put passwords, tokens, webhook URLs, or API keys in `config/config.yaml` (it may be uploaded to GitHub). GitHub Actions users put them in Settings → Secrets; Docker users in `docker/.env` (not tracked by git); source runs may use a project-root `.env`, and existing process environment variables take precedence over local `.env` values. Environment variables override `config.yaml`.
 
----
+## 1. Platforms — `platforms` in `config/config.yaml`
 
-## ⚙️ Configuration Guide
-
-> **📖 Reminder**: This chapter provides detailed configuration explanations. Suggest completing [Quick Start](README-EN-detail-features-deployment-channels.md#-quick-start) basic configuration first, then refer to detailed options here as needed.
-
-### 1. Platform Configuration
-
-<details id="custom-monitoring-platforms">
-<summary>👉 Click to expand: <strong>Custom Monitoring Platforms</strong></summary>
-<br>
-
-**Configuration Location:** `platforms` section in `config/config.yaml`
-
-This project's news data comes from [newsnow](https://github.com/ourongxing/newsnow). You can click the [website](https://newsnow.busiyi.world/), click [More], to see if there are platforms you want.
-
-For specific additions, visit [project source code](https://github.com/ourongxing/newsnow/tree/main/server/sources), based on the file names there, modify the `platforms` configuration in `config/config.yaml` file:
+News data comes from [newsnow](https://github.com/ourongxing/newsnow); browse [newsnow.busiyi.world](https://newsnow.busiyi.world/) → More for candidates. A source `id` is a filename in [newsnow `server/sources`](https://github.com/ourongxing/newsnow/tree/main/server/sources); a community [Platform Configuration Summary](https://github.com/sansan0/TrendRadar/issues/95) avoids reading source. Choose 10–15 core platforms; more causes overload, not better coverage.
 
 ```yaml
 platforms:
-  enabled: true                       # Enable trending platform crawling
+  enabled: true
   sources:
     - id: "toutiao"
       name: "Toutiao"
@@ -32,1496 +18,207 @@ platforms:
       name: "Baidu Hot Search"
     - id: "wallstreetcn-hot"
       name: "Wallstreetcn"
-    # Add more platforms...
 ```
 
-> 💡 **Shortcut**: If you don't know how to read source code, you can copy from others' organized [Platform Configuration Summary](https://github.com/sansan0/TrendRadar/issues/95)
+## 2. Keywords — `config/frequency_words.txt`
 
-> ⚠️ **Note**: More platforms is not always better, suggest choosing 10-15 core platforms. Too many platforms will cause information overload and actually reduce user experience.
+Empty lines separate groups; each group is counted independently. Seven syntax types:
 
-</details>
+| Syntax | Symbol | Meaning |
+|---|---|---|
+| Normal | none | Any one word in the group matches (substring) |
+| Required | `+word` | Normal word **and** required word must both appear |
+| Filter | `!word` | Exclude the item even if a keyword matches |
+| Count limit | `@10` | Max displayed items for this group (v3.2.0); priority `@N` > global cap > unlimited |
+| Global filter | `[GLOBAL_FILTER]` region | Rejected under any circumstances, highest priority (v3.5.0) |
+| Regex | `/pattern/` | Python regex, always case-insensitive (v4.7.0) |
+| Display name | `=> alias` | Push/HTML show alias instead of the pattern (v4.7.0) |
 
-### 2. Keyword Configuration
+Rules that bite: filter priority is global filter > group `!` > group matching; keep global filters to about 5–15 words and prefer group `!` for group-specific noise; `[WORD_GROUPS]` marks the groups region, and with no region markers everything is treated as keyword groups (backward compatible). Regex: `/pattern/i` is accepted with flags ignored, invalid regex falls back to a normal word, and regex works for normal, `+`, and `!` words — use it when substring matching false-positives (e.g. `ai` inside `training`: `/\bai\b/` or `/(?<![a-z])ai(?![a-z])/`). Alias: spaces around `=>` optional, normal words can take one (`deepseek => DeepSeek News`), set it on the group's first word (first alias wins; without one, group words are concatenated for display).
 
-**Configuration Location:** `config/frequency_words.txt`
+Sorting and caps (`config/config.yaml`, Docker env `SORT_BY_POSITION_FIRST` / `MAX_NEWS_PER_KEYWORD`): `report.sort_by_position_first: false` (default) sorts groups by news count descending then config position; `true` sorts by config position then count. `report.max_news_per_keyword` is the global per-group cap, `0` = unlimited. Tune broad → strict: start broad, add `+required` on mismatches, add `!filter` on noise; split overloaded groups into precise ones. Full examples: keywords detail file below.
 
-Configure monitoring keywords in `frequency_words.txt` with seven syntax types, region markers, and grouping features.
-
-| Syntax Type | Symbol | Purpose | Example | Matching Logic |
-|------------|--------|---------|---------|----------------|
-| **Normal** | None | Basic matching | `Huawei` | Match any one |
-| **Required** | `+` | Scope limiting | `+phone` | Must include both |
-| **Filter** | `!` | Noise exclusion | `!ad` | Exclude if included |
-| **Count Limit** | `@` | Control display count | `@10` | Max 10 news (v3.2.0 new) |
-| **Global Filter** | `[GLOBAL_FILTER]` | Globally exclude content | See example below | Filter under any circumstances (v3.5.0 new) |
-| **Regex** | `/pattern/` | Precise matching | `/\bai\b/` | Match using regex (v4.7.0 new) |
-| **Display Name** | `=> alias` | Custom display text | `/\bai\b/ => AI Related` | Show alias in push/HTML (v4.7.0 new) |
-
-#### 2.1 Basic Syntax
-
-<a name="keyword-basic-syntax"></a>
-
-<details>
-<summary>👉 Click to expand: <strong>Basic Syntax Tutorial</strong></summary>
-<br>
-
-##### 1. **Normal Keywords** - Basic Matching
-```txt
-Huawei
-OPPO
-Apple
-```
-**Effect:** News containing **any one** of these words will be captured
-
-##### 2. **Required Words** `+word` - Scope Limiting
-```txt
-Huawei
-OPPO
-+phone
-```
-**Effect:** Must include both normal word **and** required word to be captured
-
-##### 3. **Filter Words** `!word` - Noise Exclusion
-```txt
-Apple
-Huawei
-!fruit
-!price
-```
-**Effect:** News containing filter words will be **excluded**, even if it contains keywords
-
-##### 4. **Count Limit** `@number` - Control Display Count (v3.2.0 new)
-```txt
-Tesla
-Musk
-@5
-```
-**Effect:** Limit maximum news count for this keyword group
-
-**Priority:** `@number` > Global config > Unlimited
-
-##### 5. **Global Filter** `[GLOBAL_FILTER]` - Globally Exclude Content (v3.5.0 new)
-```txt
-[GLOBAL_FILTER]
-advertisement
-promotion
-marketing
-shocking
-clickbait
-
-[WORD_GROUPS]
-technology
-AI
-
-Huawei
-HarmonyOS
-!car
-```
-**Effect:** Filters news containing specified words under **any circumstances**, with **highest priority**
-
-**Use Cases:**
-- Filter low-quality content: shocking, clickbait, breaking news, etc.
-- Filter marketing content: advertisement, promotion, sponsorship, etc.
-- Filter specific topics: entertainment, gossip (based on needs)
-
-**Filter Priority:** Global Filter > Group Filter(`!`) > Group Matching
-
-**Region Markers:**
-- `[GLOBAL_FILTER]`: Global filter region, words are filtered under any circumstances
-- `[WORD_GROUPS]`: Keyword groups region, maintains existing syntax (`!`, `+`, `@`)
-- If no region markers are used, all content is treated as keyword groups (backward compatible)
-
-**Matching Examples:**
-```txt
-[GLOBAL_FILTER]
-advertisement
-
-[WORD_GROUPS]
-technology
-AI
-```
-- ❌ "Advertisement: Latest tech product launch" ← Contains global filter word "advertisement", rejected
-- ✅ "Tech company launches new AI product" ← No global filter words, matches "technology" group
-- ✅ "AI technology breakthrough draws attention" ← No global filter words, matches "AI" in "technology" group
-
-**Important Notes:**
-- Use global filter words carefully to avoid over-filtering and missing valuable content
-- Recommended to keep global filter words under 5-15
-- For group-specific filtering, prioritize using group filter words (`!` prefix)
-
-##### 6. **Regex** `/pattern/` - Precise Matching (v4.7.0 new)
-
-Normal keywords use substring matching, which is convenient for Chinese but may cause false matches in English. For example, `ai` would match the `ai` in `training`.
-
-Use regex syntax `/pattern/` to achieve precise matching:
-
-```txt
-/(?<![a-z])ai(?![a-z])/
-artificial intelligence
-```
-
-**Effect:** Match using regular expressions, supports all Python regex syntax
-
-**Common Regex Patterns:**
-
-| Need | Regex | Description |
-|------|-------|-------------|
-| Word boundary | `/\bword\b/` | Match standalone word, e.g., `/\bai\b/` matches "AI" but not "training" |
-| Non-letter boundary | `/(?<![a-z])ai(?![a-z])/` | Looser boundary, suitable for mixed Chinese-English |
-| Start match | `/^breaking/` | Only match titles starting with "breaking" |
-| End match | `/release$/` | Only match titles ending with "release" |
-| Multiple options | `/apple\|huawei\|xiaomi/` | Match any one (note escaped `\|`) |
-
-**Matching Examples:**
-```txt
-# Config
-/(?<![a-z])ai(?![a-z])/
-artificial intelligence
-```
-
-- ✅ "AI is the future" ← Matches standalone "AI"
-- ✅ "Hello ai here" ← Non-letter boundaries, matches "ai"
-- ✅ "Artificial intelligence grows rapidly" ← Matches "artificial intelligence"
-- ❌ "Resistance training is important" ← "ai" in "training" doesn't match
-- ❌ "The maid cleaned the room" ← "ai" in "maid" doesn't match
-
-**Combined Usage:**
-```txt
-# Regex + Normal + Filter
-/\bai\b/
-artificial intelligence
-machine learning
-!advertisement
-```
-
-**Notes:**
-- Regex automatically enables case-insensitive matching (`re.IGNORECASE`)
-- Supports JavaScript-style `/pattern/i` syntax (flags are ignored since case-insensitive is always enabled)
-- Invalid regex syntax will be treated as normal words
-- Regex can be used for normal words, required words(`+`), and filter words(`!`)
-
-**💡 Can't Write Regex? Let AI Help!**
-
-If you're not familiar with regular expressions, just ask ChatGPT / Gemini / DeepSeek to generate one:
-
-> I need a Python regex to match the word "ai" but not match "ai" in "training".
-> Please give me the regex in `/pattern/` format without extra explanation.
-
-AI will give you something like: `/(?<![a-zA-Z])ai(?![a-zA-Z])/`
-
-##### 7. **Display Name** `=> alias` - Custom Display Text (v4.7.0 new)
-
-Regex patterns can look unfriendly in push notifications and HTML pages. Use `=> alias` syntax to set a display name:
-
-```txt
-/(?<![a-zA-Z])ai(?![a-zA-Z])/ => AI Related
-artificial intelligence
-```
-
-**Effect:** Push notifications and HTML pages show "AI Related" instead of the complex regex
-
-**Syntax Format:**
-```txt
-# Regex + Display Name
-/pattern/ => Display Name
-/pattern/i => Display Name    # Supports flags syntax (flags are ignored)
-/pattern/=>Display Name       # Spaces around => are optional
-
-# Normal Word + Display Name
-deepseek => DeepSeek News
-```
-
-**Example:**
-```txt
-# Config
-/(?<![a-zA-Z])ai(?![a-zA-Z])/ => AI Related
-artificial intelligence
-```
-
-| Original Config | Push/HTML Display |
-|----------------|-------------------|
-| `/(?<![a-z])ai(?![a-z])/` + `artificial intelligence` | `(?<![a-z])ai(?![a-z]) artificial intelligence` |
-| `/(?<![a-z])ai(?![a-z])/ => AI Related` + `artificial intelligence` | **`AI Related`** |
-
-**Notes:**
-- Display name only needs to be set on the first word of a group
-- If multiple words have display names, the first one is used
-- Without display name, all words in the group are concatenated
-
----
-
-#### 🔗 Group Feature - Importance of Empty Lines
-
-**Core Rule:** Use **empty lines** to separate different groups, each group is independently counted
-
-##### Example Configuration:
-```txt
-iPhone
-Huawei
-OPPO
-+launch
-
-A-shares
-Shanghai Index
-Shenzhen Index
-+fluctuation
-!prediction
-
-World Cup
-Euro Cup
-Asian Cup
-+match
-```
-
-##### Group Explanation and Matching Effects:
-
-**Group 1 - Phone Launches:**
-- Keywords: iPhone, Huawei, OPPO
-- Required: launch
-- Effect: Must include phone brand name and "launch"
-
-**Matching Examples:**
-- ✅ "iPhone 15 officially launched with pricing" ← Has "iPhone" + "launch"
-- ✅ "Huawei Mate60 series launch livestream" ← Has "Huawei" + "launch"
-- ✅ "OPPO Find X7 launch date confirmed" ← Has "OPPO" + "launch"
-- ❌ "iPhone sales hit record high" ← Has "iPhone" but missing "launch"
-
-**Group 2 - Stock Market:**
-- Keywords: A-shares, Shanghai Index, Shenzhen Index
-- Required: fluctuation
-- Filter: prediction
-- Effect: Include stock-related words and "fluctuation", but exclude "prediction"
-
-**Matching Examples:**
-- ✅ "A-shares major fluctuation analysis today" ← Has "A-shares" + "fluctuation"
-- ✅ "Shanghai Index fluctuation reasons explained" ← Has "Shanghai Index" + "fluctuation"
-- ❌ "Experts predict A-shares fluctuation trends" ← Has "A-shares" + "fluctuation" but contains "prediction"
-- ❌ "A-shares trading volume hits new high" ← Has "A-shares" but missing "fluctuation"
-
-**Group 3 - Football Events:**
-- Keywords: World Cup, Euro Cup, Asian Cup
-- Required: match
-- Effect: Must include cup name and "match"
-
-**Matching Examples:**
-- ✅ "World Cup group stage match results" ← Has "World Cup" + "match"
-- ✅ "Euro Cup final match time" ← Has "Euro Cup" + "match"
-- ❌ "World Cup tickets on sale" ← Has "World Cup" but missing "match"
-
-#### 🎯 Configuration Tips
-
-##### 1. **From Broad to Strict Strategy**
-```txt
-# Step 1: Start with broad keywords for testing
-Artificial Intelligence
-AI
-ChatGPT
-
-# Step 2: After finding mismatches, add required words
-Artificial Intelligence
-AI
-ChatGPT
-+technology
-
-# Step 3: After finding noise, add filter words
-Artificial Intelligence
-AI
-ChatGPT
-+technology
-!advertisement
-!training
-```
-
-##### 2. **Avoid Over-Complexity**
-❌ **Not Recommended:** Too many words in one group
-```txt
-Huawei
-OPPO
-Apple
-Samsung
-vivo
-OnePlus
-Meizu
-+phone
-+launch
-+sales
-!fake
-!repair
-!second-hand
-```
-
-**Recommended:** Split into precise groups
-```txt
-Huawei
-OPPO
-+new product
-
-Apple
-Samsung
-+launch
-
-phone
-sales
-+market
-```
-
-</details>
-
-#### 2.2 Advanced Settings (v3.2.0 new)
-
-<a name="keyword-advanced-settings"></a>
-
-<details>
-<summary>👉 Click to expand: <strong>Advanced Settings Tutorial</strong></summary>
-<br>
-
-##### Keyword Sorting Priority
-
-**Config Location:** `config/config.yaml`
+## 3. Push mode — `report.mode`
 
 ```yaml
 report:
-  sort_by_position_first: false  # Sorting priority config
+  mode: "daily"  # "daily" | "incremental" | "current"
 ```
 
-| Value | Sorting Rule | Use Case |
-|-------|-------------|----------|
-| `false` (default) | News count ↓ → Config position ↑ | Focus on popularity trends |
-| `true` | Config position ↑ → News count ↓ | Focus on personal priority |
+| Mode | Pushes | Repeats? | Fits |
+|---|---|---|---|
+| `daily` | All matched news of the day, on schedule | Yes, previously pushed items stay | Managers/regular users; full-day trend, e.g. 18:00 review |
+| `current` | Currently ranked matches, on schedule | Yes, while an item stays ranked | Content creators tracking what is hottest now |
+| `incremental` | Only newly appeared matches, only when new ones exist | No, zero duplication | Traders/investors, high-frequency monitoring without disturbance |
 
-**Example:** Config order A, B, C, news count A(3), B(10), C(5)
-- `false`: B(10) → C(5) → A(3)
-- `true`: A(3) → B(10) → C(5)
+Both `daily` and `current` can add a new-items section, governed by `display.regions.new_items` (§7, default off). Repeated hourly output means the mode is `daily`/`current`, not a bug. Long `incremental` silence means no new matches, keywords too strict/broad, or too few platforms. Hour-by-hour comparison: examples detail file.
 
-##### Global Display Count Limit
-
-```yaml
-report:
-  max_news_per_keyword: 10  # Max 10 per keyword (0=unlimited)
-```
-
-**Docker Environment Variables:**
-```bash
-SORT_BY_POSITION_FIRST=true
-MAX_NEWS_PER_KEYWORD=10
-```
-
-**Combined Example:**
-```yaml
-# config.yaml
-report:
-  sort_by_position_first: true   # Config order priority
-  max_news_per_keyword: 10       # Global default max 10 per keyword
-```
-
-```txt
-# frequency_words.txt
-Tesla
-Musk
-@20              # Key focus, show 20 (override global)
-
-Huawei           # Use global config, show 10
-
-BYD
-@5               # Limit to 5
-```
-
-**Final Effect:** Display in config order: Tesla(20) → Huawei(10) → BYD(5)
-
-</details>
-
-### 3. Which push mode should I choose?
-
-<details>
-<summary>👉 Click to expand: <strong>Detailed Comparison of 3 Modes</strong></summary>
-<br>
-
-**Configuration Location:** `report.mode` in `config/config.yaml`
-
-```yaml
-report:
-  mode: "daily"  # Options: "daily" | "incremental" | "current"
-```
-
-#### Detailed Comparison Table
-
-| Mode | Target Users | Push Timing | Display Content | Typical Use Case |
-|------|----------|----------|----------|--------------|
-| **Daily Summary**<br/>`daily` | 📋 Managers/Regular Users | Scheduled push (default hourly) | All matched news of the day<br/>+ New news section | **Example**: Check all important news of the day at 6 PM<br/>**Feature**: See full-day trend, don't miss any hot topic<br/>**Note**: Will include previously pushed news |
-| **Current Rankings**<br/>`current` | 📰 Content Creators | Scheduled push (default hourly) | Current ranking matches<br/>+ New news section | **Example**: Track "which topics are hottest now" hourly<br/>**Feature**: Real-time understanding of current popularity ranking changes<br/>**Note**: Continuously ranked news appear each time |
-| **Incremental Monitor**<br/>`incremental` | 📈 Traders/Investors | Push only when new | Newly appeared frequency word matches | **Example**: Monitor "Tesla", only notify when new news appears<br/>**Feature**: Zero duplication, only see first-time news<br/>**Suitable for**: High-frequency monitoring, avoid information disturbance |
-
-#### Actual Push Effect Example
-
-Assume you monitor "Apple" keyword, execute once per hour:
-
-| Time | daily Mode Push | current Mode Push | incremental Mode Push |
-|-----|--------------|----------------|-------------------|
-| 10:00 | News A, News B | News A, News B | News A, News B |
-| 11:00 | News A, News B, News C | News B, News C, News D | **Only** News C |
-| 12:00 | News A, News B, News C | News C, News D, News E | **Only** News D, News E |
-
-**Explanation**:
-- `daily`: Cumulative display of all news of the day (A, B, C all retained)
-- `current`: Display current ranking news (ranking changed, News D on list, News A off list)
-- `incremental`: **Only push newly appeared news** (avoid duplicate disturbance)
-
-#### Common Questions
-
-> **💡 Encountered this problem?** 👉 "Execute once per hour, news output in first execution still appears in next hour execution"
-> - **Reason**: You might have selected `daily` (Daily Summary) or `current` (Current Rankings) mode
-> - **Solution**: Change to `incremental` (Incremental Monitor) mode, only push new content
-
-#### ⚠️ Incremental Mode Important Notice
-
-> **Users who selected `incremental` (Incremental Monitor) mode, please note:**
->
-> 📌 **Incremental mode only pushes when there are new matching news**
->
-> **If you haven't received push notifications for a long time, it may be because:**
-> 1. No new hot topics matching your keywords in current time period
-> 2. Keyword configuration is too strict or too broad
-> 3. Too few monitoring platforms
->
-> **Solutions:**
-> - Solution 1: 👉 [Optimize Keyword Configuration](#2-keyword-configuration) - Adjust keyword precision, add or modify monitoring keywords
-> - Solution 2: Switch push mode - Change to `current` or `daily` mode for scheduled push notifications
-> - Solution 3: 👉 [Add More Platforms](#1-platform-configuration) - Add more news platforms to expand information sources
-
-</details>
-
-### 4. How to adjust hotness algorithm?
-
-<details>
-<summary>👉 Click to expand: <strong>Customize Hotspot Weights</strong></summary>
-<br>
-
-**Configuration Location:** `advanced.weight` section in `config/config.yaml`
+## 4. Hotness weights — `advanced.weight`
 
 ```yaml
 advanced:
   weight:
-    rank: 0.6           # Ranking weight
-    frequency: 0.3      # Frequency weight
-    hotness: 0.1        # Hotness weight
-```
-
-Current default configuration is balanced.
-
-#### Two Core Scenarios
-
-**Real-Time Trending Type**:
-```yaml
-advanced:
-  weight:
-    rank: 0.8           # Mainly focus on ranking
-    frequency: 0.1      # Less concern about continuity
+    rank: 0.6        # ranking
+    frequency: 0.3   # sustained appearances
     hotness: 0.1
 ```
-**Target Users**: Content creators, marketers, users wanting to quickly understand current hot topics
 
-**In-Depth Topic Type**:
-```yaml
-advanced:
-  weight:
-    rank: 0.4           # Moderate ranking focus
-    frequency: 0.5      # Emphasize sustained heat within the day
-    hotness: 0.1
-```
-**Target Users**: Investors, researchers, journalists, users needing deep trend analysis
+Defaults are balanced. Real-time trending (creators, marketers): `rank 0.8, frequency 0.1, hotness 0.1`. In-depth topics (investors, researchers, journalists): `rank 0.4, frequency 0.5, hotness 0.1`. The three must sum to 1.0; adjust 0.1–0.2 at a time and observe.
 
-#### Adjustment Method
-1. **Three numbers must sum to 1.0**
-2. **Increase what's important**: Increase `rank` for rankings, `frequency` for continuity
-3. **Suggest adjusting 0.1-0.2 at a time**, observe effects
+## 5. Message format
 
-Core idea: Users pursuing speed and timeliness increase ranking weight, users pursuing depth and stability increase frequency weight.
+| Element | Meaning |
+|---|---|
+| 🔥 / 📈 / 📌 | Group popularity: high ≥10 items, medium 5–9, normal <5 |
+| `[1/3]` | Group rank among matched groups / total groups |
+| Keyword group, `: N items` | Group name (title must contain its words), matched count |
+| `[Baidu Hot]` | Source platform (in `platform` display mode this slot shows the keyword) |
+| 🆕 | First appearance this round; the separate New Trending News section re-lists new items by platform |
+| `[**1**]` vs `[7]` | Rank ≤ `report.rank_threshold` is shown bold red; above it, plain |
+| `- 09:15`, `[08:30 ~ 10:45]`, `(3 times)` | First seen; first–last seen span; appearance count |
 
-</details>
+Full sample message: examples detail file. (Display-mode examples there write ranks `#1-#3` style; both notations appear upstream.)
 
-### 5. What will the messages look like?
+## 6. Docker deployment
 
-<details>
-<summary>👉 Click to expand: <strong>Message Style Preview</strong></summary>
-<br>
+Two images: `wantcat/trendradar` (scheduled crawling + push, required) and `wantcat/trendradar-mcp` (MCP AI analysis, optional). Push-only users deploy the first alone; both are independent and combine freely. Recommended path is docker compose from a clone (`git clone https://github.com/sansan0/TrendRadar.git`); start all with `docker compose pull && docker compose up -d`, or one service by name (`up -d trendradar` / `up -d trendradar-mcp`). Local build: copy `docker/docker-compose-build.yml` over `docker/docker-compose.yml`, then build; default architecture `amd64`, set `DOCKER_ARCH=arm64` for Apple Silicon/Raspberry Pi. Command sequences, `manage.py` subcommands, standalone MCP container, and troubleshooting: docker detail file.
 
-#### Push Example
+Config-file division (v4.6.0; change frequency in parentheses): `config/config.yaml` core behavior — report mode, push, storage format, AI toggle, platforms (low); `config/frequency_words.txt` interests, with groups/regex/aliases (high); `config/timeline.yaml` timeline display/filtering and scheduling (low); `config/ai_analysis_prompt.txt` analysis persona/format, v5.0.0+ (medium); `config/ai_translation_prompt.txt` (low); `config/ai_interests.txt` AI interest filtering (medium); `config/ai_filter/` internal filter prompts, usually untouched (low); `config/custom/ai/` and `config/custom/keyword/` user extensions that survive upgrades (as needed); `docker/.env` secrets, Docker-specific settings, and scheduled tasks (low). Rule of thumb: behavior → `config.yaml`, interests → `frequency_words.txt`, AI style → prompt files, keys → `.env`, extensions → `config/custom/`.
 
-📊 Trending Keywords Stats
+Environment overrides (v3.0.5+, beat `config.yaml`; restart container to apply — the fix when NAS edits "don't take effect"):
 
-🔥 [1/3] AI ChatGPT : 2 items
+| Variable | Overrides | Notes |
+|---|---|---|
+| `WEBSERVER_PORT` | — | Web report port, e.g. `8080` |
+| `FEISHU_WEBHOOK_URL` | `notification.channels.feishu.webhook_url` | Multiple accounts separated by `;` |
+| `AI_ANALYSIS_ENABLED` | `ai_analysis.enabled` | `true`/`false` (v5.0.0) |
+| `AI_API_KEY` | `ai.api_key` | Shared by AI analysis and translation |
+| `AI_MODEL` | `ai.model` | e.g. `deepseek/deepseek-flash` |
+| `AI_API_BASE` | `ai.api_base` | Custom endpoint; blank = direct DeepSeek |
+| `S3_*` | `storage.remote.*` | Remote-storage parameters, §11 |
 
-  1. [Baidu Hot] 🆕 ChatGPT-5 officially launched [**1**] - 09:15 (1 time)
+Reports and persistence: data lives in `./output` and survives container restart/removal. Daily HTML is written to `output/index.html` (Docker volume, open on host) and root `index.html` (GitHub Pages), identical content, plus dated archives at `output/html/YYYY-MM-DD/当日汇总.html`. The web server auto-starts in cron mode at `http://localhost:8080` (history by date directory); static files only, output directory only, localhost binding only.
 
-  2. [Toutiao] AI chip concept stocks surge [**3**] - [08:30 ~ 10:45] (3 times)
+MCP remote access (mcp-v5.0.0+): compose publishes container 3333 on `127.0.0.1:3333`; `MCP_PORT` changes only the host port. Behind host Nginx keep `MCP_HOST=127.0.0.1` and expose only HTTPS. Set `MCP_HTTP_TOKEN` to a random secret (compose environment or `docker/.env`; standalone containers inherit via `-e MCP_HTTP_TOKEN`), then `docker compose up -d --force-recreate trendradar-mcp`. Empty token disables authentication; enabled, every request needs `Authorization: Bearer <token>` — keep it out of URLs and source control, and verify `curl -i http://127.0.0.1:3333/mcp` returns 401 before exposing the proxy. Clients use `streamableHttp` at `http://127.0.0.1:3333/mcp` (Cherry Studio: Settings → MCP Server → Add). Nginx/SSH-tunnel walkthroughs: `mcp_doc/MCP_USER_GUIDE.md` and `README-EN-detail-mcp-related.md`.
 
-━━━━━━━━━━━━━━━━━━━
-
-📈 [2/3] BYD Tesla : 2 items
-
-  1. [Weibo] 🆕 BYD monthly sales break record [**2**] - 10:20 (1 time)
-
-  2. [Douyin] Tesla price reduction promotion [**4**] - [07:45 ~ 09:15] (2 times)
-
-━━━━━━━━━━━━━━━━━━━
-
-📌 [3/3] A-shares Stock Market : 1 item
-
-  1. [Wallstreetcn] A-shares midday review [**5**] - [11:30 ~ 12:00] (2 times)
-
-🆕 New Trending News (Total 2 items)
-
-**Baidu Hot** (1 item):
-  1. ChatGPT-5 officially launched [**1**]
-
-**Weibo** (1 item):
-  1. BYD monthly sales break record [**2**]
-
-Updated: 2025-01-15 12:30:15
-
-#### Message Format Explanation
-
-| Format Element | Example | Meaning | Description |
-| ------------- | ------- | -------- | ----------- |
-| 🔥📈📌 | 🔥 [1/3] AI ChatGPT | Popularity Level | 🔥 High (≥10) 📈 Medium (5-9) 📌 Normal (<5) |
-| [Number/Total] | [1/3] | Rank Position | Current group rank among all matches |
-| Keyword Group | AI ChatGPT | Keyword Group | Group from config, title must contain words |
-| : N items | : 2 items | Match Count | Total news matching this group |
-| [Platform] | [Baidu Hot] | Source Platform | Platform name of the news |
-| 🆕 | 🆕 ChatGPT-5 officially launched | New Mark | First appearance in this round |
-| [**number**] | [**1**] | High Rank | Rank ≤ threshold, bold red display |
-| [number] | [7] | Normal Rank | Rank > threshold, normal display |
-| - time | - 09:15 | First Time | Time when news was first discovered |
-| [time~time] | [08:30 ~ 10:45] | Duration | Time range from first to last appearance |
-| (N times) | (3 times) | Frequency | Total appearances during monitoring |
-| **New Section** | 🆕 **New Trending News** | New Topic Summary | Separately shows newly appeared topics |
-
-</details>
-
-
-### 6. Docker Deployment
-
-<details>
-<summary>👉 Click to expand: <strong>Complete Docker Deployment Guide</strong></summary>
-<br>
-
-**Image Description:**
-
-TrendRadar provides two independent Docker images, deploy according to your needs:
-
-| Image Name | Purpose | Description |
-|---------|------|------|
-| `wantcat/trendradar` | News Push Service | Scheduled news crawling, push notifications (Required) |
-| `wantcat/trendradar-mcp` | AI Analysis Service | MCP protocol support, AI dialogue analysis (Optional) |
-
-> 💡 **Recommendations**:
-> - Only need push functionality: Deploy `wantcat/trendradar` image only
-> - Need AI analysis: Deploy both images
-
----
-
-#### Method 1: Using docker compose (Recommended)
-
-1. **Create Project Directory and Config**:
-
-   ```bash
-   # Clone project to local
-   git clone https://github.com/sansan0/TrendRadar.git
-   cd TrendRadar
-   ```
-
-   > 💡 **Note**: Key directory structure required for Docker deployment:
-```
-current directory/
-├── config/
-│   ├── config.yaml                 # Core config (required)
-│   ├── frequency_words.txt         # Keyword config (required)
-│   ├── timeline.yaml               # Timeline config
-│   ├── ai_analysis_prompt.txt      # AI analysis prompt (optional)
-│   ├── ai_translation_prompt.txt   # AI translation prompt (optional)
-│   ├── ai_interests.txt            # AI interest filtering config (optional)
-│   ├── ai_filter/                  # AI filter prompts
-│   │   ├── prompt.txt
-│   │   ├── extract_prompt.txt
-│   │   └── update_tags_prompt.txt
-│   └── custom/                     # User custom config (optional)
-│       ├── ai/                     # Custom AI prompts
-│       └── keyword/                # Custom keyword files
-└── docker/
-    ├── .env                        # Sensitive info + Docker-specific config
-    └── docker-compose.yml          # Docker Compose orchestration file
-```
-
-2. **Config File Description**:
-
-   **Configuration Division Principles (v4.6.0 optimized)**:
-
-   | File | Purpose | Change Frequency | Description |
-   |------|---------|-----------------|-------------|
-   | `config/config.yaml` | **Core config** | Low | Report mode, push settings, storage format, push window, AI analysis toggle, platform enable/disable, etc. |
-   | `config/frequency_words.txt` | **Keyword config** | High | Set your interested trending keywords, supports groups, regex, aliases, and advanced syntax |
-   | `config/timeline.yaml` | **Timeline config** | Low | Controls news timeline display and filtering rules |
-   | `config/ai_analysis_prompt.txt` | **AI analysis prompt** | Medium | Customize AI analysis role definition and output format (v5.0.0+) |
-   | `config/ai_translation_prompt.txt` | **AI translation prompt** | Low | Customize AI translation prompt template |
-   | `config/ai_interests.txt` | **AI interest filtering** | Medium | Define rules for AI to auto-filter news based on interests |
-   | `config/ai_filter/` | **AI filter prompts** | Low | Internal prompts for AI filter module (usually no need to modify) |
-   | `config/custom/` | **User custom extensions** | As needed | `custom/ai/` for custom AI prompts, `custom/keyword/` for custom keyword files |
-   | `docker/.env` | **Sensitive info + Docker-specific config** | Low | Webhook URLs, API Keys, S3 credentials, scheduled tasks, **not tracked by git** |
-
-   > 💡 **Division Guidelines**:
-   > - **Feature behavior** → Edit `config.yaml` (e.g., enable/disable platforms, adjust push mode)
-   > - **Content of interest** → Edit `frequency_words.txt` (e.g., add new keywords to follow)
-   > - **AI output style** → Edit `ai_analysis_prompt.txt` or `ai_translation_prompt.txt`
-   > - **Keys & credentials** → Edit `docker/.env` (API Keys, Webhook URLs, and other sensitive info go here)
-   > - **Custom extensions** → Use `config/custom/` directory to avoid default configs being overwritten by upgrades
-
-   **⚙️ Environment Variable Override Mechanism (v3.0.5+)**
-
-   If you encounter **config.yaml modifications not taking effect** in NAS or other Docker environments, you can directly override configs via environment variables:
-
-   | Environment Variable | Corresponding Config | Example Value | Description |
-   |---------------------|---------------------|---------------|-------------|
-   | `WEBSERVER_PORT` | - | `8080` | Web server port |
-   | `FEISHU_WEBHOOK_URL` | `notification.channels.feishu.webhook_url` | `https://...` | Feishu Webhook (multi-account use `;` separator) |
-   | `AI_ANALYSIS_ENABLED` | `ai_analysis.enabled` | `true` / `false` | Enable AI analysis (v5.0.0 new) |
-   | `AI_API_KEY` | `ai.api_key` | `sk-xxx...` | AI API Key (shared by ai_analysis and ai_translation) |
-   | `AI_MODEL` | `ai.model` | `deepseek/deepseek-flash` | Model identifier |
-   | `AI_API_BASE` | `ai.api_base` | `https://example.com/v1` | Custom API endpoint. Leave blank for direct DeepSeek access |
-   | `S3_*` | `storage.remote.*` | - | Remote storage config (5 params) |
-
-   **Config Priority**: Environment Variables > config.yaml
-
-   **Usage Method**:
-   - Modify `.env` file, uncomment and fill in needed configs
-   - Or add directly in NAS/Synology Docker management interface's "Environment Variables"
-   - Restart container to take effect: `docker compose up -d`
-
-
-3. **Start Service**:
-
-   **Option A: Start All Services (Push + AI Analysis)**
-   ```bash
-   # Pull latest images
-   docker compose pull
-
-   # Start all services (trendradar + trendradar-mcp)
-   docker compose up -d
-   ```
-
-   **Option B: Start News Push Service Only**
-   ```bash
-   # Start trendradar only (scheduled crawling and push)
-   docker compose pull trendradar
-   docker compose up -d trendradar
-   ```
-
-   **Option C: Start MCP AI Analysis Service Only**
-   ```bash
-   # Start trendradar-mcp only (AI analysis interface)
-   docker compose pull trendradar-mcp
-   docker compose up -d trendradar-mcp
-   ```
-
-   > 💡 **Tips**:
-   > - Most users only need to start `trendradar` for news push functionality
-   > - Only need to start `trendradar-mcp` when using ChatGPT/Gemini for AI dialogue analysis
-   > - Both services are independent and can be flexibly combined
-
-4. **Check Running Status**:
-   ```bash
-   # View news push service logs
-   docker logs -f trendradar
-
-   # View MCP AI analysis service logs
-   docker logs -f trendradar-mcp
-
-   # View all container status
-   docker ps | grep trendradar
-
-   # Stop specific service
-   docker compose stop trendradar      # Stop push service
-   docker compose stop trendradar-mcp  # Stop MCP service
-   ```
-
-#### Method 2: Local Build (Developer Option)
-
-If you need custom code modifications or build your own image:
-
-```bash
-# Clone project
-git clone https://github.com/sansan0/TrendRadar.git
-cd TrendRadar
-
-# Modify config files
-vim config/config.yaml
-vim config/frequency_words.txt
-
-# Use build version docker compose
-cd docker
-cp docker-compose-build.yml docker-compose.yml
-```
-
-**Build and Start Services**:
-
-```bash
-# Option A: Build and start all services
-docker compose build
-docker compose up -d
-
-# Option B: Build and start news push service only
-docker compose build trendradar
-docker compose up -d trendradar
-
-# Option C: Build and start MCP AI analysis service only
-docker compose build trendradar-mcp
-docker compose up -d trendradar-mcp
-```
-
-> 💡 **Architecture Parameter Notes**:
-> - Default builds `amd64` architecture images (suitable for most x86_64 servers)
-> - To build `arm64` architecture (Apple Silicon, Raspberry Pi, etc.), set environment variable:
->   ```bash
->   export DOCKER_ARCH=arm64
->   docker compose build
->   ```
-
-#### Image Update
-
-```bash
-# Method 1: Manual update (Crawler + MCP images)
-docker pull wantcat/trendradar:latest
-docker pull wantcat/trendradar-mcp:latest
-docker compose down
-docker compose up -d
-
-# Method 2: Using docker compose update
-docker compose pull
-docker compose up -d
-```
-
-**Available Images**:
-
-| Image Name | Purpose | Description |
-|---------|------|---------|
-| `wantcat/trendradar` | News Push Service | Scheduled news crawling, push notifications |
-| `wantcat/trendradar-mcp` | MCP Service | AI analysis features (optional) |
-
-#### Service Management Commands
-
-```bash
-# View running status
-docker exec -it trendradar python manage.py status
-
-# Manually execute crawler once
-docker exec -it trendradar python manage.py run
-
-# View real-time logs
-docker exec -it trendradar python manage.py logs
-
-# Display current config
-docker exec -it trendradar python manage.py config
-
-# Display output files
-docker exec -it trendradar python manage.py files
-
-# Web server management (for browser access to generated reports)
-docker exec -it trendradar python manage.py start_webserver   # Start web server
-docker exec -it trendradar python manage.py stop_webserver    # Stop web server
-docker exec -it trendradar python manage.py webserver_status  # Check web server status
-
-# View help info
-docker exec -it trendradar python manage.py help
-
-# Restart container
-docker restart trendradar
-
-# Stop container
-docker stop trendradar
-
-# Remove container (keep data)
-docker rm trendradar
-```
-
-> 💡 **Web Server Notes**:
-> - Auto-starts in cron mode, access latest report at `http://localhost:8080`
-> - Access historical reports via directory navigation (e.g., `http://localhost:8080/2025-xx-xx/`)
-> - Port can be configured in `.env` file with `WEBSERVER_PORT` parameter
-> - Stop manually: `docker exec -it trendradar python manage.py stop_webserver`
-> - Start manually: `docker exec -it trendradar python manage.py start_webserver`
-> - Security: Static files only, limited to output directory, localhost binding only
-
-#### Data Persistence
-
-Generated reports and data are saved in `./output` directory by default. Data persists even if container is restarted or removed.
-
-**📊 Web Report Access Paths**:
-
-TrendRadar generates daily summary HTML reports to two locations simultaneously:
-
-| File Location | Access Method | Use Case |
-|--------------|---------------|----------|
-| `output/index.html` | Direct host access | **Docker Deployment** (via Volume mount, visible on host) |
-| `index.html` | Root directory access | **GitHub Pages** (repository root, auto-detected by Pages) |
-| `output/html/YYYY-MM-DD/当日汇总.html` | Historical reports | All environments (archived by date) |
-
-**Local Access Examples**:
-```bash
-# Method 1: Via Web Server (recommended, Docker environment)
-# 1. Start web server
-docker exec -it trendradar python manage.py start_webserver
-# 2. Access in browser
-http://localhost:8080                           # Access latest report (default index.html)
-http://localhost:8080/html/2025-xx-xx/          # Access reports for specific date
-
-# Method 2: Direct file access (local environment)
-open ./output/index.html             # macOS
-start ./output/index.html            # Windows
-xdg-open ./output/index.html         # Linux
-
-# Method 3: Access historical archives
-open ./output/html/2025-xx-xx/当日汇总.html
-```
-
-**Why two index.html files?**
-- `output/index.html`: Docker Volume mounted to host, can be opened locally
-- `index.html`: Pushed to repository by GitHub Actions, auto-deployed by GitHub Pages
-
-> 💡 **Tip**: Both files have identical content, choose either one to access.
-
-#### Troubleshooting
-
-```bash
-# Check container status
-docker inspect trendradar
-
-# View container logs
-docker logs --tail 100 trendradar
-
-# Enter container for debugging
-docker exec -it trendradar /bin/bash
-
-# Verify config files
-docker exec -it trendradar ls -la /app/config/
-```
-
-#### MCP Service Deployment (AI Analysis Feature)
-
-If you need to use AI analysis features, you can deploy the standalone MCP service container.
-
-**Architecture Description**:
-
-```mermaid
-flowchart TB
-    subgraph trendradar["trendradar"]
-        A1[Scheduled News Fetching]
-        A2[Push Notifications]
-    end
-    
-    subgraph trendradar-mcp["trendradar-mcp"]
-        B1[127.0.0.1:3333]
-        B2[AI Analysis API]
-    end
-    
-    subgraph shared["Shared Volume"]
-        C1["config/ (ro)"]
-        C2["output/ (ro)"]
-    end
-    
-    trendradar --> shared
-    trendradar-mcp --> shared
-```
-
-**Quick Start**:
-
-Use docker compose to start both news push and MCP services:
-
-```bash
-# Clone project (Recommended)
-git clone https://github.com/sansan0/TrendRadar.git
-cd TrendRadar/docker
-docker compose up -d
-
-# Check running status
-docker ps | grep trendradar
-```
-
-**Start MCP Service Separately**:
-
-```bash
-# Linux/Mac
-docker run -d --name trendradar-mcp \
-  -p 127.0.0.1:3333:3333 \
-  -v $(pwd)/config:/app/config:ro \
-  -v $(pwd)/output:/app/output:ro \
-  -e TZ=Asia/Shanghai \
-  wantcat/trendradar-mcp:latest
-
-# Windows PowerShell
-docker run -d --name trendradar-mcp `
-  -p 127.0.0.1:3333:3333 `
-  -v ${PWD}/config:/app/config:ro `
-  -v ${PWD}/output:/app/output:ro `
-  -e TZ=Asia/Shanghai `
-  wantcat/trendradar-mcp:latest
-```
-
-> ⚠️ **Note**: Ensure `config/` and `output/` folders exist in current directory with config files and news data before running.
-
-**Remote MCP access and authentication (mcp-v5.0.0 and later)**
-
-Compose publishes container port `3333` on `127.0.0.1:3333` by default. `MCP_PORT` changes only the host port. When Nginx runs on the host, keep `MCP_HOST=127.0.0.1` and expose only HTTPS.
-
-Set `MCP_HTTP_TOKEN` to a random secret in the Compose environment or the server's `docker/.env`, then run `docker compose up -d --force-recreate trendradar-mcp`. For standalone containers, pass `-e MCP_HTTP_TOKEN` to `docker run` to inherit it from the host. An empty value disables authentication. When enabled, clients must send `Authorization: Bearer <token>` with every request. Keep tokens out of URLs and source control. See the [Nginx and SSH tunnel examples](mcp_doc/MCP_USER_GUIDE.md#远程访问).
-
-**Verify Service**:
-
-```bash
-# With authentication enabled, verify this returns 401 before exposing the HTTPS proxy
-curl -i --max-time 5 http://127.0.0.1:3333/mcp
-
-# View MCP service logs
-docker logs -f trendradar-mcp
-```
-
-To connect to MCP on a VPS, follow the steps for an [HTTPS reverse proxy](README-EN-detail-mcp-related.md#https-reverse-proxy) or an [SSH tunnel](README-EN-detail-mcp-related.md#ssh-tunnel).
-
-**Configure in AI Clients**:
-
-After MCP service starts, configure based on your client:
-
-**Cherry Studio** (Recommended, GUI config):
-- Settings → MCP Server → Add
-- Type: `streamableHttp`
-- URL: `http://127.0.0.1:3333/mcp`
-
-**Example JSON for clients that support `streamableHttp`**
-```json
-{
-  "mcpServers": {
-    "trendradar": {
-      "url": "http://127.0.0.1:3333/mcp",
-      "type": "streamableHttp"
-    }
-  }
-}
-```
-
-> These local client examples assume authentication is disabled. If enabled, configure the Bearer token or a custom Authorization header in the client.
-
-</details>
-
-### 7. How is the push content displayed?
-
-<details>
-<summary>👉 Click to expand: <strong>Customize Push Style and Content</strong></summary>
-<br>
-
-**Configuration Location:** `report` and `display` sections in `config/config.yaml`
+## 7. Display — `report` and `display` in `config/config.yaml`
 
 ```yaml
 report:
-  mode: "daily"                    # Push mode
-  display_mode: "keyword"          # Display mode (v4.6.0 new)
-  rank_threshold: 5                # Ranking highlight threshold
-  sort_by_position_first: false    # Sorting priority
-  max_news_per_keyword: 0          # Maximum display count per keyword
-
+  mode: "daily"                 # §3
+  display_mode: "keyword"       # "keyword" | "platform" (v4.6.0)
+  rank_threshold: 5             # rank ≤ this is bold
+  sort_by_position_first: false # §2
+  max_news_per_keyword: 0       # 0 = unlimited
 display:
-  region_order:                    # Region display order (v5.2.0 new)
-    - new_items                    # New trending section
-    - hotlist                      # Hotlist section
-    - rss                          # RSS subscription section
-    - web_search                   # Web search section
-    - standalone                   # Independent display section
-    - ai_analysis                  # AI analysis section
+  region_order: [new_items, hotlist, rss, web_search, standalone, ai_analysis]  # v5.2.0
+  regions:
+    hotlist: true
+    new_items: false
+    rss: true
+    web_search: true
+    standalone: false
+    ai_analysis: true
 ```
 
-#### Configuration Details
+`display_mode: keyword` (default) groups by keyword with `[Platform]` item prefixes, for topic-focused users; `platform` groups by platform with `[Keyword]` prefixes. A region renders only if it is listed in `region_order` **and** its `display.regions` switch is `true` — reordering by rewriting the list silently hides any region you omit (the upstream "AI analysis first" example omits `web_search`). Region notes: `new_items` (new hotlist + RSS this cycle) off does not affect 🆕 markers in the hotlist; `rss` off skips RSS analysis but not standalone RSS; `standalone` is the unfiltered full list below; `ai_analysis` is the §12 report.
 
-| Config Item | Type | Default | Description |
-|------------|------|---------|-------------|
-| `mode` | string | `daily` | Push mode, options: `daily`/`incremental`/`current`, see [Push Mode Details](#3-which-push-mode-should-i-choose) |
-| `display_mode` | string | `keyword` | Display mode, options: `keyword`/`platform`, see below |
-| `rank_threshold` | int | `5` | Ranking highlight threshold, news with rank ≤ this value will be displayed in bold |
-| `sort_by_position_first` | bool | `false` | Sorting priority: `false`=sort by news count, `true`=sort by config position |
-| `max_news_per_keyword` | int | `0` | Maximum display count per keyword, `0`=unlimited |
-| `display.region_order` | list | See config above | Adjust list order to control region display positions |
-
-#### Display Mode Configuration (v4.6.0 New)
-
-Controls how news is grouped in push messages and HTML reports:
-
-| Mode | Grouping | Title Prefix | Use Case |
-|------|----------|--------------|----------|
-| `keyword` (default) | Group by keyword | `[Platform]` | Users focusing on specific topics |
-| `platform` | Group by platform | `[Keyword]` | Users focusing on specific platforms |
-
-**Example Comparison:**
-
-```
-# keyword mode (group by keyword)
-📊 Trending Keywords Stats
-🔥 [1/3] AI : 12 items
-  1. [Weibo] OpenAI releases GPT-5 #1-#3 - 08:30 (5 times)
-  2. [Zhihu] How to view AI replacing programmers #2 - 09:15 (3 times)
-
-# platform mode (group by platform)
-📊 Trending News Stats
-🔥 [1/4] Weibo : 12 items
-  1. [AI] OpenAI releases GPT-5 #1-#3 - 08:30 (5 times)
-  2. [Trump] Trump announces major policy #2 - 09:15 (3 times)
-```
-
-#### Region Display Order (region_order)
-
-Control the display position of each section in push messages by adjusting the order of `display.region_order` list.
-
-**Default Order**: New Items → Hotlist → RSS → Web Search → Standalone → AI Analysis
-
-**Custom Example**: Want AI analysis at the top?
-
-```yaml
-display:
-  region_order:
-    - ai_analysis                  # Move to first line
-    - new_items
-    - hotlist
-    - rss
-    - standalone
-```
-
-**Note**: A region will only be displayed when both conditions are met:
-1. Listed in `region_order`
-2. Corresponding switch in `display.regions` is `true`
-
-#### Region Switches (regions)
-
-Control whether each region is displayed in push notifications via `display.regions`:
+Standalone section (v5.0.0), full lists unfiltered by `frequency_words.txt` — for watching a whole platform ranking or low-volume feeds:
 
 ```yaml
 display:
   regions:
-    hotlist: true                    # Hotlist region (keyword-matched trending news)
-    new_items: false                 # New items region (new hotlist + new RSS items)
-    rss: true                       # RSS region (keyword-matched RSS content)
-    web_search: true                 # Web search region
-    standalone: false                # Standalone section (full hotlist/RSS, unfiltered by keywords)
-    ai_analysis: true                # AI analysis region
-```
-
-| Region | Config Key | Default | Description |
-|--------|-----------|---------|-------------|
-| **Hotlist** | `hotlist` | `true` | Keyword-matched trending news aggregation |
-| **New Items** | `new_items` | `false` | Newly appeared topics in this crawl cycle (hotlist + RSS). Note: the 🆕 markers in the hotlist region are not affected by this switch |
-| **RSS** | `rss` | `true` | Keyword-matched RSS subscription content. When disabled, RSS analysis is skipped, but RSS in standalone section is unaffected |
-| **Web Search** | `web_search` | `true` | Scheduled web search results |
-| **Standalone** | `standalone` | `false` | Full content display for specified platforms/RSS, unfiltered by keywords |
-| **AI Analysis** | `ai_analysis` | `true` | AI-generated trending analysis summary |
-
-#### Sorting Priority Configuration
-
-**Example Scenario:** Config order A, B, C, news count A(3), B(10), C(5)
-
-| Config Value | Display Order | Use Case |
-|-------------|--------------|----------|
-| `false` (default) | B(10) → C(5) → A(3) | Focus on popularity trends |
-| `true` | A(3) → B(10) → C(5) | Focus on personal priority |
-
-**Docker Environment Variables:**
-```bash
-SORT_BY_POSITION_FIRST=true
-MAX_NEWS_PER_KEYWORD=10
-```
-
-#### Independent Display Section Configuration (v5.0.0 New)
-
-Provides full trending list display for specified platforms, unaffected by `frequency_words.txt` keyword filtering.
-
-**Configuration Location:** `display` section in `config/config.yaml`
-
-```yaml
-display:
-  regions:
-    standalone: true                  # Show standalone section in push (disabling doesn't affect AI analysis)
-
+    standalone: true
   standalone:
-    platforms: ["zhihu", "weibo"]     # Trending platform ID list
-    rss_feeds: ["hacker-news"]        # RSS feed ID list
-    max_items: 20                     # Max display count per source (0=unlimited)
+    platforms: ["zhihu", "weibo"]   # platform IDs
+    rss_feeds: ["hacker-news"]      # RSS feed IDs
+    max_items: 20                   # per source, 0 = unlimited
 ```
 
-> 💡 **Display and AI analysis are independently controlled**: `regions.standalone` only controls whether the standalone section appears in push notifications. Even with display disabled, setting `include_standalone: true` in the AI config still allows AI to analyze full hotlist data from these platforms. Ideal for users who want deeper AI insights without longer push messages.
+Display and AI analysis are independent: with the section hidden, `ai_analysis.include_standalone: true` still lets AI analyze those full lists — deeper insight without longer pushes.
 
-**Use Cases:**
-- Want to view the complete trending ranking of a platform (like Zhihu) instead of just keyword-matched content
-- Subscribed to RSS feeds with few updates (like personal blogs) and want full push every time
+## 8. Push timing — `schedule` + `config/timeline.yaml`
 
-**Effect Example:**
-```
-📋 Independent Display Section (Total 15 items)
-
-Zhihu Trending (10 items):
-  1. [Zhihu] How to view OpenAI releasing Sora?
-  2. [Zhihu] 2024 postgraduate entrance exam scores released...
-  ...
-
-Hacker News (5 items):
-  1. [Hacker News] Launch HN: TrendRadar...
-  ...
-```
-
-</details>
-
-### 8. When will I receive pushes?
-
-<details>
-<summary>👉 Click to expand: <strong>Set Push Time (Scheduling System)</strong></summary>
-<br>
-
-**Configuration Location:** `schedule` section in `config/config.yaml` + `config/timeline.yaml`
-
-#### Quick Start
-
-Just pick a preset template in `config.yaml` — no need to edit `timeline.yaml`:
+Pick a preset; no need to edit `timeline.yaml` unless using `custom`:
 
 ```yaml
 schedule:
   enabled: true
-  preset: "morning_evening"     # Change this line
+  preset: "morning_evening"
 ```
 
-#### Available Preset Templates
+| Preset | Behavior |
+|---|---|
+| `morning_evening` (recommended) | Incremental pushes all day + 19:00–21:00 daily summary |
+| `always_on` | 24/7, push whenever new content appears |
+| `office_hours` | Weekday three phases (morning briefing → noon update → closing summary), weekends incremental |
+| `night_owl` | Afternoon peek + 22:00–01:00 cross-midnight summary |
+| `custom` | Define periods, day plans, week mappings in the `custom` section at the bottom of `timeline.yaml` |
 
-| Template | Description | Push Behavior |
-|----------|-------------|---------------|
-| `morning_evening` | Incremental + evening summary (recommended) | Push new content all day + 19:00-21:00 daily summary |
-| `always_on` | 24/7 monitoring | Push whenever new content appears, no time restrictions |
-| `office_hours` | Office hours | Three-phase weekday push (morning briefing → noon update → closing summary), weekends incremental |
-| `night_owl` | Night owl | Afternoon peek + late-night daily summary (22:00-01:00 cross-midnight) |
-| `custom` | Fully customizable | Edit the `custom` section at the bottom of `timeline.yaml` |
+Upgrading: v6.0.0 removed `notification.push_window` and `ai_analysis.analysis_window`; old "once a day" maps to `morning_evening`, "working hours" to `office_hours`. GitHub Actions timing drifts ±15 minutes, so keep periods at least 2 hours wide; for precise timing use Docker on your own server.
 
-#### Full Customization
+## 9. Run frequency — cron in `.github/workflows/crawler.yml`
 
-If none of the preset templates fit your needs, edit the `custom` section at the bottom of `config/timeline.yaml` to freely define time periods, day plans, and week mappings. See the comments in `timeline.yaml` for details.
+GitHub cron is UTC; Beijing time minus 8 hours is the value to enter. Keep intervals ≥30 minutes (free-tier limits, startup delays make precision illusory anyway).
 
-#### Important Notice
+| Want | Cron | Note |
+|---|---|---|
+| Every hour (default) | `0 * * * *` | At minute 0 |
+| Every 30 minutes | `*/30 * * * *` | |
+| Daily 08:00 Beijing | `0 0 * * *` | UTC 00:00 = Beijing 08:00 |
+| Beijing 08:00–22:00, every 30 min | `*/30 0-14 * * *` | |
+| Beijing 08:00, 14:00, 20:00 | `0 0,6,12 * * *` | |
 
-> ⚠️ **Users upgrading from older versions:**
-> - v6.0.0 removed the old `notification.push_window` and `ai_analysis.analysis_window` configs
-> - Please switch to the new `schedule` + `timeline.yaml` scheduling system
-> - Old "push once per day" can be replaced with the `morning_evening` preset
-> - Old "working hours push" can be replaced with the `office_hours` preset
+## 10. Multiple groups/devices — `notification`
 
-> ⚠️ **GitHub Actions Users Note:**
-> - GitHub Actions execution time is unstable, may have ±15 minutes deviation
-> - Time period ranges should be at least **2 hours** wide
-> - For precise timed push, recommend **Docker deployment** on personal server
+Separate multiple addresses with `;` in Secrets/`.env` (never in `config.yaml`, see top). Feishu/DingTalk/WeWork/Bark: chain webhook or Bark URLs (`FEISHU_WEBHOOK_URL=https://hook1...;https://hook2...`, likewise `DINGTALK_WEBHOOK_URL`). Telegram: `TELEGRAM_BOT_TOKEN=tokenA;tokenB` with `TELEGRAM_CHAT_ID=userA;userB`, order must match pairwise. ntfy: topics and tokens both `;`-separated; a topic needing no token leaves an empty slot (`token1;;token3`). Default cap is 3 accounts per platform; raise via `MAX_ACCOUNTS_PER_CHANNEL`.
 
-</details>
+## 11. Storage and timezone
 
-### 9. How often does it run?
+Docker/local runs save to the project `output/` folder; GitHub Actions environments are destroyed after each run, so Actions needs remote S3-compatible storage (e.g. Cloudflare R2). Add five Secrets: `STORAGE_BACKEND=remote`, `S3_BUCKET_NAME`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `S3_ENDPOINT_URL` (R2 signup: [Quick Start](README-EN-detail-features-deployment-channels.md#-quick-start)). Data is kept forever by default; `storage.local.retention_days` and `storage.remote.retention_days` enable auto-cleanup (`30` keeps 30 days, `0` = forever). Wrong push times usually mean timezone: `app.timezone: "Asia/Shanghai"` (default; e.g. `America/Los_Angeles`, `Europe/London`).
 
-<details>
-<summary>👉 Click to expand: <strong>Set Auto-Run Frequency</strong></summary>
-<br>
+## 12. AI analysis and translation
 
-**Configuration Location:** `schedule` section in `.github/workflows/crawler.yml`
+With analysis on, each push gains an insight report: topic summary, opinion direction, cross-platform correlation, potential impact. Enable via Secrets/`.env`: `AI_ANALYSIS_ENABLED=true`, `AI_API_KEY`, optional `AI_MODEL` override of `ai.model`. Providers go through [LiteLLM](https://github.com/BerriAI/litellm) (100+ supported, simpler configuration and error handling than per-provider wiring):
 
-```yaml
-on:
-  schedule:
-    - cron: "0 * * * *"  # Run every hour
-```
+| Provider | `AI_MODEL` | Notes |
+|---|---|---|
+| DeepSeek (recommended) | `deepseek/deepseek-flash` | Leave `AI_API_BASE` blank for direct access; DeepSeek still accepts the old name `deepseek-v4-flash` ([api-docs.deepseek.com](https://api-docs.deepseek.com/)) |
+| OpenAI | `openai/gpt-4o`, `openai/gpt-4o-mini` | |
+| Google Gemini | `gemini/gemini-3.5-flash-lite` | Temperature omitted when LiteLLM reports it unsupported |
+| OpenAI-compatible gateway | `openai/<gateway-model-id>` | Set `AI_API_BASE` (default: auto) to the gateway base URL, e.g. OneAPI or a local model |
 
-#### How to change the schedule?
+Tuning in the `ai` section of `config/config.yaml`: `temperature` 1.0, `max_tokens` 5000 (`0` omits the limit in LiteLLM calls), `timeout` 120s (process env `AI_TIMEOUT` overrides, but bundled Compose/Actions files do not forward it — set `ai.timeout` there), `num_retries` 1, `fallback_models` [] tried in order after the primary fails. Fallback caveat: on one OpenAI-compatible gateway use the `openai/` prefix for every model; a different provider does not inherit the primary's key, base URL, or custom headers — give it its own credentials in the running process (e.g. `OPENAI_API_KEY`). Leave the list empty if fallback is unneeded.
 
-GitHub Actions uses a time format called "Cron". You don't need to understand it deeply; just copy and replace the code below.
+Translation of foreign RSS (e.g. Hacker News): `ai_translation.enabled: true` with `ai_translation.language: "Chinese"` (or English, Japanese, …). Persona/style: edit `config/ai_analysis_prompt.txt` (and `config/ai_translation_prompt.txt` for translation).
 
-**Configuration Location**: `schedule` section in `.github/workflows/crawler.yml`
+## 13. Scheduled web search (v6.12.0)
 
-| I want... | Copy this line | Note |
-|-----------|----------------|------|
-| **Every Hour** | `- cron: "0 * * * *"` | **Default**, runs at minute 0 |
-| **Every 30 Mins** | `- cron: "*/30 * * * *"` | Runs every 30 minutes |
-| **Daily at 8 AM** | `- cron: "0 0 * * *"` | ⚠️ `0` because UTC 0:00 = Beijing 8:00 AM |
-| **Work Hours (30m)** | `- cron: "*/30 0-14 * * *"` | Beijing 8:00 - 22:00 |
-| **3 Times Daily** | `- cron: "0 0,6,12 * * *"` | Beijing 8:00, 14:00, 20:00 |
+Hotlists show what everyone discusses and RSS follows fixed feeds; web search periodically searches the open web for niches (policy, company releases, open-source launches). Results get their own section and are **not** filtered by `frequency_words.txt` or AI filtering. Three steps:
 
-#### ⚠️ Two Important Notes
-
-1. **Time Zone**: GitHub servers use **UTC time**.
-   - **Math**: Your desired Beijing time **minus 8 hours** = value to fill.
-   - *Example: For Beijing 20:00, fill in 12:00.*
-
-2. **Don't run too often**: Suggest intervals no shorter than 30 minutes.
-   - GitHub free resources are limited; running too frequently might get flagged.
-   - Actions have startup delays, so precise timing isn't guaranteed anyway.
-
-#### Step-by-Step Guide
-
-1. In your GitHub repository, find `.github/workflows/crawler.yml`.
-2. Click the ✏️ (Edit) button top right.
-3. Find the line `cron: "..."` and replace the content inside quotes with the code above.
-4. Click the green **Commit changes** button to save.
-
-</details>
-
-### 10. Push to multiple groups/devices
-
-<details>
-<summary>👉 Click to expand: <strong>Send to Multiple Recipients</strong></summary>
-<br>
-
-**Configuration Location:** `notification` section in `config/config.yaml`
-
-> ### ⚠️ **Security First**
-> **DO NOT write passwords/Tokens directly in `config.yaml`!**
-> If you upload a file containing passwords to GitHub, the whole world can see it.
->
-> **Correct Method**:
-> - **GitHub Actions Users**: Add in Settings -> Secrets
-> - **Docker Users**: Write in `.env` file (this file won't be uploaded)
-
-#### How to push to multiple places?
-
-Simple, just separate multiple addresses with a semicolon `;`.
-
-**Example**:
-Suppose you have two Feishu groups:
-- Group 1: `https://.../webhook/aaa`
-- Group 2: `https://.../webhook/bbb`
-
-Config value:
-`https://.../webhook/aaa;https://.../webhook/bbb`
-
-#### Supported Platforms
-
-| Platform | Method | Note |
-|----------|--------|------|
-| **Feishu/DingTalk/WeWork** | Separate URLs with `;` | Just chain them up |
-| **Bark (iOS)** | Separate URLs with `;` | Push to multiple iPhones |
-| **Telegram** | Separate Tokens and ChatIDs with `;` | ⚠️ **Order must match**: <br>Token1 ↔ ChatID1<br>Token2 ↔ ChatID2 |
-| **ntfy** | Separate Topics and Tokens with `;` | If a topic needs no token, leave empty:<br>`token1;;token3` (middle is empty) |
-
-#### Common Config Examples (GitHub Secrets / .env)
-
-```bash
-# Send to 3 Feishu groups
-FEISHU_WEBHOOK_URL=https://hook1...;https://hook2...;https://hook3...
-
-# Send to 2 DingTalk groups
-DINGTALK_WEBHOOK_URL=https://oapi...;https://oapi...
-
-# Send to 2 Telegram users (Match one-to-one)
-TELEGRAM_BOT_TOKEN=tokenA;tokenB
-TELEGRAM_CHAT_ID=userA;userB
-```
-
-> **Tip**: Default limit is 3 accounts per platform to prevent abuse. Adjust `MAX_ACCOUNTS_PER_CHANNEL` if needed.
-
-</details>
-
-<br>
-
-### 11. Where is the data saved?
-
-<details id="storage-config">
-<summary>👉 Click to expand: <strong>Choose Data Storage Location</strong></summary>
-<br>
-
-#### Where is the data saved?
-
-The system automatically selects the best location for you, so you usually don't need to worry about it:
-
-| Your Environment | Data Location | Description |
-|------------------|---------------|-------------|
-| **Docker / Local** | **Local Disk** | Saved in the `output/` folder within the project directory. |
-| **GitHub Actions** | **Cloud Storage** | Since GitHub Actions environments are destroyed after running, cloud storage (e.g., Cloudflare R2) is required. |
-
-#### How to configure cloud storage? (For GitHub Actions Users)
-
-If you run on GitHub Actions, you need a "cloud drive" to save data. For example, Cloudflare R2 (free tier is generous).
-
-**Add these 5 variables to GitHub Secrets:**
-
-| Variable Name | Value |
-|---------------|-------|
-| `STORAGE_BACKEND` | `remote` |
-| `S3_BUCKET_NAME` | Your bucket name |
-| `S3_ACCESS_KEY_ID` | Your Access Key |
-| `S3_SECRET_ACCESS_KEY` | Your Secret Key |
-| `S3_ENDPOINT_URL` | Your R2 endpoint URL |
-
-> 💡 **Tutorial**: How to apply for R2? See [Quick Start - Remote Storage Configuration](README-EN-detail-features-deployment-channels.md#-quick-start)
-
-#### How long is data kept?
-
-By default, we never delete your data. If you want to save space, you can enable "Auto Cleanup".
-
-**Config Location**: `config/config.yaml`
-
-```yaml
-storage:
-  local:
-    retention_days: 30    # Keep local data for 30 days (0 = forever)
-  remote:
-    retention_days: 30    # Keep cloud data for 30 days
-```
-
-#### Push time is wrong? (Timezone Settings)
-
-If you are overseas or find the push time doesn't match your local time, you can change the timezone.
-
-**Config Location**: `config/config.yaml`
-
-```yaml
-app:
-  timezone: "Asia/Shanghai"  # Default is China Standard Time
-```
-- Example for Los Angeles: `America/Los_Angeles`
-- Example for London: `Europe/London`
-
-</details>
-
-### 12. Let AI help me analyze hot topics
-
-<details id="ai-analysis-config">
-<summary>👉 Click to expand: <strong>Enable AI Smart Analysis</strong></summary>
-
-#### What can AI do for me?
-
-After enabling this feature, AI acts as a professional analyst. When pushing a batch of news, it will:
-1. **Auto-Read**: Read all matched trending news.
-2. **Deep Think**: Analyze connections between seemingly isolated news items.
-3. **Write Report**: Append a concise and profound "Insight Report" at the end of the push message.
-
-**Includes**: Trending topic summary, public opinion direction, cross-platform correlation, potential impact assessment, etc.
-
-#### How to enable AI Analysis?
-
-Use GitHub Secrets for Actions, `docker/.env` for Docker Compose, or a project-root `.env` file when running from source. Existing process environment variables take precedence over local `.env` values. Other settings come from `config/config.yaml`.
-
-**Common settings**
-
-| Variable Name | Value | Description |
-|--------------|-------|-------------|
-| `AI_ANALYSIS_ENABLED` | `true` | Enable switch |
-| `AI_API_KEY` | `sk-xxxxxx` | Your API Key |
-| `AI_MODEL` | `deepseek/deepseek-flash` | Optional override for `ai.model` |
-
-**Supported AI Providers** (Based on LiteLLM, supports 100+ providers):
-
-| Provider | AI_MODEL Value | Description |
-|----------|----------------|-------------|
-| **DeepSeek** (Recommended) | `deepseek/deepseek-flash` | Leave `AI_API_BASE` blank for direct access. [DeepSeek still accepts the old name](https://api-docs.deepseek.com/) `deepseek-v4-flash` |
-| **OpenAI** | `openai/gpt-4o`<br>`openai/gpt-4o-mini` | GPT-4o series |
-| **Google Gemini** | `gemini/gemini-3.5-flash-lite` | TrendRadar omits temperature when LiteLLM reports it as unsupported |
-| **OpenAI-compatible gateway** | `openai/<gateway-model-id>` | Set `AI_API_BASE` to the gateway's base URL |
-
-> 💡 **New Feature**: Now based on [LiteLLM](https://github.com/BerriAI/litellm) unified interface, supporting 100+ AI providers with simpler configuration and better error handling.
-
-**Optional settings**
-
-| Setting | Template default | Description |
-|--------------|---------|-------------|
-| `AI_API_BASE` | (auto) | Custom API endpoint (e.g., OneAPI, local models) |
-| `ai.temperature` | `1.0` | Sampling temperature |
-| `ai.max_tokens` | `5000` | Set to 0 to omit the token limit in calls to LiteLLM |
-| `ai.timeout` | `120` | Timeout in seconds. The process environment variable `AI_TIMEOUT` overrides it |
-| `ai.num_retries` | `1` | Number of retries on failure |
-| `ai.fallback_models` | `[]` | Backup models to try in order if the primary fails |
-
-Set the `ai.*` fields in the `ai` section of `config/config.yaml`. The bundled Compose and Actions files do not forward `AI_TIMEOUT`, so set `ai.timeout` directly for these deployments.
-
-**Choosing backup models**
-
-For a single OpenAI-compatible gateway, use the `openai/` prefix for every model. A different provider does not inherit the primary model's key, base URL or custom headers. Set its own credentials in the running process, such as `OPENAI_API_KEY` for OpenAI. Leave the list empty if you do not need fallback.
-
-#### Advanced: AI Translation
-
-If you subscribe to foreign RSS feeds (like Hacker News), AI can translate the content into your native language.
-
-**Configuration Location**: `config/config.yaml`
-
-```yaml
-ai_translation:
-  enabled: true          # Enable translation
-  language: "Chinese"    # Target language (Chinese, English, Japanese...)
-```
-
-#### Advanced: Customize AI "Persona"
-
-Think the AI sounds too official? You can modify its prompt to change its style (e.g., "Sarcastic Commentator", "Senior Investment Advisor").
-
-- **File**: `config/ai_analysis_prompt.txt`
-- **Method**: Edit with a text editor, tell AI what analysis style you want.
-
-</details>
-
-### 13. Let TrendRadar search the web on a schedule
-
-<details id="web-search-config">
-<summary>👉 Click to expand: <strong>Enable Scheduled Web Search (v6.12.0 New)</strong></summary>
-<br>
-
-#### When is Web Search useful?
-
-- **Hotlists** tell you what everyone is talking about, **RSS** follows fixed feeds, and **Web Search** acts like a research assistant that periodically searches the open web for specific niches (government policies, company releases, open-source launches).
-- Results appear in their own **Web Search** section and are **not filtered** by `frequency_words.txt` or AI filtering.
-
-#### 3 Steps to Enable
-
-**Step 1: Set up an API Key**
-
-Uses the **DeepSeek native Web Search API** by default (extensible to additional providers):
-- If you already configured a DeepSeek `AI_API_KEY`, **Web Search reuses it automatically**.
-- To use a separate key, set `WEB_SEARCH_API_KEY` (or `DEEPSEEK_API_KEY`) in GitHub Secrets / `.env` (or `web_search.providers.deepseek.api_key` in `config/config.yaml`).
-
-**Step 2: Add topics to `config/search_queries.txt`**
-
-Leave a blank line between topics (also editable in the visual config editor):
-
-```txt
-[GLOBAL_FILTER]
-clickbait
--site:example-spam.com
-
-[SEARCH_TOPICS]
-
-[AI Policy & Regulation]
-AI infrastructure regulation policy latest update
-AI compute subsidy pilot policy
-@8
-~7d
-
-[Official Low-Altitude Policy]
-low altitude economy policy site:gov.cn
-@5
-~14d
-
-DeepSeek new open source model release
-```
-
-> 💡 **Quick syntax**: `[Topic Name]` sets a display title; `site:domain` limits to one site; `-site:domain` blocks a site; `!word` excludes matching results; `@N` caps items per topic; `~Nd` limits freshness to the last N days (`~0d` = unlimited).
-
-**Step 3: Turn it on in `config/config.yaml`**
+1. **Key.** DeepSeek native Web Search API by default (extensible to additional providers); a configured DeepSeek `AI_API_KEY` is reused automatically. For a separate key set `WEB_SEARCH_API_KEY` (or `DEEPSEEK_API_KEY`) in Secrets/`.env`, or `web_search.providers.deepseek.api_key` in `config.yaml`.
+2. **Topics** in `config/search_queries.txt`, blank line between topics (also in the visual config editor). Syntax: `[Topic Name]` display title, `site:domain` restrict, `-site:domain` block, `!word` exclude results, `@N` cap per topic, `~Nd` freshness (`~0d` unlimited); a `[GLOBAL_FILTER]` region and `[SEARCH_TOPICS]` marker are supported. Example file: examples detail file.
+3. **Enable** in `config/config.yaml`:
 
 ```yaml
 web_search:
-  enabled: true                   # Or set env var WEB_SEARCH_ENABLED=true
+  enabled: true            # or env WEB_SEARCH_ENABLED=true
   provider: "deepseek"
-  query_mode: "direct"            # direct = search as written | smart = AI distills long prompts (cached daily)
-  fetch_count: 20                 # Wide recall per query (same per-request cost on DeepSeek)
-  max_items_per_topic: 8          # Final display cap per topic after filtering
-  min_score: 0.45                 # Relevance threshold (0-1, higher = stricter)
-  min_authority: 0                # Site authority threshold (-1 any, 0 normal, 3 authoritative, 4 official)
-  freshness_days: 7               # Only keep pages from the last 7 days
-  dedup_days: 7                   # Avoid repeating the same URL across 7 days
+  query_mode: "direct"     # direct = as written; smart = AI distills long prompts, cached daily
+  fetch_count: 20          # wide recall per query (same per-request cost on DeepSeek)
+  max_items_per_topic: 8   # display cap after filtering
+  min_score: 0.45          # relevance threshold 0-1, higher = stricter
+  min_authority: 0         # -1 any, 0 normal, 3 authoritative, 4 official
+  freshness_days: 7
+  dedup_days: 7            # don't repeat a URL within this window
 ```
 
-> 💡 **Tips**: Control which time slots run Web Search via `search: true/false` in `config/timeline.yaml`; keep `ai_analysis.include_web_search: true` to get automatic "Web Search Topic Insights"; you can even disable `platforms` and `rss` to run TrendRadar purely as a scheduled web search tracker.
+Control which time slots search via `search: true/false` in `config/timeline.yaml`; keep `ai_analysis.include_web_search: true` for automatic Web Search Topic Insights. Disabling `platforms` and `rss` turns TrendRadar into a pure scheduled web-search tracker.
 
-</details>
+## Detail Files
 
-<br>
+Open with `muse.read` when the main reference is not enough:
 
+- `README-EN-detail-configuration-keywords.md` — keyword syntax worked examples: basic/`+`/`!`/`@`/global-filter cases, regex pattern table and match tests, alias display, three full groups, broad-to-strict tuning, sorting+cap combined example. Open when writing or debugging `frequency_words.txt`.
+- `README-EN-detail-configuration-docker.md` — Docker/MCP command sequences: required directory tree, compose start/update, local build and `arm64`, `manage.py` and web-server commands, report paths, troubleshooting, standalone MCP container (Linux/macOS/PowerShell), MCP auth verification and client JSON. Open when deploying or operating containers.
+- `README-EN-detail-configuration-examples.md` — illustrative examples: push modes hour by hour, full sample push message, keyword-vs-platform display and standalone output, editing the Actions cron in the GitHub UI, complete `search_queries.txt`. Open when checking what output should look like.
