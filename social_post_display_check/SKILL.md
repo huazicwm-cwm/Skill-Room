@@ -24,11 +24,17 @@
 
 - Report plainly that no qualifying hotspot passed the gate when none did, with the freshest candidates and their dates, instead of padding the round with stale or off track items.
 
+- Judge topics and drafts against the priority the user states for the current phase, such as impressions, heat and reads first with a daily earnings floor, and long tail value second. Do not trade that stated priority for an unstated long term positioning, and record each experiment post with its type, framework, length and result so the phase is judged on data.
+
 ## Write inside the proven structure
 
 - Keep the post structure the user has already validated and put the new material inside it. Improving depth never means replacing a structure that carries the account, and a structural change is proposed with evidence and decided before it is used.
 
 - Lead with a mainstream view a reader can repeat, then work the account through in the body, such as where the money comes from, where it goes and who carries the loss. A retelling of the news plus a closing sigh is surface writing and does not go to the user.
+
+- Borrow the strongest truthful hook words from the original source title for the first line, such as a breaking or again exposed framing, instead of sanitising the opening into a proper summary that nobody taps. Put the fact boundary and what is still unproven in the body, not as a brake on the first line, and never borrow a hook word the source does not support.
+
+- Say time the way a person talks, with a relative phrase such as a few days ago or early last month, instead of an absolute date, unless the exact date is itself a fact the reader needs. Check the relative phrase is still accurate on the day of publishing.
 
 - Hook each draft to one framework from the domain library the user has distilled when they ask for that hook, and state the mapping in your proposal to the user. The hotspot is the door, the domain framework is the bone and plain reader language is the skin, and book or skill names stay out of the post itself unless the user wants them named.
 
@@ -36,13 +42,13 @@
 
 - Read the highly liked comments on the hotspot before you write and use the strongest reader tension as the hook and the closing question. Comments show where readers already stand, and ignoring them wastes the clearest signal of what will draw replies.
 
-- Close with a choice about the reader's own situation, close enough that answering costs nothing, and have the author's first comment written before publishing so it lands with the post rather than after the discussion has cooled.
+- Close by stating the author's real hesitation first, in the author's voice, then throw the question to readers from that hesitation. Never close with a debate prompt such as asking readers to pick a side between two options, and never declare a side in a formulaic line. The same ban covers the author first comment, which is written before publishing so it lands with the post, and both are read aloud before approval because a robot sounding ending undoes a human sounding body.
 
 - Treat an invented illustrative person as writing, never as evidence. Use one only where the user allows it and it stays reasonable and proportionate, and never cite it as a source, a statistic or a real case behind the view.
 
-- Put the recognised person in the image when that person is the hook, using a real photo of them where the user directs it and the source allows it. Verify the photo really shows that person before publishing, because a wrong face destroys the hook and the trust behind it.
+- Put the recognised person in the image when that person is the hook, using a real photo of their face where the user directs it and the source allows it. An empty scene or a generated stand in fails when a named person carries the post. Verify the photo really shows that person before publishing, because a wrong face destroys the hook and the trust behind it.
 
-- Make the image pass an appetite test for the actual readers, like a dish photo on a menu that makes a passer by want to tap. Prefer a real scene the audience recognises, put key numbers on native carriers in the scene such as a ledger, a calculator or a bill, and check the published crop keeps the key number visible.
+- Make the image pass an appetite test for the actual readers, like a dish photo on a menu that makes a passer by want to tap. When no named person carries the post, prefer a real scene the audience recognises, put key numbers on native carriers in the scene such as a ledger, a calculator or a bill, and check the published crop keeps the key number visible.
 
 - Settle image size and crop from evidence, not by decree. Retrieve material the user already sent on the platform first, check the platform display the user showed you, discuss the options with that evidence, and only then fix a size. Never announce a self chosen size as settled, and never ask the user to pick a technical parameter they have no basis to judge.
 
@@ -58,7 +64,7 @@
 
 - Apply these layout checks whenever a post is entered into a platform editor, by hand, by paste or by a delegate, and whenever the audience reads in a large text mode or skews older.
 
-- Show the user the exact final layout as plain text with its paragraph breaks, line breaks, question and hashtags in place, together with the copy approval. A draft that reads well as a document can still publish as one wall of text.
+- Show the user the exact final layout as plain text with its paragraph breaks, line breaks, question and hashtags in place, together with the copy approval. After every revision round, resend the complete current full text in one message, not only the changed lines, so the user never has to ask for the whole draft again. A draft that reads well as a document can still publish as one wall of text.
 
 - Verify paragraph breaks survive the entry method before publishing. Enter text paragraph by paragraph with explicit blank lines when paste or automated typing drops breaks, and read the editor preview or a screenshot of it before the publish action. Do not publish when the preview shows the breaks already lost.
 
