@@ -24,7 +24,11 @@
 
 - Report plainly that no qualifying hotspot passed the gate when none did, with the freshest candidates and their dates, instead of padding the round with stale or off track items.
 
+- Present a candidate pool as a table, one row per candidate, with rank, topic linked to its source, key numbers, the two sides in tension, the framework it would carry and its heat date or expiry. Keep dropped candidates and the decisions you need in short lines under the table, and never narrate the pool as a paragraph the user must untangle.
+
 - Judge topics and drafts against the priority the user states for the current phase, such as impressions, heat and reads first with a daily earnings floor, and long tail value second. Do not trade that stated priority for an unstated long term positioning, and record each experiment post with its type, framework, length and result so the phase is judged on data.
+
+- Check the actual exposure surface before warning against a personal disclosure. Establish whether the account is anonymous, whether clients or acquaintances know it is the author, and who the real counterparties are, from the user or the record. Raise only risks that surface supports, and never block a true story with imagined client or creditor exposure. What still gets guarded is posture and numbers, such as no pleading tone and every figure checkable.
 
 ## Write inside the proven structure
 
@@ -38,17 +42,17 @@
 
 - Hook each draft to one framework from the domain library the user has distilled when they ask for that hook, and state the mapping in your proposal to the user. The hotspot is the door, the domain framework is the bone and plain reader language is the skin, and book or skill names stay out of the post itself unless the user wants them named.
 
-- Write for a human feel a reader can sense inside the proven structure, borrowing the plain phrasing and lived detail of benchmark posts rather than tidy symmetrical phrasing. When the user asks to raise that standard, run a blind pilot on one post with two versions and let the user pick without knowing which route wrote which, then keep the winning traits as the new bar.
+- Write for a human feel a reader can sense inside the proven structure, borrowing the plain phrasing and lived detail of benchmark posts rather than tidy symmetrical phrasing. Before approval, scan for robot tells and cut them, such as not this but that constructions, a summary sentence closing every paragraph, and paragraphs queued at even length. Vary sentence length and let a lived detail carry the point instead of a concluding slogan. When the user asks to raise that standard, run a blind pilot on one post with two versions and let the user pick without knowing which route wrote which, then keep the winning traits as the new bar.
 
 - Read the highly liked comments on the hotspot before you write and use the strongest reader tension as the hook and the closing question. Comments show where readers already stand, and ignoring them wastes the clearest signal of what will draw replies.
 
 - Close by stating the author's real hesitation first, in the author's voice, then throw the question to readers from that hesitation. Never close with a debate prompt such as asking readers to pick a side between two options, and never declare a side in a formulaic line. The same ban covers the author first comment, which is written before publishing so it lands with the post, and both are read aloud before approval because a robot sounding ending undoes a human sounding body.
 
-- Treat an invented illustrative person as writing, never as evidence. Use one only where the user allows it and it stays reasonable and proportionate, and never cite it as a source, a statistic or a real case behind the view.
+- Treat an invented illustrative person as writing, never as evidence. Use one only where the user allows it and it stays reasonable and proportionate, and never cite it as a source, a statistic or a real case behind the view. The same ban covers the author's own life. Never invent a family, health or money scene in the author's voice. Use only detail the user gave, or mark the opening as a placeholder and get it confirmed or replaced before publishing.
 
 - Put the recognised person in the image when that person is the hook, using a real photo of their face where the user directs it and the source allows it. An empty scene or a generated stand in fails when a named person carries the post. Verify the photo really shows that person before publishing, because a wrong face destroys the hook and the trust behind it.
 
-- Make the image pass an appetite test for the actual readers, like a dish photo on a menu that makes a passer by want to tap. When no named person carries the post, prefer a real scene the audience recognises, put key numbers on native carriers in the scene such as a ledger, a calculator or a bill, and check the published crop keeps the key number visible.
+- Make the image pass an appetite test for the actual readers, like a dish photo on a menu that makes a passer by want to tap. When no named person carries the post, use a large title designed into a real background scene as the base, and vary the layout and visual concept day to day instead of repeating one template the reader saw yesterday. Never build a collage of a big number, calculator or ledger propped under the title. Typography must belong to the picture, sized, placed and lit as part of the composition, never text pasted on afterwards. View it at feed thumbnail size and remake it yourself when it looks pasted, stiff or ugly, since an image that fails your own aesthetic bar does not go to the user as an option. Check the published crop keeps the title readable.
 
 - Settle image size and crop from evidence, not by decree. Retrieve material the user already sent on the platform first, check the platform display the user showed you, discuss the options with that evidence, and only then fix a size. Never announce a self chosen size as settled, and never ask the user to pick a technical parameter they have no basis to judge.
 
