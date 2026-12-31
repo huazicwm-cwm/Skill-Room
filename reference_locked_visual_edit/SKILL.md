@@ -40,7 +40,17 @@
 
 - Check extracted frames from the start, middle, end and every contact moment against the reference and the storyboard side by side before delivery. Watch for the product warping, changing size, losing or gaining parts, or drifting out of its seated position between frames, and fix or regenerate a shot that breaks an invariant instead of delivering it for the user to spot.
 
-- Deliver video through a route the user can actually play. Confirm the attachment plays, or provide a download link or a copy in the place the user asked for, and say where it is. A file the user cannot open has not been delivered.
+- Deliver video through the route the user asked for, in a form they can actually play and save. When they ask to download it to their phone directly, send the file itself as a direct attachment they can save, not a link to fetch it from, and confirm it plays before you call it delivered. A file the user cannot open or save has not been delivered.
+
+## Polish a real product photo without changing the product
+
+- Shortlist before you edit when the user sends many photos of one product. Rank each variant by straight on angle, head and detail sharpness, colour and gradient visibility and freedom from tilt, present the best few with the reason each made the cut, and get the selection confirmed before polishing. Editing the first usable frame and letting the user find the tilt or the weak head is a selection failure, and many inputs make the shortlist your job, not an excuse.
+
+- Polish the real photo only when the product is for sale or posting. Exposure, white balance, crop and restrained sparkle on stones or highlights that already exist are edits. Redrawing or regenerating the product, and cutting it out onto a new background whose light and edges do not match, change the goods and read as fake at a glance. Load `smb_product_shots` before you start, alongside this lock.
+
+- Put the fine colour structure on the invariant sheet and check it zoomed. A gradient that moves through two or three colours across a stone, ribbon or surface stays a gradient in the result, never one flat colour per part, and head shape, part order, plating and stone sequence match the original crop beside it. Compare against marketplace product photos before delivery, straight, centred and readable at thumbnail size, and remake a candidate that fails that standard yourself.
+
+- Offer the real product in motion when a still cannot meet that standard without faking it. A short clip of the actual piece turning in real light shows sparkle and gradient honestly, and beats another regenerated still the user has to reject.
 
 ## Capture a real screenshot, never recreate one
 
