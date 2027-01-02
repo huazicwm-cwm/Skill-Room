@@ -32,6 +32,10 @@
 
 - Do not carry a date from one item to another item from the same source, and verify each item on its own.
 
+## Give a link the user can actually read
+
+- Open every link you send as the user would and confirm it lands on a readable article in a language they read, not a raw data file, filing or foreign language primary document. A primary source kept as number evidence is labelled as evidence and never sent as the only link, with a readable article carrying the same facts sent beside it.
+
 ## Present dates honestly
 
 - Show the original publication date beside each item, together with the source name.

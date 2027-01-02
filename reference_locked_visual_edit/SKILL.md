@@ -52,6 +52,16 @@
 
 - Offer the real product in motion when a still cannot meet that standard without faking it. A short clip of the actual piece turning in real light shows sparkle and gradient honestly, and beats another regenerated still the user has to reject.
 
+## Recreate a reference interface or animated scene
+
+- Decompose the reference before you build anything, layer by layer, background depth and light, panel shapes and materials, type and glow, foreground motifs and which elements move. Write the differences you can already see between the reference and your last candidate, and work from that list instead of asking the user to name what is unlike.
+
+- Keep the frame fixed and move what is inside it when the reference motion is internal, such as a nebula drifting, stars twinkling or light travelling across panels. Scaling or panning the whole image is not that motion and reads as a trick. Check frames from the start, middle and end to prove the frame and panels stayed put while the inner elements changed.
+
+- Build a working interface, not a picture of one, when the reference is a board or dashboard. Every existing control, button and live data area keeps working, panels stay readable over the background, and a background asset the user must approve is shown and approved before it is composited in, never regenerated or redrawn in the compositing step.
+
+- Stop at once when the user says pause or do not start, halting generation and any dispatch, and do not keep iterating in the background. When the user wants only a finished result, do not send intermediate samples for them to judge, and do not present a candidate below the match standard they set. When they say redo from the start, restart from the decomposition instead of patching the rejected candidate locally round after round.
+
 ## Capture a real screenshot, never recreate one
 
 - Capture the real page or conversation when the user asks for a screenshot of it, showing the actual participants and moment they named, such as several people speaking at once. A typeset recreation of the same words is not a screenshot and never stands in for one.

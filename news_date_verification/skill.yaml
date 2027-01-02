@@ -15,12 +15,13 @@ skill_improvement:
   - message:f3620415-31f4-4322-97f9-90c270cf06ed
   - message:944c325b-eb60-4466-8fd4-992800af0e7a
   - message:67ae7e72-7d2d-4535-88a1-eb3cc56ec685
+  - message:2c2f2790-cd2d-40af-90ff-8ca9c1f65885
   measurement:
     proxy_metric_id: objective_success_rate
-    success_criterion: In the 30 days after the 2026-12-18 update, no sampled daily news issue includes an item whose stated date differs from its original publication date, no sampled platform rule, threshold or rate reaches the user without its period, effective or publication date and original link, no superseded rule or unofficial per unit estimate is presented as current or used as the basis for a recommendation, and at least one daily news issue or platform rules answer occurs in the window to judge it.
+    success_criterion: In the 30 days after the 2026-12-18 update, no sampled daily news issue includes an item whose stated date differs from its original publication date, no sampled platform rule, threshold or rate reaches the user without its period, effective or publication date and original link, no superseded rule or unofficial per unit estimate is presented as current or used as the basis for a recommendation, and at least one daily news issue or platform rules answer occurs in the window to judge it. Also in the 30 days after the 2027-01-01 update, no sampled link sent to the user lands only on a raw or foreign language primary document instead of a readable article in a language they read, with primary evidence labelled and paired.
     window_days: 30
   needs_review: false
-  rationale: 'Stale material presented as current is the failure this skill prevents, in news items and in changing platform rules and rates alike. Search snippets, aggregations and earlier summaries carry dates and terms that no longer hold, so each item is verified against its original publication date and each rule or rate against its current official version and period before it reaches the user. muse.skill_search for platform monetization rules and rates returns this managed skill as the only fit, so no second overlapping skill was created.'
-  review_after: '2027-01-17T09:41:00.000000+00:00'
-  reviewed_at: '2026-12-18T09:41:00.000000+00:00'
+  rationale: Stale material presented as current is the failure this skill prevents, in news items and in changing platform rules and rates alike. Search snippets, aggregations and earlier summaries carry dates and terms that no longer hold, so each item is verified against its original publication date and each rule or rate against its current official version and period before it reaches the user. muse.skill_search for platform monetization rules and rates returns this managed skill as the only fit, so no second overlapping skill was created. On 2027-01-01 the user pointed out that the only link in a case note opened a batch of foreign language primary material, not a readable article, and told the agent to check it. Opening each sent link as the user would, and pairing primary evidence with a readable article, were added.
+  review_after: '2027-01-31T21:04:00.000000+00:00'
+  reviewed_at: '2027-01-01T21:04:00.000000+00:00'
   run_id: sirun_d9b0860803ea47d393d4c6e266b01dc5
